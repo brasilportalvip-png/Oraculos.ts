@@ -21,6 +21,7 @@ import {
 import { auth } from '../firebase';
 import { obterDeviceId } from '../utils/deviceId';
 import { useAuth } from '../context/AuthContext';
+import { SpecialPlanMini } from './SpecialTarotPlan';
 
 import type {
   MinutePackage,
@@ -667,6 +668,9 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
                 Pagamento protegido pelo Mercado Pago
               </div>
             </div>
+
+            {/* Plano Especial: jogo de tarot com profissional (mesmo checkout) */}
+            <SpecialPlanMini />
           </div>
         </motion.div>
       </div>

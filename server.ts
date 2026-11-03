@@ -12,6 +12,8 @@ import { blindarLinguagemOracular } from './src/oracle-engine/engine/languageGua
 import { obterVozAtendente, formatarVozParaPrompt } from './src/data/attendantVoices.js';
 import { formatarConhecimentoDoSite } from './src/data/siteKnowledge.js';
 import { getActivePackages, DEFAULT_MINUTE_PACKAGES } from './server/modules/minutes/packages.js';
+import { getSpecialPlan, specialReference } from './src/data/specialPlans.js';
+import { SPECIAL_ORDERS, applySpecialPayment, isSpecialPayment } from './server/modules/special/specialPlanService.js';
 import {
   buildCouponIdentityKeys,
   findExceededCouponIdentity,
@@ -2397,6 +2399,71 @@ const totalMinutes =
 
 
 // ==========================================
+// PLANO ESPECIAL (jogo de tarot com profissional)
+// Mesmo processo das recargas: conta + Mercado Pago. Não credita minutos;
+// depois do pagamento a pessoa envia o comprovante no WhatsApp (jogo em até 3 dias).
+// ==========================================
+app.post('/api/finance/special-preference', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const userId = req.user?.uid;
+    if (!userId) {
+      return res.status(401).json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Usuário não autenticado.' } });
+    }
+    const plan = getSpecialPlan(String(req.body?.planId || ''));
+    if (!plan) {
+      return res.status(400).json({ success: false, error: { code: 'INVALID_SPECIAL_PLAN', message: 'Plano especial inválido.' } });
+    }
+    if (!mpConfig) {
+      return res.status(503).json({ success: false, error: { code: 'MERCADOPAGO_NOT_CONFIGURED', message: 'Mercado Pago não está configurado no servidor.' } });
+    }
+    if (!adminDb) {
+      return res.status(503).json({ success: false, error: { code: 'FIRESTORE_NOT_AVAILABLE', message: 'Banco de dados temporariamente indisponível.' } });
+    }
+    const orderId = `esp_${Date.now().toString(36)}${crypto.randomBytes(5).toString('hex')}`;
+    const appUrl = (process.env.APP_URL || 'https://oraculos-ts.vercel.app').replace(/\/+$/, '');
+    const back = (st: string) => `${appUrl}/?especial=${orderId}&pagamento=${st}`;
+    const result = await new Preference(mpConfig).create({
+      body: {
+        items: [{ id: plan.id, title: `${plan.badge} — ${plan.title}`, description: `${plan.professional} · Tarot de Marselha 78 cartas · 1 hora`, unit_price: plan.price, quantity: 1, currency_id: 'BRL' }],
+        external_reference: specialReference(orderId, plan.id),
+        metadata: { type: 'special_plan', user_id: userId, special_order_id: orderId, special_plan_id: plan.id },
+        payer: req.user?.email ? { email: req.user.email } : undefined,
+        back_urls: { success: back('sucesso'), failure: back('falhou'), pending: back('pendente') },
+        auto_return: 'approved',
+        notification_url: `${appUrl}/api/finance/webhook`,
+      },
+    });
+    if (!result.id || !result.init_point) throw new Error('O Mercado Pago não retornou os dados completos do checkout.');
+    const now = new Date().toISOString();
+    await adminDb.collection(SPECIAL_ORDERS).doc(orderId).set({
+      id: orderId, planId: plan.id, amount: plan.price, status: 'created', userId, userEmail: req.user?.email || null,
+      mercadoPagoPreferenceId: result.id, createdAt: now, updatedAt: now,
+    });
+    return res.status(201).json({ success: true, data: { orderId, initPoint: result.init_point, amount: plan.price } });
+  } catch (error: unknown) {
+    console.error('[ORACULOS.TS] Erro ao criar pagamento do plano especial:', error);
+    return res.status(500).json({ success: false, error: { code: 'MERCADOPAGO_PREFERENCE_ERROR', message: 'Não foi possível abrir o checkout do Mercado Pago.' } });
+  }
+});
+
+/** Situação do pedido especial (tela "envie o comprovante"). Sem dados pessoais. */
+app.get('/api/finance/special-order', async (req: Request, res: Response) => {
+  const id = String(req.query?.id || '');
+  if (!/^esp_[a-z0-9]{8,40}$/.test(id)) {
+    return res.status(400).json({ success: false, error: { code: 'INVALID_ORDER', message: 'Pedido inválido.' } });
+  }
+  if (!adminDb) {
+    return res.status(503).json({ success: false, error: { code: 'FIRESTORE_NOT_AVAILABLE', message: 'Banco de dados temporariamente indisponível.' } });
+  }
+  const snap = await adminDb.collection(SPECIAL_ORDERS).doc(id).get();
+  if (!snap.exists) {
+    return res.status(404).json({ success: false, error: { code: 'ORDER_NOT_FOUND', message: 'Pedido não encontrado.' } });
+  }
+  const o: any = snap.data() || {};
+  return res.status(200).json({ success: true, data: { orderId: id, planId: o.planId, status: o.status, paid: o.status === 'paid', paymentId: o.paymentId || null } });
+});
+
+// ==========================================
 // MERCADO PAGO WEBHOOK
 // ==========================================
 
@@ -2652,6 +2719,15 @@ if (
 
       const metadata =
         payment.metadata || {};
+
+      // Plano Especial (tarot): pedido avulso, não credita minutos
+      if (isSpecialPayment(payment)) {
+        if (String(payment.currency_id || '') !== 'BRL') {
+          return res.status(400).json({ error: 'Moeda não permitida.' });
+        }
+        const specialResult = await applySpecialPayment(adminDb, paymentId, payment);
+        return res.status(200).json({ status: specialResult });
+      }
 
       const userId =
         String(

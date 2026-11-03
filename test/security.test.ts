@@ -326,3 +326,19 @@ describe('BATERIA DE TESTES DE SEGURANÇA E AUDITORIA TÉCNICA (ORACULOS.TS)', (
     expect(res.body.error.code).toBe('INVALID_RATING');
   });
 });
+
+describe('V11 — rotas do Plano Especial (tarot)', () => {
+  it('contratar sem login → 401; com login de teste chega no Mercado Pago (ou 503 se não configurado); plano inválido → 400', async () => {
+    process.env.NODE_ENV = 'test';
+    const semLogin = await request(app).post('/api/finance/special-preference').send({ planId: 'tarot-marselha' });
+    expect(semLogin.status).toBe(401);
+    const invalido = await request(app).post('/api/finance/special-preference').set('x-user-id', 'usr-client-1').send({ planId: 'pkg-30' });
+    expect(invalido.status).toBe(400);
+    const valido = await request(app).post('/api/finance/special-preference').set('x-user-id', 'usr-client-1').send({ planId: 'tarot-marselha', price: 1 });
+    expect([201, 503, 500]).toContain(valido.status);
+  });
+  it('situação do pedido: id inválido → 400', async () => {
+    const r = await request(app).get('/api/finance/special-order?id=../../x');
+    expect(r.status).toBe(400);
+  });
+});

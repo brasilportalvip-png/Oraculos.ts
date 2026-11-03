@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { ConsultantShowcase } from './components/showcase/ConsultantShowcase';
 import { ConsultantProfileModal } from './components/ConsultantProfileModal';
 import { MercadoPagoRechargeModal } from './components/MercadoPagoRechargeModal';
+import SpecialTarotPlan, { SpecialOrderReturn } from './components/SpecialTarotPlan';
 
 import { SEOHead } from './components/SEOHead';
 import { SEO_PAGINAS, breadcrumbJsonLd } from './seo/yoast';
@@ -180,6 +181,8 @@ function MainAppContent() {
                 }}
                 onStartConsultation={handleStartConsultation}
               />
+              {/* Plano Especial: jogo de tarot com profissional */}
+              <div className="pb-14 px-1"><SpecialTarotPlan /></div>
             </>
           )}
 
@@ -367,6 +370,9 @@ function MainAppContent() {
           onClose={() => setIsRechargeModalOpen(false)}
         />
       )}
+
+      {/* Volta do Mercado Pago do Plano Especial: envio do comprovante no WhatsApp */}
+      <SpecialOrderReturn />
 
       {/* Active Consultation Room */}
       {activeSession && (
