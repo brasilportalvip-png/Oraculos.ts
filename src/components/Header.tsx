@@ -48,6 +48,17 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab }) => 
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const moreDropdownRef = useRef<HTMLDivElement>(null);
 
+  // Outras partes do site (ex.: Plano Especial) pedem para abrir o cadastro/login
+  useEffect(() => {
+    const abrir = (e: Event) => {
+      const mode = (e as CustomEvent).detail === 'login' ? 'login' : 'register';
+      setAuthMode(mode);
+      setIsRegisterOpen(true);
+    };
+    window.addEventListener('oraculos:abrir-cadastro', abrir);
+    return () => window.removeEventListener('oraculos:abrir-cadastro', abrir);
+  }, []);
+
   const navigateTab = (tab: string) => {
     setCurrentTab(tab);
     setIsMobileMenuOpen(false);

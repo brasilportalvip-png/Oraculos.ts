@@ -243,6 +243,27 @@ async function testarFluxos(page, aparelho) {
     resultados[resultados.length - 1].print = `${aparelho.nome}-especialista.png`;
   }
 
+  // Plano Especial (jogo de tarot): cartão, botão do WhatsApp e contratar pedindo login
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1000);
+  const plano = page.locator('[data-testid="special-plan"]');
+  await plano.scrollIntoViewIfNeeded().catch(() => undefined);
+  const planoVisivel = await plano.isVisible().catch(() => false);
+  registrar(aparelho.nome, 'Plano Especial', 'Plano Especial de tarot aparece no início', planoVisivel);
+  if (planoVisivel) {
+    const textoPlano = await plano.innerText();
+    registrar(aparelho.nome, 'Plano Especial', 'mostra 78 cartas, 1 hora, R$ 290 e prazo de 3 dias', /78 cartas/.test(textoPlano) && /1 hora/.test(textoPlano) && /290,00/.test(textoPlano) && /3 dias/.test(textoPlano));
+    const zap = await plano.locator('[data-testid="special-plan-whatsapp"]').getAttribute('href');
+    registrar(aparelho.nome, 'Plano Especial', 'botão do WhatsApp (22) 99857-9764 com comprovante', /wa\.me\/5522998579764/.test(zap || '') && /COMPROVANTE/.test(decodeURIComponent(zap || '')));
+    await plano.locator('[data-testid="special-plan-buy"]').click();
+    await page.waitForTimeout(800);
+    const pediuLogin = await page.locator('div.fixed.inset-0 input').first().isVisible().catch(() => false);
+    registrar(aparelho.nome, 'Plano Especial', '"Contratar" sem login abre o formulário (igual às recargas)', pediuLogin);
+    await page.screenshot({ path: path.join(SAIDA, `${aparelho.nome}-plano-especial.png`) });
+    resultados[resultados.length - 1].print = `${aparelho.nome}-plano-especial.png`;
+    await page.keyboard.press('Escape');
+  }
+
   // Página que não existe mostra 404 amigável
   await page.goto(`${BASE}/pagina-que-nao-existe-123`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
