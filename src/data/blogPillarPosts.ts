@@ -9,443 +9,515 @@ import type { BlogPost } from '../types';
 export const BLOG_PILLAR_POSTS: BlogPost[] = [
   {
     id: 'b8',
-    title: 'Tarot Sim ou Não: Como Funciona e Quais Cartas Dizem Sim',
+    title: "Tarot Sim ou Não com Três Cartas: Como Contar a Resposta",
     slug: 'tarot-sim-ou-nao',
     summary:
-      'Entenda como funciona o tarot sim ou não, quais cartas indicam sim, quais indicam não e como fazer a pergunta certa para receber uma resposta clara.',
+      "Um jeito simples de contar a resposta em três cartas, o que fazer no empate e quando não usar.",
     content: `
-# Tarot Sim ou Não: a resposta direta que você procura
+O **tarot sim ou não** parece fácil até a primeira carta ambígua. Um jeito honesto de resolver é não depender de uma só: abra três e conte.
 
-O **tarot sim ou não** é a forma mais rápida de consultar as cartas: você faz uma pergunta objetiva e o jogo responde com clareza. "Ele vai me procurar?", "Vou conseguir a vaga?", "Devo assinar esse contrato?" — perguntas assim pedem uma resposta direta, e o Tarot sabe dar.
+## A contagem em três cartas
 
-## Como funciona o tarot sim ou não
+1. Faça a pergunta de um jeito que caiba "sim" ou "não".
+2. Embaralhe, corte e abra três cartas.
+3. Dê a cada uma um voto: **abre**, **fecha** ou **espera**.
+4. Some.
 
-Na tiragem de sim ou não, o oraculista concentra a sua pergunta e abre o jogo. Cada arcano tem uma energia que **abre**, **fecha** ou **pede cautela**. A resposta final nasce da carta principal combinada com as que vêm ao lado e, no ORACULOS.TS, também dos seus **dados natal** (nome de solteiro e data de nascimento) e da energia do dia em que o jogo é aberto.
+- Três que abrem: sim, com força.
+- Duas que abrem: sim, com um porém. A terceira carta conta qual é.
+- Duas que fecham: não, pelo menos deste jeito.
+- Maioria de espera: ainda não está decidido.
 
-## Cartas que costumam dizer SIM
+## Quem abre, quem fecha, quem espera
 
-- **O Sol** — o sim mais forte do baralho: sucesso, clareza e alegria.
-- **A Estrela** — esperança confirmada, o caminho se abre.
-- **O Mundo** — conclusão positiva, realização completa.
-- **A Imperatriz** — fertilidade, crescimento e abundância.
-- **O Carro** — vitória pela determinação.
-- **Ás de Copas** — sim no amor, sentimento verdadeiro nascendo.
-- **Dez de Copas** — felicidade em família e no relacionamento.
+| Abrem | Fecham | Esperam |
+|---|---|---|
+| O Sol | A Torre | A Sacerdotisa |
+| O Mundo | O Diabo | O Enforcado |
+| A Estrela | Três de Espadas | O Eremita |
+| A Imperatriz | Dez de Espadas | A Roda da Fortuna |
+| O Carro | Cinco de Copas | A Lua |
+| Os Ases | Cinco de Ouros | Quatro de Espadas |
 
-## Cartas que costumam dizer NÃO
+A lista ajuda a começar. Com o tempo, a pergunta pesa mais do que a tabela: O Eremita fecha para "vamos morar juntos?" e abre para "devo estudar sozinho?".
 
-- **A Torre** — ruptura; não é o momento.
-- **Dez de Espadas** — fim de um ciclo, insistir traz dor.
-- **Cinco de Copas** — perda e arrependimento.
-- **Três de Espadas** — mágoa; o coração precisa se proteger.
-- **O Diabo** — apego ou armadilha; a resposta é não por enquanto.
+## Os naipes também votam
 
-## Cartas que dizem "ainda não" ou "depende"
+Na dúvida, olhe o naipe. **Copas** e **Paus** costumam abrir. **Ouros** pede prazo e trabalho. **Espadas** avisa de conflito ou de pensamento demais.
 
-**A Sacerdotisa**, **O Enforcado** e **A Roda da Fortuna** pedem paciência. Elas mostram que a resposta depende de uma atitude sua ou de um movimento que ainda vai acontecer. As cartas vizinhas contam qual das duas coisas é.
+## Três exemplos
 
-## Como fazer a pergunta certa
+**"Ele vai me chamar para sair?"** Ás de Copas, O Carro, Quatro de Copas. Dois abrem, uma mostra desinteresse passageiro. Sim, mas talvez você precise dar um sinal.
 
-1. **Seja específico:** "Vou conseguir a vaga na empresa X?" funciona melhor que "Como está minha vida profissional?".
-2. **Coloque o tempo:** "Daqui 4 dias tenho entrevista, vai dar certo?" — o oráculo considera a energia exata daquele dia.
-3. **Se envolver outra pessoa, informe nome completo e data de nascimento** dela. A leitura fica muito mais precisa.
+**"Compro o carro agora?"** Cinco de Ouros, Ás de Ouros, O Enforcado. Uma fecha, uma abre, uma espera. Empate: não é hora de assinar.
 
-Para uma leitura com os seus dados, conheça o [oráculo do tarot](/oraculos/tarot).
+**"A prova vai ser boa?"** O Sol, Oito de Ouros, A Força. Sim, e por mérito.
+
+## Quando não usar sim ou não
+
+Há perguntas que não cabem numa resposta curta:
+
+- doença, gravidez e remédio: quem responde é o médico;
+- processo na justiça: fale com o advogado;
+- "ele me trai?": carta não acusa ninguém, e uma suspeita pede conversa;
+- decisões que mudam a vida inteira: merecem uma mesa completa.
+
+## Como melhorar a pergunta
+
+Troque "vou ser feliz?" por "este trabalho me faz bem neste ano?". Troque "ele me ama?" por "vale a pena eu investir nesta relação agora?". Quanto mais a pergunta depende de você, mais a resposta serve.
 
 ## Perguntas frequentes
 
-**O tarot sim ou não é confiável?** Ele é tão preciso quanto a pergunta e a leitura. Perguntas objetivas e um oraculista que considera o contexto trazem respostas muito mais claras.
+**Uma carta só não basta?** Basta para um conselho do dia. Para decidir, três erram menos.
 
-**Posso perguntar várias vezes a mesma coisa?** O ideal é perguntar uma vez e ouvir o conselho. Repetir a pergunta por ansiedade costuma confundir a leitura.
+**E se eu não gostar da resposta?** Espere alguns dias. Perguntar de novo na mesma hora é conversar com a própria ansiedade.
+
+**Quer que alguém abra o jogo?** Veja o [oráculo do tarot](/oraculos/tarot).
     `,
     category: 'tarot',
     author: 'Helena da Luz',
     date: '31/10/2026',
     publishedAt: '2026-10-31T09:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "2 min",
     coverImage: '/blog/tarot-sim-ou-nao.jpg',
     altText: 'Cartas de tarot sobre a mesa respondendo sim ou não',
     tags: ['Tarot Sim ou Não', 'Tarot Online', 'Cartas do Tarot', 'Tiragem Rápida'],
     views: 0,
     status: 'published',
-    focusKeyword: 'tarot sim ou não',
-    relatedKeywords: ['tarot sim ou não grátis', 'cartas que dizem sim', 'tiragem sim ou não', 'tarot resposta rápida'],
-    seoTitle: 'Tarot Sim ou Não: Quais Cartas Dizem Sim e Não',
+    focusKeyword: "tarot sim ou não",
+    relatedKeywords: ["tiragem de três cartas", "tarot resposta rápida", "cartas positivas do tarot", "tarot online"],
+    seoTitle: "Tarot Sim ou Não com Três Cartas: Como Contar",
     seoDescription:
-      'Tarot sim ou não: veja quais cartas dizem sim, quais dizem não e como perguntar para ter uma resposta clara. Faça a sua pergunta agora mesmo.',
+      "Tarot sim ou não com três cartas: como contar os votos, o que fazer no empate, os naipes que abrem e fecham e as perguntas que não cabem nesse tipo de jogo.",
     internalLinks: ['/oraculos/tarot', '/especialistas'],
   },
   {
     id: 'b9',
-    title: 'Significado das Cartas do Baralho Cigano: As 36 Cartas Explicadas',
+    title: "Significado das Cartas do Baralho Cigano em Combinação",
     slug: 'significado-das-cartas-do-baralho-cigano',
     summary:
-      'Guia completo com o significado das cartas do baralho cigano: as 36 cartas do Lenormand, o que cada uma revela no amor, no trabalho e no dinheiro.',
+      "As 36 cartas separadas por assunto, os pares que mudam o recado e uma mesa lida na prática.",
     content: `
-# Significado das Cartas do Baralho Cigano: guia das 36 cartas
+O **significado das cartas do baralho cigano** muda conforme a vizinha. Decorar a lista ajuda, mas a leitura começa mesmo quando duas cartas se encostam. Aqui as trinta e seis estão por assunto, para você achar rápido o que procura.
 
-Conhecer o **significado das cartas do baralho cigano** é o primeiro passo para entender por que esse oráculo é tão direto. O Baralho Cigano, também chamado de Lenormand, tem 36 cartas com imagens do cotidiano — e cada uma fala de forma prática sobre amor, trabalho, dinheiro e caminhos.
+## As pessoas
 
-## As 36 cartas do baralho cigano e seus significados
+**O Cigano** (28) é o homem da leitura. **A Cigana** (29) é a mulher. **A Criança** (13), alguém novo ou um começo. **O Cachorro** (18), o amigo leal. **O Urso** (15), quem manda ou protege. **A Raposa** (14), o esperto. **A Serpente** (7), a rival ou o desvio.
 
-1. **O Cavaleiro** — notícias chegando, movimento rápido.
-2. **O Trevo** — sorte passageira, pequenos obstáculos que se resolvem.
-3. **O Navio** — viagens, mudanças e expansão.
-4. **A Casa** — lar, família, segurança e estrutura.
-5. **A Árvore** — saúde, crescimento lento e raízes.
-6. **As Nuvens** — dúvidas, confusão e instabilidade.
-7. **A Serpente** — traição, rivalidade ou desvio no caminho.
-8. **O Caixão** — fim de ciclo e transformação.
-9. **O Buquê** — alegria, convite, presente.
-10. **A Foice** — corte súbito, decisão rápida.
-11. **O Chicote** — discussões, conflitos e repetição.
-12. **Os Pássaros** — conversas, ansiedade, casal.
-13. **A Criança** — começos, inocência e novidade.
-14. **A Raposa** — esperteza, cuidado com falsidade.
-15. **O Urso** — poder, proteção, figura de autoridade.
-16. **A Estrela** — esperança, inspiração e brilho.
-17. **A Cegonha** — mudanças positivas e renovação.
-18. **O Cachorro** — amizade, lealdade e fidelidade.
-19. **A Torre** — instituições, isolamento, empresa.
-20. **O Jardim** — vida social, público e eventos.
-21. **A Montanha** — bloqueio, atraso, desafio a vencer.
-22. **Os Caminhos** — escolhas e decisões.
-23. **O Rato** — perdas, desgaste e preocupações.
-24. **O Coração** — amor, paixão e sentimento verdadeiro.
-25. **O Anel** — compromisso, aliança e contratos.
-26. **O Livro** — segredos, estudos, conhecimento.
-27. **A Carta** — mensagens, documentos e notícias escritas.
-28. **O Cigano** — o homem da leitura (o consulente ou a pessoa amada).
-29. **A Cigana** — a mulher da leitura (a consulente ou a pessoa amada).
-30. **Os Lírios** — paz, maturidade e harmonia.
-31. **O Sol** — sucesso, energia e vitória.
-32. **A Lua** — reconhecimento, intuição e romance.
-33. **A Chave** — solução, destino e abertura de portas.
-34. **Os Peixes** — dinheiro, negócios e prosperidade.
-35. **A Âncora** — estabilidade, firmeza e segurança.
-36. **A Cruz** — destino, provação e fé.
+## O amor
 
-## Por que o significado muda na tiragem
+**O Coração** (24), sentimento. **O Anel** (25), compromisso. **O Buquê** (9), convite e alegria. **Os Lírios** (30), amor maduro e paz. **A Lua** (32), romance. **Os Pássaros** (12), o casal e as conversas nervosas.
 
-No Baralho Cigano as cartas **conversam entre si**. O Coração ao lado do Anel fala de compromisso; o Coração ao lado da Serpente pede atenção a uma terceira pessoa. Por isso a leitura de um oraculista vai muito além da lista: ele combina as cartas, a posição de cada uma e os seus **dados natal**.
+## O dinheiro e o trabalho
 
-## Perguntas que o baralho cigano responde muito bem
+**Os Peixes** (34), dinheiro. **A Âncora** (35), estabilidade. **A Torre** (19), empresa e instituições. **O Trevo** (2), sorte pequena e rápida. **O Sol** (31), sucesso. **O Rato** (23), perda aos poucos.
 
-- "Ele(a) vai voltar?"
-- "Meu sócio é confiável?" (informe o nome completo e a data de nascimento dele)
-- "O dinheiro que estou esperando vai entrar?"
-- "Amanhã tenho entrevista — vai dar certo?"
+## Os caminhos e as notícias
 
-Para uma leitura com os seus dados, conheça o [oráculo do baralho cigano](/oraculos/baralho-cigano).
+**O Cavaleiro** (1), novidade chegando. **A Carta** (27), mensagem escrita. **O Navio** (3), viagem. **Os Caminhos** (22), escolha. **A Cegonha** (17), mudança boa. **A Estrela** (16), esperança. **A Chave** (33), solução. **O Livro** (26), segredo.
+
+## A casa e a base
+
+**A Casa** (4), família. **A Árvore** (5), saúde e raiz. **O Jardim** (20), vida social.
+
+## Os avisos
+
+**As Nuvens** (6), confusão. **O Caixão** (8), fim de ciclo. **A Foice** (10), corte. **O Chicote** (11), briga que se repete. **A Montanha** (21), bloqueio. **A Cruz** (36), prova e fé.
+
+## Pares que mudam o recado
+
+| Par | Leitura |
+|---|---|
+| Coração + Anel | relação que vira compromisso |
+| Coração + Foice | corte no amor, decisão súbita |
+| Cavaleiro + Carta | notícia por escrito, logo |
+| Peixes + Rato | dinheiro que escorre |
+| Peixes + Âncora | renda estável |
+| Montanha + Chave | o obstáculo tem saída |
+| Raposa + Livro | algo está sendo escondido |
+| Nuvens + Sol | a dúvida se esclarece |
+
+A segunda carta costuma dizer o que acontece com a primeira. Peixes e Rato é dinheiro se perdendo; Rato e Peixes é a perda que atinge o bolso.
+
+## Uma mesa de três cartas
+
+Pergunta: *ele está me levando a sério?* Saem **Cigano, Caminhos, Anel**. O homem está diante de uma escolha, e a escolha é o compromisso. Ele pensa no assunto, mas ainda não decidiu. A carta seguinte diria para que lado pende.
+
+## Um cuidado com as cartas de aviso
+
+O Caixão quase nunca fala de morte de alguém: fala de assunto que acabou. A Serpente não autoriza acusar ninguém. Aviso serve para olhar melhor, conversar e se proteger.
+
+## Perguntas frequentes
+
+**Preciso ler as 36 de uma vez?** Não. Comece com três e depois passe para cinco.
+
+**As cartas têm invertida?** No jeito tradicional, não. O sentido vem da vizinha.
+
+**Quer uma leitura completa?** Conheça o [oráculo do baralho cigano](/oraculos/baralho-cigano).
     `,
     category: 'cigano',
     author: 'Soraya Lenormand',
     date: '31/10/2026',
     publishedAt: '2026-10-31T10:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: '/blog/significado-das-cartas-do-baralho-cigano.jpg',
     altText: 'As 36 cartas do baralho cigano Lenormand dispostas em mandala',
     tags: ['Baralho Cigano', 'Significado das Cartas', 'Lenormand', 'Cartomancia'],
     views: 0,
     status: 'published',
-    focusKeyword: 'significado das cartas do baralho cigano',
-    relatedKeywords: ['36 cartas do baralho cigano', 'baralho cigano lenormand', 'carta do coração baralho cigano', 'baralho cigano amor'],
-    seoTitle: 'Significado das Cartas do Baralho Cigano (36 Cartas)',
+    focusKeyword: "significado das cartas do baralho cigano",
+    relatedKeywords: ["combinações do baralho cigano", "lenormand combinações", "baralho cigano amor", "36 cartas"],
+    seoTitle: "Significado das Cartas do Baralho Cigano em Combinação",
     seoDescription:
-      'Significado das cartas do baralho cigano: as 36 cartas do Lenormand explicadas no amor, trabalho e dinheiro. Faça a sua consulta agora.',
+      "Significado das cartas do baralho cigano quando saem juntas: as 36 separadas por assunto, pares que mudam o recado e uma mesa lida na prática.",
     internalLinks: ['/oraculos/baralho-cigano', '/especialistas'],
   },
   {
     id: 'b10',
-    title: 'Ele Vai Voltar? O Que o Tarot do Amor Revela Sobre a Volta',
+    title: "Ele Vai Voltar? Três Perguntas Melhores para Fazer ao Tarot",
     slug: 'ele-vai-voltar-tarot-do-amor',
     summary:
-      'Ele vai voltar? Veja como o tarot do amor responde sobre reconciliação, quais cartas indicam volta e por que os dados natal dos dois fazem diferença.',
+      "Três perguntas que trazem mais clareza do que \"ele volta?\", com cartas e exemplo de leitura.",
     content: `
-# Ele vai voltar? O que o Tarot do Amor revela
+**Ele vai voltar?** Quem pergunta isso quase sempre já perguntou dez vezes: para a amiga, para o celular, para o teto do quarto. As cartas podem responder, mas respondem melhor quando a pergunta abre uma porta em vez de só medir a espera.
 
-"**Ele vai voltar?**" é a pergunta mais feita nas consultas de amor — e é natural. Quando um relacionamento termina, a dúvida tira o sono. O Tarot do Amor ajuda a enxergar o que está por trás do afastamento, os sentimentos que ainda existem e o caminho mais provável.
+## Pergunta 1: o que ainda existe entre nós?
 
-## Como o tarot responde se ele vai voltar
+Aqui o tarot mostra se há sentimento, saudade ou só costume.
 
-Uma boa leitura de reconciliação olha três coisas: **o que ele sente hoje**, **o que impede a volta** e **o desfecho indicado**. No ORACULOS.TS a leitura cruza os **dados natal dos dois** — o seu nome de solteira e data de nascimento e os dele — com a energia do dia, o que deixa a resposta muito mais precisa do que uma tiragem genérica.
+- **Seis de Copas:** saudade do que foi bom.
+- **Dois de Copas:** ainda há troca.
+- **Quatro de Copas:** desinteresse, cabeça em outro lugar.
+- **A Lua:** há sentimento, mas também há coisa não dita.
 
-## Cartas que indicam volta
+## Pergunta 2: o que precisaria mudar para dar certo?
 
-- **Seis de Copas** — saudade e retorno ao passado afetivo.
-- **O Julgamento** — segunda chance, reencontro.
-- **Dois de Copas** — reconexão e reciprocidade.
-- **A Estrela** — esperança renovada entre os dois.
-- **Ás de Copas** — o sentimento renasce.
+É a mais importante e a menos feita. Uma volta sem mudança costuma ter o mesmo fim.
 
-## Cartas que pedem para seguir em frente
+- **A Justiça:** acordo claro, cada um com a sua parte.
+- **A Temperança:** paciência, conversa sem grito.
+- **O Imperador:** limite e responsabilidade.
+- **O Louco:** falta de compromisso de um dos lados.
 
-- **Oito de Copas** — ele está se afastando por escolha.
-- **A Torre** — o vínculo se rompeu de forma estrutural.
-- **Cinco de Espadas** — orgulho e disputa impedindo o diálogo.
+## Pergunta 3: o que é melhor para mim agora?
 
-## Uma tiragem de cinco cartas para reconciliação
+Às vezes as cartas sobre ele são boas e as cartas sobre você pedem distância. As duas coisas podem ser verdade ao mesmo tempo.
 
-Se você quer acompanhar o jogo entendendo cada casa, esta tiragem simples responde bem:
+- **A Estrela:** curar primeiro.
+- **O Eremita:** tempo sozinha, sem castigo.
+- **Oito de Copas:** é você quem já está indo embora.
+- **O Julgamento:** chance de recomeço, com os olhos abertos.
 
-1. **O que ele sente hoje.**
-2. **O que você sente de verdade**, sem a saudade enfeitando.
-3. **O que separou vocês.**
-4. **O que pode aproximar.**
-5. **Para onde a história caminha** se nada mudar.
+## Um exemplo de leitura
 
-A terceira carta costuma ser a mais importante. Se o que separou continua do mesmo jeito, até uma volta tende a repetir o mesmo fim.
+Saem **Seis de Copas, A Justiça e A Estrela**. Existe saudade. Para dar certo, seria preciso um acordo que nunca houve. Para você, agora, o conselho é se refazer. A leitura não fecha a porta: diz que, se ele voltar, encontre uma pessoa inteira, com condições claras.
 
-## O que você pode fazer agora
+## O que fazer enquanto isso
 
-1. **Não pergunte por ansiedade toda hora** — uma leitura bem feita vale mais que dez rápidas.
-2. **Informe o nome completo e a data de nascimento dele** para a leitura de compatibilidade.
-3. **Ouça o conselho do jogo**: às vezes a resposta é "sim, mas não do jeito antigo".
+- não vigie as redes dele: cada olhada recomeça a contagem;
+- escreva a mensagem que você quer mandar e guarde até amanhã;
+- volte a uma coisa que você deixou de fazer por causa do namoro;
+- marque uma data para reler as cartas, não todos os dias.
 
-Para uma leitura com os seus dados, conheça o [oráculo do tarot](/oraculos/tarot).
+## Quando a resposta certa é não querer a volta
+
+Se havia medo, ameaça, humilhação ou agressão, a pergunta não é se ele volta, e sim como você fica segura. Ligue **180**, a Central de Atendimento à Mulher. Em perigo, **190**. Se a tristeza estiver pesada demais, o **CVV** ouve pelo **188**, de graça.
+
+## Sobre amarração
+
+Nenhum jogo sério promete trazer alguém contra a vontade. Amor obrigado não é amor, e quem cobra para isso vende a sua ansiedade de volta para você.
 
 ## Perguntas frequentes
 
-**O tarot pode dizer quando ele vai voltar?** Pode indicar períodos favoráveis, especialmente se você citar uma data ("ele faz aniversário dia 15"): o oráculo considera a energia daquele dia.
+**O tarot dá uma data?** Ele mostra ritmo, se está perto ou longe. Quem decide é a pessoa.
 
-**E se eu não souber a data de nascimento dele?** A leitura ainda é feita, mas com a data ela fica muito mais completa.
+**Preciso da data de nascimento dele?** Ajuda, mas não é obrigatória.
+
+**Onde pergunto?** No [oráculo do tarot](/oraculos/tarot) ou, para perguntas bem práticas, no [baralho cigano](/oraculos/baralho-cigano).
     `,
     category: 'tarot',
     author: 'Iara das Águas',
     date: '31/10/2026',
     publishedAt: '2026-10-31T11:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "2 min",
     coverImage: '/blog/ele-vai-voltar-tarot-do-amor.jpg',
     altText: 'Cartas de tarot do amor com o Seis de Copas e o Julgamento',
     tags: ['Ele Vai Voltar', 'Tarot do Amor', 'Reconciliação', 'Consulta de Amor'],
     views: 0,
     status: 'published',
-    focusKeyword: 'ele vai voltar',
-    relatedKeywords: ['tarot ele vai voltar', 'meu ex vai voltar', 'tarot do amor reconciliação', 'ele ainda me ama tarot'],
-    seoTitle: 'Ele Vai Voltar? O Que o Tarot do Amor Revela',
+    focusKeyword: "ele vai voltar",
+    relatedKeywords: ["tarot do amor", "meu ex vai voltar", "reconciliação tarot", "ele ainda me ama"],
+    seoTitle: "Ele Vai Voltar? Três Perguntas Melhores ao Tarot",
     seoDescription:
-      'Ele vai voltar? Descubra o que o tarot do amor revela sobre reconciliação, as cartas que indicam volta e como saber. Consulte com sigilo total.',
+      "Ele vai voltar? Antes de repetir a pergunta, veja três jeitos melhores de consultar o tarot do amor, com cartas, exemplo de leitura e o que fazer na espera.",
     internalLinks: ['/oraculos/tarot', '/especialistas'],
   },
   {
     id: 'b11',
-    title: 'Como Descobrir Meu Orixá: Jogo de Búzios e Sinais da Sua Cabeça',
+    title: "Como Descobrir Meu Orixá sem Cair em Promessa Fácil",
     slug: 'como-descobrir-meu-orixa',
     summary:
-      'Como descobrir meu orixá de cabeça? Entenda o papel do jogo de búzios, os sinais de cada Orixá e por que a data de nascimento sozinha não basta.',
+      "O que o jogo mostra, o que é juntó, por que as respostas variam e os sinais de alerta numa consulta.",
     content: `
-# Como descobrir meu Orixá de cabeça
+**Como descobrir meu orixá** é uma pergunta com muita resposta apressada na internet. Um teste diz Iansã, outro diz Oxum, a tia jura que é Ogum. Vamos por partes, do que é tradição ao que é só brincadeira.
 
-"**Como descobrir meu Orixá?**" é uma das perguntas mais bonitas que alguém pode fazer, porque é um pedido de reencontro com a própria ancestralidade. Nas tradições afro-brasileiras, o Orixá de cabeça (o "dono do Orí") rege a sua personalidade, os seus caminhos e a forma como você reage à vida.
+## O que significa orixá de cabeça
 
-## O jogo de búzios é o caminho tradicional
+Na tradição, cada pessoa tem um orixá que rege o **orí**, a cabeça. É ele quem dá o tom do temperamento e dos caminhos. Ao lado dele vem o **juntó**, o segundo orixá, que acompanha e equilibra. Muita gente se reconhece mais no segundo, e daí nasce boa parte da confusão.
 
-A forma tradicional de saber quem é o seu Orixá é o **jogo de búzios**, feito por uma mãe ou um pai de santo. Os 16 búzios caem na peneira e as "quedas" (odùs) revelam qual Orixá responde pela sua cabeça e quais caminham junto com você. Calculadoras pela data de nascimento podem ser divertidas, mas **não substituem o jogo**.
+## Quem confirma
 
-## Sinais de alguns Orixás
+O **jogo de búzios**, feito por mãe ou pai de santo. É o caminho reconhecido no Candomblé e em muitas casas de Umbanda. Uma consulta à distância pode dar sinais e orientar a busca. A confirmação e qualquer obrigação são do terreiro.
 
-- **Ogum** — coragem, impaciência, gosto por desafios e por abrir caminhos.
-- **Oxum** — doçura, vaidade, intuição forte e amor pela prosperidade.
-- **Iansã** — intensidade, liderança, mudanças rápidas.
-- **Xangô** — senso de justiça, firmeza e carisma.
-- **Iemanjá** — cuidado maternal, acolhimento e emoção profunda.
-- **Oxóssi** — liberdade, estratégia e busca de conhecimento.
-- **Oxalá** — calma, paciência e paz.
-- **Obaluaê/Omolu** — introspecção, cura e transformação.
+## E a data de nascimento?
 
-## Por que o jogo às vezes precisa ser repetido
+Serve para conhecer a pessoa, não para fechar questão. O dia da semana em que alguém nasceu costuma ser ligado a um orixá, mas a mesma terça-feira traz ao mundo filhos de todos eles.
 
-Não é raro ouvir nomes diferentes em casas diferentes. Isso acontece por alguns motivos: o Orixá que responde no dia pode ser o que está cuidando daquele momento, e não o dono da cabeça; as nações têm fundamentos próprios; e a cabeça de quem está muito abalado pode não "abrir" bem. Por isso, muitas casas preferem confirmar o Orixá com calma, em mais de um jogo, antes de qualquer obrigação.
+## Um retrato rápido de cada um
 
-## Como se preparar para o jogo
+| Orixá | Jeito dos filhos |
+|---|---|
+| Ogum | abre caminho, perde a paciência |
+| Oxóssi | livre, observador, bom de estratégia |
+| Xangô | firme, justo, carismático |
+| Oxum | doce, vaidosa, percebe tudo |
+| Iansã | intensa, rápida, não foge de tempestade |
+| Iemanjá | acolhe, cuida, sente demais |
+| Omolu | reservado, ligado à cura |
+| Oxalá | calmo, paciente, pacificador |
 
-- Vá com a cabeça tranquila e com uma pergunta clara.
-- Leve o nome completo e a data de nascimento.
-- Conte o que está vivendo, sem esconder o que pesa.
-- Desconfie de quem cobra caro para "assentar" um Orixá no mesmo dia em que o descobriu.
+Use como espelho, não como prova. Todo mundo tem um dia de Iansã.
 
-## O que o jogo de búzios também mostra
+## Por que duas casas dizem nomes diferentes
 
-Além do Orixá de cabeça, o jogo revela **caminhos abertos e fechados**, proteção, recados para amor, trabalho e saúde espiritual — sempre com respeito à tradição e ao seu livre-arbítrio.
+- o orixá que respondeu naquele dia pode estar cuidando do momento, não da cabeça;
+- as nações têm fundamentos próprios;
+- quem está muito abalado às vezes não "abre" bem no jogo.
 
-Para uma leitura com os seus dados, conheça o [jogo de búzios da casa](/oraculos/buzios).
+Por isso casas sérias não têm pressa. Preferem confirmar em mais de um jogo.
+
+## Sinais de alerta
+
+Desconfie quando alguém:
+
+1. diz o seu orixá e, no mesmo minuto, cobra caro para assentar;
+2. ameaça com desgraça se você não fizer a obrigação;
+3. pede segredo da sua família sobre o dinheiro;
+4. manda parar remédio ou tratamento.
+
+Axé não precisa de ameaça. Se você já caiu numa dessas, a culpa não é sua, e a polícia pode registrar a queixa.
+
+## Enquanto a resposta não vem
+
+Conheça uma casa, assista a uma gira ou a uma festa pública, converse com os mais velhos, ouça os cantos. O orixá costuma ser reconhecido no convívio, muito antes da confirmação.
 
 ## Perguntas frequentes
 
-**Dá para descobrir o Orixá só pela data de nascimento?** A data ajuda a conhecer a pessoa, mas na tradição quem confirma o Orixá é o jogo de búzios.
+**Meu orixá pode mudar?** O de cabeça, na tradição, não muda. O que muda é o orixá que está cuidando de cada fase.
 
-**Posso ter mais de um Orixá?** Sim. Há o Orixá de cabeça (o principal) e os que caminham junto (juntó).
+**Preciso me iniciar?** Não. Muita gente tem devoção a vida toda sem iniciação.
+
+**Por onde começo?** Pelo [jogo de búzios](/oraculos/buzios), e depois leia sobre [os odus e os seus assuntos](/blog/significado-dos-odus-jogo-de-buzios).
     `,
     category: 'buzios',
     author: 'Mãe Serena de Oya',
     date: '31/10/2026',
     publishedAt: '2026-10-31T12:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: '/blog/como-descobrir-meu-orixa.jpg',
     altText: 'Jogo de búzios na peneira para descobrir o Orixá de cabeça',
     tags: ['Como Descobrir Meu Orixá', 'Jogo de Búzios', 'Orixás', 'Umbanda e Candomblé'],
     views: 0,
     status: 'published',
-    focusKeyword: 'como descobrir meu orixá',
-    relatedKeywords: ['qual meu orixá', 'orixá de cabeça', 'jogo de búzios online', 'descobrir orixá pela data'],
-    seoTitle: 'Como Descobrir Meu Orixá de Cabeça (Búzios)',
+    focusKeyword: "como descobrir meu orixá",
+    relatedKeywords: ["orixá de cabeça", "juntó", "orixá pela data de nascimento", "jogo de búzios orixá"],
+    seoTitle: "Como Descobrir Meu Orixá sem Promessa Fácil",
     seoDescription:
-      'Como descobrir meu orixá de cabeça? Veja os sinais de cada Orixá e por que o jogo de búzios é o caminho tradicional. Veja como se preparar.',
+      "Como descobrir meu orixá com seriedade: o que o jogo mostra, o que é orixá de cabeça e juntó, por que as respostas variam e os sinais de alerta.",
     internalLinks: ['/oraculos/buzios', '/oraculos/ifa', '/especialistas'],
   },
   {
     id: 'b12',
-    title: 'Numerologia do Nome: Como Calcular e o Que Seu Número Revela',
+    title: "Numerologia do Nome na Prática: um Exemplo do Começo ao Fim",
     slug: 'numerologia-do-nome-como-calcular',
     summary:
-      'Aprenda a numerologia do nome passo a passo: a tabela pitagórica, como calcular o número de expressão e por que usar o nome de solteiro(a).',
+      "Uma conta inteira, letra por letra, com os três números que saem do nome e os erros mais comuns.",
     content: `
-# Numerologia do nome: como calcular o seu número
+A **numerologia do nome** se aprende fazendo uma vez. Em vez de decorar regra, acompanhe a conta de um nome inventado, **João Pedro Lima**, e depois troque pelo seu.
 
-A **numerologia do nome** revela talentos, desafios e a forma como você se expressa no mundo. O cálculo é simples, e você pode fazer agora mesmo com a tabela pitagórica — o segredo é usar o **nome completo de solteiro(a)**, exatamente como foi registrado.
+## A tabela das letras
 
-## Tabela pitagórica
+| Número | Letras |
+|---|---|
+| 1 | A, J, S |
+| 2 | B, K, T |
+| 3 | C, L, U |
+| 4 | D, M, V |
+| 5 | E, N, W |
+| 6 | F, O, X |
+| 7 | G, P, Y |
+| 8 | H, Q, Z |
+| 9 | I, R |
 
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|
-| A J S | B K T | C L U | D M V | E N W | F O X | G P Y | H Q Z | I R |
+Acento e til não contam: João vira JOAO. O **Ç** entra como C.
 
-## Como calcular passo a passo
+## Conta 1: o número de expressão
 
-1. Escreva o nome completo de solteiro(a), sem acentos.
-2. Troque cada letra pelo número da tabela.
-3. Some tudo.
-4. Reduza a soma até ficar com um dígito de 1 a 9 — exceto **11, 22 e 33**, os números mestres, que não se reduzem.
+Some todas as letras.
 
-**Exemplo:** ANA = 1 + 5 + 1 = **7**.
+- JOAO: 1 + 6 + 1 + 6 = **14**
+- PEDRO: 7 + 5 + 4 + 9 + 6 = **31**
+- LIMA: 3 + 9 + 4 + 1 = **17**
 
-**Exemplo com nome composto:** MARIA DA SILVA. Maria soma 24 (4 + 1 + 9 + 9 + 1), Da soma 5 (4 + 1) e Silva soma 18 (1 + 9 + 3 + 4 + 1). O total é 47, e 4 + 7 = **11**, um número mestre, que não se reduz.
+Total: 14 + 31 + 17 = 62. Depois, 6 + 2 = **8**.
 
-## Vogais e consoantes: os outros dois números do nome
+A expressão é o jeito de agir no mundo. O oito fala de gestão, conquista e força para o que é material.
 
-Com a mesma tabela, dá para ir além da expressão:
+## Conta 2: o número da alma
 
-- **Número da alma:** some só as vogais. Mostra o que a pessoa deseja por dentro.
-- **Número da personalidade:** some só as consoantes. Mostra a primeira impressão que ela causa.
+Agora só as vogais: O, A, O, E, O, I, A. São 6 + 1 + 6 + 5 + 6 + 9 + 1 = 34, e 3 + 4 = **7**.
 
-Quando a alma e a personalidade são muito diferentes, a pessoa costuma ouvir que "não parece ser assim".
+A alma mostra o que a pessoa quer por dentro. O sete quer silêncio, estudo e resposta profunda.
 
-## O que cada número de expressão revela
+## Conta 3: o número da personalidade
 
-- **1** — liderança, iniciativa, independência.
-- **2** — diplomacia, parceria, sensibilidade.
-- **3** — comunicação, criatividade, alegria.
-- **4** — disciplina, trabalho, segurança.
-- **5** — liberdade, mudança, versatilidade.
-- **6** — amor, família, responsabilidade.
-- **7** — análise, espiritualidade, introspecção.
-- **8** — poder material, conquistas, gestão.
-- **9** — generosidade, sabedoria, encerramentos.
-- **11, 22, 33** — números mestres de grande missão.
+Só as consoantes: J, P, D, R, L, M. São 1 + 7 + 4 + 9 + 3 + 4 = 28, depois 10, depois **1**.
 
-## Nome + data de nascimento: o mapa completo
+A personalidade é a primeira impressão. O um parece decidido e independente.
 
-O nome mostra **como você se expressa**; a data de nascimento mostra o **caminho de vida**. Juntos, com o **dia pessoal** de hoje, eles formam o mapa que a numerologia do ORACULOS.TS usa para responder perguntas como "qual o melhor dia para assinar o contrato?".
+## Juntando os três
 
-Para uma leitura com os seus dados, conheça o [oráculo da numerologia](/oraculos/numerologia).
+Os outros veem em João Pedro um líder (1). Ele age como quem constrói e administra (8). Por dentro, precisa de tempo sozinho para pensar (7). Quando a agenda não deixa esse espaço, ele cansa sem saber por quê. Essa é a utilidade do nome: não prende ninguém num número, mas mostra onde a vida aperta.
+
+Uma forma de conferir: a soma das vogais com a das consoantes tem de dar a soma total. 34 + 28 = 62. Bateu.
+
+## Os erros mais comuns
+
+- **Usar apelido ou nome de casada.** Vale o nome completo do registro de nascimento.
+- **Reduzir 11, 22 e 33.** São números mestres e ficam como estão.
+- **Esquecer o "da" e o "dos".** Entram na conta.
+- **Trocar de tabela no meio.** Existem outras tradições, com outros valores. Escolha uma.
+
+## E o nome que uso hoje?
+
+O nome artístico, o social e o de casada também têm número. Eles mostram a energia que a pessoa vestiu depois, por cima da original. Nenhum apaga o primeiro.
+
+## Nome e data, juntos
+
+O nome diz como você age. A data de nascimento dá o **caminho de vida**, a estrada. Uma leitura inteira olha os dois, mais o ano pessoal, que muda a cada aniversário.
+
+## Perguntas frequentes
+
+**Vale mudar a assinatura para mudar a sorte?** Pode ajudar a se ver de outro jeito, mas número não paga conta. Desconfie de quem promete riqueza por uma letra a mais.
+
+**Dá para comparar dois nomes?** Dá. É o começo da leitura de casal e de sociedade.
+
+**Quer o mapa completo?** Veja o [oráculo da numerologia](/oraculos/numerologia).
     `,
     category: 'numerologia',
     author: 'Gabriel Áurea',
     date: '31/10/2026',
     publishedAt: '2026-10-31T13:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: '/blog/numerologia-do-nome-como-calcular.jpg',
     altText: 'Tabela pitagórica para calcular a numerologia do nome',
     tags: ['Numerologia do Nome', 'Tabela Pitagórica', 'Número de Expressão', 'Numerologia'],
     views: 0,
     status: 'published',
-    focusKeyword: 'numerologia do nome',
-    relatedKeywords: ['como calcular numerologia do nome', 'tabela pitagórica', 'número de expressão', 'numerologia grátis'],
-    seoTitle: 'Numerologia do Nome: Como Calcular Passo a Passo',
+    focusKeyword: "numerologia do nome",
+    relatedKeywords: ["como calcular numerologia", "número da alma", "número de expressão", "número da personalidade", "tabela pitagórica"],
+    seoTitle: "Numerologia do Nome: Exemplo do Começo ao Fim",
     seoDescription:
-      'Numerologia do nome passo a passo: a tabela pitagórica, como calcular seu número de expressão e o que ele revela. Peça o seu mapa completo.',
+      "Numerologia do nome com exemplo completo: a conta letra por letra, os três números que saem do nome, os erros mais comuns e o que fazer com o resultado.",
     internalLinks: ['/oraculos/numerologia', '/oraculos/astrologia', '/especialistas'],
   },
   {
     id: 'b13',
-    title: 'Vou Conseguir o Emprego? Consulta de Tarot para Entrevista e Vaga',
+    title: "Vou Conseguir o Emprego? Antes, Durante e Depois da Entrevista",
     slug: 'vou-conseguir-o-emprego-tarot',
     summary:
-      'Vou conseguir o emprego? Veja como o tarot lê entrevistas, a energia de quem decide a vaga e por que a data da entrevista muda a resposta.',
+      "O que perguntar ao tarot antes da entrevista, no dia e durante a espera, com cartas e exemplo.",
     content: `
-# Vou conseguir o emprego? O que o Tarot mostra
+**Vou conseguir o emprego?** A pergunta muda conforme o dia. Antes da entrevista, ela quer dizer "estou pronto?". Depois, quer dizer "por que ninguém liga?". O tarot responde melhor quando você pergunta pela fase em que está.
 
-"**Vou conseguir o emprego?**" — a espera por uma resposta de entrevista pode ser angustiante. O Tarot ajuda a entender a energia da decisão, como você foi percebido e o que fazer para fortalecer a sua chance.
+## Antes: a preparação
 
-## Como funciona a leitura para emprego
+Boas perguntas:
 
-No ORACULOS.TS, a leitura para emprego cruza:
+- o que eu preciso mostrar nessa conversa?
+- o que pode me atrapalhar?
 
-- **Seus dados natal** (nome de solteiro e data de nascimento);
-- **A data da entrevista** — "amanhã tenho entrevista" ou "daqui 4 dias" — com a energia exata daquele dia;
-- **A pessoa que decide a vaga**, se você informar o nome completo e a data de nascimento do gerente ou recrutador.
+Cartas que animam: **O Mago**, que tem as ferramentas na mesa, e **O Oito de Ouros**, a do trabalho bem treinado. Carta que avisa: **O Sete de Espadas**, para não aumentar o currículo nem esconder o que vão descobrir.
 
-Assim a leitura não é só "vai dar certo?", mas **como** e **quando**.
+## Durante: o dia da entrevista
 
-## Cartas favoráveis para emprego
+Uma carta só basta, com a pergunta "qual atitude me ajuda hoje?".
 
-- **O Sol** e **O Mundo** — aprovação e conquista.
-- **Três de Ouros** — reconhecimento do seu trabalho.
-- **Oito de Ouros** — dedicação recompensada.
-- **O Carro** — vitória pela determinação.
+- **A Força:** firmeza com calma.
+- **O Imperador:** postura e clareza.
+- **A Rainha de Espadas:** resposta curta e honesta.
+- **O Cavaleiro de Paus:** entusiasmo, sem atropelar quem pergunta.
 
-## Cartas que pedem estratégia
+## Depois: a espera
 
-- **Sete de Espadas** — cuidado com o que é dito; prepare-se melhor.
-- **Quatro de Ouros** — a empresa está insegura em contratar.
-- **O Enforcado** — demora na resposta, não desista.
+É a fase em que mais se consulta, e a que mais cansa.
 
-## Uma tiragem de quatro cartas para a vaga
+| Carta | O que costuma dizer |
+|---|---|
+| O Sol | resposta boa |
+| O Mundo | processo que se completa |
+| Três de Ouros | reconheceram o seu trabalho |
+| O Enforcado | demora; ainda não decidiram |
+| Quatro de Ouros | orçamento apertado do lado de lá |
+| Cinco de Paus | concorrência forte |
 
-1. **Como você chega** à entrevista.
-2. **Como a empresa vê você.**
-3. **O obstáculo**: concorrência, salário, demora ou algo que não foi dito.
-4. **O desfecho** mais provável, mantida a atitude de hoje.
+## Um exemplo de leitura
 
-Se a carta do obstáculo for de espadas, o problema está na comunicação. Se for de ouros, costuma ser salário ou orçamento. Se for de paus, é disputa com outro candidato. Se for de copas, a dúvida é sua: talvez você não queira tanto essa vaga.
+Três cartas: **Oito de Ouros, Cinco de Paus, O Enforcado**. Você chegou preparado. Há outros candidatos bons. A decisão está parada. A leitura não diz não: diz *espere e se faça lembrar*. Um e-mail educado agradecendo a conversa cabe bem aqui.
 
-## Dicas para o dia da entrevista
+## E se a resposta for não?
 
-1. Pergunte ao oráculo qual atitude favorece você naquele dia.
-2. Se o dia for regido por Mercúrio (quarta-feira), capriche na comunicação.
-3. Depois da entrevista, uma nova leitura pode mostrar o momento da resposta.
+O não das cartas costuma ser daquela vaga. Faça outra pergunta em seguida: *onde está a porta aberta?* É comum a segunda leitura mostrar um caminho que a primeira ansiedade escondia, como um curso, um contato antigo ou uma área vizinha.
+
+## O que as cartas não fazem
+
+Elas não mandam currículo, não chegam na hora por você e não substituem a conversa com quem contrata. Também não vale pedir demissão só porque saiu O Sol: assine primeiro, comemore depois.
+
+## O que levar para a consulta
+
+- o cargo e a data da entrevista;
+- o seu nome completo e a data de nascimento;
+- se souber, o nome de quem vai decidir.
 
 ## Perguntas frequentes
 
-**Posso perguntar antes de mandar o currículo?** Pode. A leitura mostra se o momento favorece a mudança e o que ajustar antes de se candidatar.
+**Posso perguntar sobre o salário?** Pode, e vale perguntar também se o trabalho faz bem para você. Dinheiro bom em lugar ruim custa caro.
 
-**E se as cartas disserem não?** O não costuma falar daquela vaga, não da sua carreira. Vale perguntar em seguida onde está a porta aberta.
+**Devo aceitar a primeira proposta?** Pergunte o que se ganha e o que se perde nos dois lados e compare as duas mesas.
 
-**Quando a resposta sai?** O tarot indica o ritmo, rápido ou demorado. O prazo exato depende da empresa, e um e-mail educado depois de uma semana continua sendo um bom caminho.
-
-Para uma leitura com os seus dados, conheça o [oráculo do tarot](/oraculos/tarot).
+**Onde pergunto?** No [oráculo do tarot](/oraculos/tarot) ou, para escolher uma data, na [numerologia](/oraculos/numerologia).
     `,
     category: 'tarot',
     author: 'Guilherme Solis',
     date: '31/10/2026',
     publishedAt: '2026-10-31T14:00:00.000-03:00',
-    updatedAt: '2026-12-25T09:00:00.000-03:00',
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "2 min",
     coverImage: '/blog/vou-conseguir-o-emprego-tarot.jpg',
     altText: 'Tarot para entrevista de emprego com o Três de Ouros',
     tags: ['Vou Conseguir o Emprego', 'Tarot do Trabalho', 'Entrevista de Emprego', 'Carreira'],
     views: 0,
     status: 'published',
-    focusKeyword: 'vou conseguir o emprego',
-    relatedKeywords: ['tarot emprego', 'tarot entrevista de emprego', 'vou passar na entrevista', 'tarot trabalho'],
-    seoTitle: 'Vou Conseguir o Emprego? Tarot para Entrevista',
+    focusKeyword: "vou conseguir o emprego",
+    relatedKeywords: ["tarot entrevista de emprego", "tarot trabalho", "vou passar na entrevista", "tarot carreira"],
+    seoTitle: "Vou Conseguir o Emprego? Tarot Antes e Depois da Entrevista",
     seoDescription:
-      'Vou conseguir o emprego? Veja como o tarot lê a entrevista, quem decide a vaga e a energia do dia. Faça sua pergunta e consulte agora mesmo.',
+      "Vou conseguir o emprego? O que perguntar ao tarot antes da entrevista, no dia e na espera pela resposta, com as cartas de cada fase e um exemplo de leitura.",
     internalLinks: ['/oraculos/tarot', '/oraculos/numerologia', '/especialistas'],
   },
 ];
