@@ -9,830 +9,965 @@ import { BLOG_PILLAR_POSTS } from './blogPillarPosts';
 export const CANONICAL_BLOG_POSTS: BlogPost[] = [
   {
     id: "casa-quem-foi-sao-cipriano",
-    title: "Quem Foi São Cipriano: a História do Feiticeiro Que Virou Santo",
+    title: "São Cipriano e Justina: a Lenda, o Santo e a Capa Preta",
     slug: "quem-foi-sao-cipriano",
-    summary: "A vida de São Cipriano de Antioquia: o feiticeiro que estudou magia na Babilônia, não venceu a fé de Justina, queimou os seus livros e morreu mártir.",
+    summary: "A lenda do feiticeiro vencido por uma moça que rezava, o que é história e de onde veio o livro.",
     content: `
-**Quem foi São Cipriano?** A tradição conta a vida de um homem que esteve dos dois lados: primeiro o maior feiticeiro do seu tempo, depois um santo cristão que morreu pela fé. É essa virada que faz dele, até hoje, um dos nomes mais procurados por quem estuda magia, oração e cartas.
+A história de **São Cipriano e Justina** começa com um pedido errado. Um rapaz apaixonado não aceitou ouvir "não" e foi bater na porta do feiticeiro mais temido de Antioquia. O que aconteceu depois mudou a vida dos três.
 
-## O menino entregue aos deuses
+## O feiticeiro que sabia tudo
 
-Cipriano nasceu em Antioquia, entre a Síria e a Arábia, numa família rica e pagã. Os pais perceberam cedo o talento do filho e o destinaram ao serviço dos deuses. Ele aprendeu os ritos, os sacrifícios e os mistérios do seu povo. Aos trinta anos viajou à Babilônia para estudar a astrologia e os segredos dos caldeus, e voltou dono de uma fama que corria longe.
+Filho de família rica e pagã, Cipriano foi entregue ainda menino ao serviço dos deuses. Aprendeu ritos e sacrifícios e, aos trinta anos, foi à Babilônia estudar os astros com os caldeus. Voltou com fama de quem não perdia uma causa.
 
-## Justina, a moça que a magia não venceu
+## A moça que não se dobrou
 
-Em Antioquia vivia Justina, jovem cristã. Um rapaz chamado Aglaide se apaixonou por ela, foi recusado e procurou Cipriano para conseguir pela feitiçaria o que não conseguiu pelo coração. O feiticeiro usou tudo o que sabia. Nada deu certo: Justina rezava, fazia o sinal da cruz e os espíritos fugiam.
+Justina era jovem e cristã. **Aglaide**, o rapaz recusado, queria que a magia fizesse o que o coração dela não fez. Cipriano mandou espírito atrás de espírito. Ela rezava, fazia o sinal da cruz, e eles voltavam de mãos vazias.
 
-Foi essa derrota que mudou a vida dele. Se existia uma força contra a qual toda a sua arte não valia nada, pensou, era a essa força que ele devia servir. A história guarda também uma lição que continua atual: **nenhuma magia vence a vontade de outra pessoa**.
+O feiticeiro não ficou com raiva. Ficou curioso. Se havia uma força maior que a dele, queria conhecê-la.
 
-## A conversão e os livros queimados
+## A virada
 
-Cipriano procurou Eusébio, antigo colega de estudos e cristão. Queimou os livros de magia diante de todos, deu os bens aos pobres e pediu o batismo. Como penitência, quis o trabalho mais humilde da igreja: varrer o chão.
+Ele procurou **Eusébio**, antigo colega de estudos, já cristão. Queimou os livros de magia em público, repartiu os bens com os pobres e pediu o batismo. De mestre temido, passou a varrer o chão da igreja, porque assim quis.
 
-## O martírio e o dia de São Cipriano
+Na perseguição do imperador **Diocleciano**, Cipriano e Justina foram presos e mortos. O dia lembrado pela tradição é **26 de setembro**.
 
-Na perseguição do imperador Diocleciano, Cipriano e Justina foram presos, torturados e mortos. A tradição marca a data de **26 de setembro**, lembrada até hoje como o dia de São Cipriano.
+## O que é lenda e o que é história
 
-Os historiadores fazem uma observação importante: a lenda do feiticeiro de Antioquia costuma se misturar com a figura de **São Cipriano de Cartago**, bispo do século III, que foi outra pessoa.
+| O que se conta | O que se sabe |
+|---|---|
+| Cipriano de Antioquia foi feiticeiro e virou mártir | é a lenda, passada de geração em geração |
+| Cipriano de Cartago foi bispo no século III | é outra pessoa, bem documentada |
+| Ele escreveu o Livro de São Cipriano | não; o livro surgiu muito depois |
 
-## De onde veio o Livro de São Cipriano
+A confusão entre os dois Ciprianos é antiga e aparece até em textos de igreja.
 
-O santo queimou os seus livros, mas o nome dele ficou ligado à magia popular. Em Portugal e no Brasil circularam muitas edições do **Livro de São Cipriano**, com orações, esconjuros, histórias de tesouros encantados, sonhos e maneiras de deitar as cartas. A versão conhecida no Brasil como *Capa Preta* é parente dessas edições portuguesas.
+## E o livro da Capa Preta?
 
-## São Cipriano hoje
+A ironia é grande: o santo que queimou os livros deu nome a um dos livros mais procurados do Brasil. As edições vieram de Portugal, com orações, esconjuros, tesouros encantados, sonhos e modos de deitar as cartas. A **Capa Preta** brasileira é parente delas. Não há um original escrito por ele guardado em lugar nenhum; há uma tradição de impressos, cada um com o seu recheio.
 
-Quem procura São Cipriano costuma buscar três coisas:
+## Por que essa história ainda importa
 
-- **Proteção**, com a [Oração de São Cipriano](/blog/oracao-de-sao-cipriano), feita para desligar o mal que foi ligado;
-- **Respostas**, com as [cartas de São Cipriano](/blog/cartas-de-sao-cipriano-significado), um jogo de quarenta cartas;
-- **Exemplo**, porque a vida dele mostra que ninguém está preso ao que já fez.
+- Porque lembra que **ninguém se obriga a amar**. Nem o maior feiticeiro conseguiu.
+- Porque mostra que é possível mudar de lado, mesmo depois de muito erro.
+- Porque explica por que a oração do santo pede para **desligar**, e não para prender.
 
 ## Perguntas frequentes
 
-**São Cipriano é santo da Igreja Católica?** Cipriano e Justina foram celebrados durante séculos em 26 de setembro. A figura dele vive sobretudo na devoção popular.
+**Ter o livro em casa faz mal?** Não. É um livro. O que pesa é a intenção de quem usa.
 
-**São Cipriano faz mal?** Não. A história é justamente a de quem deixou de fazer o mal. A oração dele pede para desfazer, desligar e libertar.
+**São Cipriano é da Umbanda?** A devoção a ele está em muitas casas de Umbanda e também no catolicismo popular.
 
-**Como consultar São Cipriano?** Pelas cartas. Veja [como funciona o oráculo de São Cipriano](/oraculos/sao-cipriano).
-`,
+**Como falar com ele hoje?** Pela [oração](/blog/oracao-de-sao-cipriano) ou pelas [cartas de São Cipriano](/oraculos/sao-cipriano).
+    `,
     category: "saocipriano",
     author: "Bruxo Cipriano",
     date: '',
     publishedAt: "2026-12-25T09:00:00.000-03:00",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/quem-foi-sao-cipriano.jpg",
     altText: "São Cipriano encapuzado diante da cruz, do livro e das velas vermelhas",
     tags: ["São Cipriano", "História", "Livro de São Cipriano", "Santa Justina"],
     views: 0,
     status: 'published',
-    focusKeyword: "quem foi são cipriano",
-    relatedKeywords: ["história de são cipriano", "são cipriano e justina", "livro de são cipriano", "dia de são cipriano"],
-    seoTitle: "Quem Foi São Cipriano: o Feiticeiro Que Virou Santo",
-    seoDescription: "Quem foi São Cipriano? Conheça a história do feiticeiro de Antioquia, o encontro com Justina, a conversão, o martírio e a origem do Livro de São Cipriano.",
+    focusKeyword: "são cipriano e justina",
+    relatedKeywords: ["história de são cipriano", "livro de são cipriano capa preta", "dia de são cipriano", "são cipriano de antioquia"],
+    seoTitle: "São Cipriano e Justina: a Lenda e a Capa Preta",
+    seoDescription: "São Cipriano e Justina: como a moça que rezava derrotou o maior feiticeiro de Antioquia, o que é lenda, o que é história e de onde veio o livro Capa Preta.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/quem-foi-sao-cipriano",
   },
   {
     id: "casa-cartas-de-sao-cipriano-significado",
-    title: "Cartas de São Cipriano: Significado das 40 Cartas e Como Se Lê",
+    title: "Como Deitar as Cartas de São Cipriano, com Exemplos Prontos",
     slug: "cartas-de-sao-cipriano-significado",
-    summary: "O significado das cartas de São Cipriano, naipe por naipe, as figuras, as combinações de aviso e a maneira de ler as quarenta cartas formando frases.",
+    summary: "Quais cartas separar, como partir em cruz e quatro exemplos de mesa lidos palavra por palavra.",
     content: `
-As **cartas de São Cipriano** são um dos jogos mais antigos da tradição portuguesa. Usam o baralho comum sem os oitos, os noves e os dez: **quarenta cartas**, cada uma com um dizer curto. Quem lê não interpreta carta por carta, como no tarot. Lê em sequência, formando uma frase.
+As **cartas de São Cipriano** se leem como quem lê um bilhete. Cada carta é uma palavra ou um pedaço de frase, e o recado aparece quando elas ficam lado a lado. O melhor jeito de aprender é ver a frase se formar.
 
-## Significado das cartas, naipe por naipe
+## Separe o baralho
 
-| Carta | Ouros | Espadas | Copas | Paus |
-|---|---|---|---|---|
-| Ás | uma prenda | afirma | festa | por noite |
-| Dois | brevemente | cortando | uma carta | caminhos vagarosos |
-| Três | com alegria | más palavras | boas palavras | caminhos breves |
-| Quatro | igreja | na cama | pela porta da rua | nesta casa |
-| Cinco | novidade | doença | lágrimas | com cinco sentidos |
-| Seis | dinheiros pequenos | desvio | por caminhos | ciúmes |
-| Sete | dinheiros grandes | paixão d'alma | comidas e bebidas | com muito gosto |
+Pegue um baralho comum e retire os **oitos, os noves, os dez e os curingas**. Sobram quarenta cartas: do ás ao sete, mais valete, dama e rei, em quatro naipes.
 
-## As figuras: quem são as pessoas da mesa
+## Prepare a mesa
 
-- **Dama de Ouros:** a mulher que consulta.
-- **Rei de Ouros:** o homem por quem ela pergunta. Se quem consulta é homem, ele é o Rei de Ouros e a amada é a Dama de Ouros.
-- **Valete de Ouros:** o pensamento desse homem.
-- **Dama de Espadas:** mulher de má língua.
-- **Rei e Valete de Espadas:** homem da justiça, como advogado ou juiz, e o pensamento dele.
-- **As outras figuras:** as demais pessoas que entram na história. O valete é sempre o pensamento do rei do mesmo naipe.
+1. Pense na pergunta enquanto embaralha.
+2. Parta o monte **em cruz**.
+3. Vire as cartas e leia **na ordem em que caem**.
+4. Não pule a carta que incomoda.
 
-## Como se lê: a frase da mesa
+## Descubra quem é quem
 
-As cartas são baralhadas, partidas em cruz e lidas na ordem em que caem. Suponha esta sequência: Rei de Ouros, Três de Paus, Dois de Copas, Três de Ouros. A frase sai quase pronta: *este homem, por caminhos breves, manda uma carta com alegria*.
+Antes das palavras, procure as pessoas:
 
-A graça e a dificuldade do jogo estão aí. Uma carta sozinha diz pouco; é a vizinha que dá o rumo.
+| Carta | Pessoa |
+|---|---|
+| Dama de Ouros | a mulher que consulta |
+| Rei de Ouros | o homem da pergunta |
+| Valete de Ouros | o pensamento dele |
+| Dama de Espadas | mulher de má língua |
+| Rei de Espadas | homem da justiça |
 
-## As combinações que pedem atenção
+Se quem consulta é homem, ele fica no Rei de Ouros e a amada na Dama de Ouros. O valete é sempre o pensamento do rei do mesmo naipe.
 
-A tradição registra alguns pares especiais:
+## Exemplo 1: ele vai dar notícia?
 
-- **Quatro de Ouros com Dois de Copas:** sinal de casamento ou de alegria próxima.
-- **Quatro de Ouros com Quatro ou Cinco de Espadas:** aviso pesado, ligado a doença e morte.
+**Valete de Ouros, Dois de Copas, Dois de Ouros.** O pensamento dele, uma carta, brevemente. A frase é curta e boa: ele está pensando em escrever, e não demora.
 
-Aviso não é sentença. Uma carta séria pede cuidado, oração e, quando o assunto é saúde, médico. O livro antigo é claro num ponto: a boa cartomante não torce a leitura para agradar.
+## Exemplo 2: quem está falando de mim?
 
-## A outra maneira: a cartomancia cruzada
+**Dama de Espadas, Três de Espadas, Quatro de Paus.** Mulher de má língua, más palavras, nesta casa. O aviso fala de conversa ruim dentro do próprio ambiente. Repare que a mesa não dá nome, e quem lê também não deve dar.
 
-Existe um segundo sistema atribuído ao santo, a **cartomancia cruzada**, com outros significados: o Dois de Ouros é matrimônio, o Dois de Copas é reconciliação, o Cinco de Copas é ciúmes, o Cinco de Espadas é enredo, o Seis de Copas é demora. É o jogo preferido para perguntas de amor. Os dois sistemas não se misturam na mesma mesa.
+## Exemplo 3: o dinheiro entra?
+
+**Cinco de Ouros, Sete de Ouros, Dois de Paus.** Novidade, dinheiros grandes, caminhos vagarosos. Entra, mas devagar. Não assuma dívida contando com ele para amanhã.
+
+## Exemplo 4: vai ter casamento?
+
+**Quatro de Ouros com Dois de Copas** é um dos pares mais felizes do jogo: igreja e carta juntas, sinal de casamento ou de alegria próxima.
+
+## As cartas que pedem respeito
+
+O Cinco de Espadas fala de doença, e o Quatro de Espadas, de cama. Ao lado do Quatro de Ouros, o recado pesa. Isso é **aviso, não sentença**: serve para marcar a consulta médica que vinha sendo adiada, não para esperar o pior. A tradição manda dizer a verdade ao consulente, com cuidado e com caminho.
+
+## Dois sistemas, uma escolha
+
+O mesmo santo dá nome a outro jogo, a **cartomancia cruzada**, em que o Dois de Ouros é matrimônio, o Dois de Copas é reconciliação e o Cinco de Copas é ciúmes. Os sentidos mudam. Escolha um sistema antes de abrir e fique nele até o fim da mesa.
 
 ## Perguntas frequentes
 
-**Posso jogar para mim mesmo?** Pode, com calma e uma pergunta de cada vez. Repetir a mesma pergunta até sair o que se quer só embaralha o recado.
+**Quantas cartas eu viro?** Para treinar, três ou quatro já formam uma frase. Mesa grande pede prática.
 
-**Serve o baralho comum?** Sim, retirando as cartas de oito, nove e dez e os curingas.
+**Posso ler para mim?** Pode, uma pergunta por vez.
 
-**Onde faço uma consulta?** Veja o [oráculo das cartas de São Cipriano](/oraculos/sao-cipriano) e conheça antes [a história do santo](/blog/quem-foi-sao-cipriano).
-`,
+**Quer que a mesa seja deitada para você?** Abra o [oráculo de São Cipriano](/oraculos/sao-cipriano).
+    `,
     category: "saocipriano",
     author: "Bruxo Cipriano",
     date: '',
     publishedAt: "2026-12-25T09:30:00.000-03:00",
-    updatedAt: "2026-12-25T09:30:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/cartas-de-sao-cipriano-significado.jpg",
     altText: "Quatro cartas do baralho em cruz sobre a mesa de São Cipriano",
     tags: ["Cartas de São Cipriano", "Cartomancia", "Baralho", "Significado das Cartas"],
     views: 0,
     status: 'published',
     focusKeyword: "cartas de são cipriano",
-    relatedKeywords: ["significado das cartas de são cipriano", "cartomancia de são cipriano", "como deitar as cartas", "baralho de 40 cartas"],
-    seoTitle: "Cartas de São Cipriano: Significado das 40 Cartas",
-    seoDescription: "Cartas de São Cipriano: o significado das 40 cartas por naipe, as figuras, os sinais de aviso e como ler a mesa em frases, do jeito antigo. Veja o guia.",
+    relatedKeywords: ["como deitar as cartas", "cartomancia de são cipriano", "baralho de 40 cartas", "cartas ciganas portuguesas"],
+    seoTitle: "Como Deitar as Cartas de São Cipriano: Exemplos",
+    seoDescription: "Como deitar as cartas de São Cipriano: quais cartas tirar do baralho, como partir em cruz e quatro mesas lidas palavra por palavra.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/cartas-de-sao-cipriano-significado",
   },
   {
     id: "casa-oracao-de-sao-cipriano",
-    title: "Oração de São Cipriano: Para Que Serve e Como Rezar",
+    title: "Reza de São Cipriano: Dúvidas Mais Comuns Respondidas",
     slug: "oracao-de-sao-cipriano",
-    summary: "Para que serve a oração de São Cipriano, o que ela pede, a hora de rezar, os cuidados e a diferença entre a oração de desligar e as rezas de amarração.",
+    summary: "Respostas diretas para quem quer rezar a São Cipriano: o que a reza pede, quem pode fazer, a hora e os cuidados.",
     content: `
-A **oração de São Cipriano** é uma das rezas mais procuradas do Brasil, e também uma das mais confundidas. Muita gente chega até ela querendo prender alguém. A oração tradicional faz o contrário: **desliga**.
+A **reza de São Cipriano** assusta muita gente antes mesmo da primeira linha. O nome do santo virou lenda de feitiço, e quem precisa de proteção acaba com medo da própria oração. Reunimos aqui as dúvidas que mais aparecem, com resposta curta e honesta.
 
-## Para que serve a oração de São Cipriano
+## Ela serve para fazer ou para desfazer?
 
-Na tradição, ela é rezada para:
+Para desfazer. O coração da reza é a palavra **desligo**: Cipriano, já convertido, fala como servo de Deus e solta o que antes tinha amarrado. Quem reza pede a mesma coisa para si, para um parente ou para a casa: que o mal ligado seja desligado.
 
-- desfazer feitiço, inveja e mau-olhado;
-- pedir proteção para uma pessoa ou uma casa;
-- afastar perturbação espiritual;
-- pedir perdão e recomeçar.
+## Quem pode rezar?
 
-O centro da reza é uma frase que se repete: *"eu, Cipriano, servo de Deus, desligo tudo quanto tenho ligado"*. É a voz do antigo feiticeiro desfazendo a própria obra. Quem reza por si ou por outra pessoa diz o seu nome no lugar do nome do santo.
+Qualquer pessoa. Não é preciso ser de terreiro nem de igreja. A devoção ao santo passa pelo catolicismo popular, pela Umbanda e pela Quimbanda. O que se pede é respeito: rezar com o nome de quem precisa, sem usar a oração contra ninguém.
 
-## Como rezar
+## Existe hora certa?
 
-1. **Escolha um lugar quieto** e, se for do seu costume, acenda uma vela com segurança, longe de cortinas.
-2. **Comece pelo arrependimento.** A oração antiga vem depois de um ato de contrição: primeiro a pessoa olha para si.
-3. **Diga com clareza o que quer desligar:** inveja, medo, demanda, briga dentro de casa.
-4. **Agradeça** e siga a vida com atitude coerente com o que pediu.
+A tradição chama de **horas abertas** o meio-dia, o fim da tarde e a meia-noite. São horas de passagem, em que os antigos pediam guarda. Se a sua vida não permite, reze quando conseguir ficar inteiro na oração. Pressa atrapalha mais do que o relógio.
 
-## Qual é a melhor hora
+## Preciso de vela?
 
-A tradição fala das **horas abertas**: meio-dia, o fim da tarde e meia-noite. São as horas em que se rezava pedindo guarda ao anjo e proteção para a casa. Se nenhuma couber na sua rotina, reze na hora em que puder estar inteiro na oração.
+Não é obrigatório. Se for do seu costume, acenda uma vela em lugar firme, longe de cortina, de criança e de animal, e não saia de casa com ela acesa.
 
-## E as orações de São Cipriano para amarração?
+## Como preparar o coração antes de rezar
 
-Circulam na internet rezas curtas com o nome do santo que prometem trazer a pessoa amada em poucos dias. Elas não combinam com a história dele. Cipriano se converteu exatamente porque descobriu que a sua magia não podia obrigar Justina a amar ninguém. Para questões de amor, vale mais entender o que está acontecendo do que tentar prender: é o que mostram as [cartas de São Cipriano](/blog/cartas-de-sao-cipriano-significado).
+A oração antiga vem depois do arrependimento. Antes de pedir que o outro pare, a pessoa olha para o que ela mesma alimentou: a briga respondida, a inveja escondida, a mágoa guardada. Só depois vem o pedido. Um roteiro simples:
+
+1. silêncio;
+2. reconhecer o que é seu;
+3. dizer o nome de quem precisa de proteção;
+4. pedir o desligamento do mal;
+5. agradecer.
+
+## E as rezas de "trazer amor em três dias"?
+
+Circulam com o nome dele, mas contam a história ao contrário. A magia de Cipriano fracassou justamente quando tentaram usá-la para obrigar **Justina** a amar. Foi essa derrota que o converteu. Pedir ao santo para prender alguém é pedir que ele volte a ser quem deixou de ser.
+
+## Pode rezar por outra pessoa?
+
+Pode. Diz-se o nome dela no lugar do nome do santo. Se for possível, conte a ela que está rezando: ninguém precisa ser cuidado em segredo.
 
 ## Quando a reza não basta
 
-O próprio livro antigo avisa que nem toda doença é feitiço. Febre, desmaio, convulsão, tristeza que não passa e pensamento de morte pedem cuidado médico primeiro; a oração acompanha, nunca substitui. Se você estiver em sofrimento, o CVV atende de graça, a qualquer hora, pelo número **188**.
+Febre, desmaio, crise, tristeza que não vai embora: médico primeiro, oração junto. O próprio livro antigo alerta que nem toda doença é feitiço. Se a dor estiver grande demais, ligue para o **CVV, 188**, de graça e a qualquer hora. E se houver ameaça dentro de casa, a proteção começa pelo **190**.
 
-## Perguntas frequentes
+## Como saber se é demanda?
 
-**Quantos dias devo rezar?** Não há número obrigatório. Muitas pessoas rezam por sete ou nove dias seguidos, como novena.
-
-**Preciso ser católico?** Não. A devoção a São Cipriano atravessa o catolicismo popular, a Umbanda e a Quimbanda.
-
-**Como saber se há mesmo algo contra mim?** Uma leitura ajuda a separar demanda de cansaço, medo e coincidência. Conheça o [oráculo de São Cipriano](/oraculos/sao-cipriano) e o [jogo de búzios](/oraculos/buzios).
-`,
+Antes de culpar alguém, vale olhar o que está acontecendo com calma. Uma leitura ajuda a separar inveja de cansaço e de coincidência, sem acusar ninguém pelo nome. Veja o [oráculo de São Cipriano](/oraculos/sao-cipriano) ou conheça [a história do santo](/blog/quem-foi-sao-cipriano).
+    `,
     category: "saocipriano",
     author: "Bruxo Cipriano",
     date: '',
     publishedAt: "2026-12-25T10:00:00.000-03:00",
-    updatedAt: "2026-12-25T10:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/oracao-de-sao-cipriano.jpg",
     altText: "Vela vermelha acesa ao lado da cruz e do livro aberto de São Cipriano",
     tags: ["Oração de São Cipriano", "Proteção", "Reza", "Quebra de Feitiço"],
     views: 0,
     status: 'published',
-    focusKeyword: "oração de são cipriano",
-    relatedKeywords: ["oração de são cipriano para desfazer feitiço", "reza de são cipriano", "oração de são cipriano original", "são cipriano proteção"],
-    seoTitle: "Oração de São Cipriano: Para Que Serve e Como Rezar",
-    seoDescription: "Oração de São Cipriano: para que serve, o que ela pede, como rezar com respeito e por que a oração original desfaz e protege em vez de amarrar alguém.",
+    focusKeyword: "reza de são cipriano",
+    relatedKeywords: ["oração de são cipriano", "reza para desfazer feitiço", "hora aberta", "são cipriano proteção"],
+    seoTitle: "Reza de São Cipriano: Dúvidas Mais Comuns",
+    seoDescription: "Reza de São Cipriano sem medo e sem invenção: o que ela pede, quem pode fazer, a hora aberta, o que evitar e quando procurar outra ajuda.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/oracao-de-sao-cipriano",
   },
   {
     id: "casa-significado-dos-odus-jogo-de-buzios",
-    title: "Os 16 Odùs do Jogo de Búzios: Nomes, Orixás e Significado",
+    title: "Odus de Búzios no Amor, no Dinheiro e no Caminho",
     slug: "significado-dos-odus-jogo-de-buzios",
-    summary: "Lista dos 16 odùs do merindilogun, de Okanran a Aláfia: quantos búzios abertos, quais orixás respondem e do que cada caída fala.",
+    summary: "Os dezesseis odus organizados pelo assunto da pergunta: amor, dinheiro, trabalho, família e avisos.",
     content: `
-Os **odus do jogo de búzios** são os dezesseis caminhos que podem aparecer quando as conchas caem. Conta-se quantos búzios ficaram abertos, e esse número dá o nome do odù. O jogo se chama *merindilogun*, "dezesseis" em iorubá.
+Quem consulta quase nunca chega perguntando por um número. Chega perguntando por alguém, por uma conta ou por um emprego. Por isso, aqui os **odus de búzios** estão organizados pelo assunto da pergunta, e não só pela ordem da caída.
 
-## Lista dos 16 odus e seus orixás
+Antes, uma lembrança: o odu é dado pela **quantidade de búzios abertos** entre os dezesseis que caem na peneira.
 
-| Abertos | Odù | Quem costuma responder | Do que fala |
-|---|---|---|---|
-| 1 | Okanran | Exu | começo, choque, palavra que corre |
-| 2 | Ejiokô | Ibeji, Ogum, Oxóssi | parceria, irmãos, dúvida entre dois caminhos |
-| 3 | Etaogundá | Ogum | trabalho duro, corte, conquista pela luta |
-| 4 | Irossun | Iemanjá, Oxóssi, Xangô | segredo, visão, ancestrais |
-| 5 | Oxé | Oxum | amor, encanto, fertilidade, dinheiro |
-| 6 | Obará | Xangô, Oxóssi, Logunedé | fartura, palavra, promessa |
-| 7 | Odi | Exu, Omolu, Iemanjá, Ogum | o que está fechado, queda e volta por cima |
-| 8 | Ejionilé | Oxaguiã | cabeça, liderança, disputa de comando |
-| 9 | Ossá | Iansã, Iemanjá | vento, mudança brusca, amizades falsas |
-| 10 | Ofun | Oxalufã | paz, origem, tempo, paciência |
-| 11 | Owarin | Exu, Iansã, Oxóssi | imprevisto, agitação, ingratidão |
-| 12 | Ejilaxeborá | Xangô | justiça, fogo, papéis e causas |
-| 13 | Ejiologbon | Nanã, Omolu | os mais velhos, doença e cura |
-| 14 | Iká | Oxumarê, Ewá | riqueza que circula, transformação |
-| 15 | Obeogundá | Ogum, Ewá, Obá | decisão, corte que liberta |
-| 16 | Aláfia | Orunmilá, Oxalá | paz completa, o grande sim |
+## Quando o assunto é amor
 
-Os orixás e os sentidos variam entre as nações: Ketu, Jeje, Angola e Efon têm as suas diferenças. Nenhuma casa está errada por jogar como aprendeu.
+- **Oxé, cinco abertos.** Oxum responde. Fala de encanto, carinho, fertilidade. No lado difícil, avisa de engano e de feitiço no meio do romance.
+- **Ejiokô, dois abertos.** É o odu dos Ibeji, da parceria e também da dúvida entre dois caminhos ou duas pessoas.
+- **Ossá, nove abertos.** Iansã sopra: mudança brusca, separação ou amizade falsa rondando o casal.
 
-## Ire e osogbo: os dois lados de cada caminho
+## Quando o assunto é dinheiro
 
-Todo odù tem o seu lado bom, chamado **ire**, e o seu lado difícil, chamado **osogbo**. O mesmo Oxé que promete amor e dinheiro pode avisar de feitiço e de traição. Por isso não existe "odù ruim": existe recado, e o ebó é o caminho que a tradição ensina para cuidar dele.
+- **Obará, seis abertos.** Um dos mais queridos do jogo. Fartura, palavra que se cumpre, promessa. Pede cuidado com o que se fala antes da hora.
+- **Iká, catorze abertos.** Oxumarê e Ewá: riqueza que circula e transformação.
+- **Oxé** volta aqui, porque Oxum também é dona do ouro.
 
-## O que acontece quando o odù se repete
+## Quando o assunto é trabalho e justiça
 
-O primeiro odù é o principal, aquele que fala pela pessoa. O segundo completa. Se o mesmo aparece de novo, o recado está sendo reforçado.
+- **Etaogundá, três abertos.** Ogum: nada de graça, tudo pela luta.
+- **Ejionilé, oito abertos.** Oxaguiã: chefia, cabeça, disputa por comando.
+- **Ejilaxeborá, doze abertos.** Xangô: papéis, contratos, causas e o que é justo.
+- **Obeogundá, quinze abertos.** Decisão e corte que liberta.
 
-## E se todos os búzios caírem fechados?
+## Quando o assunto é família e raiz
 
-É a caída chamada *opirá*. O jogo não responde: é sinal de que há algo errado, que pede limpeza ou ebó antes de jogar de novo.
+- **Irossun, quatro abertos.** Segredo, visão, ancestrais.
+- **Ejiologbon, treze abertos.** Nanã e Omolu: os mais velhos, cuidado e cura.
+- **Ofun, dez abertos.** Oxalufã: paz, tempo, paciência.
+
+## Os que chegam com aviso
+
+- **Okanran, um aberto.** Exu: começo, choque, conversa que corre.
+- **Odi, sete abertos.** O que está fechado; queda e volta por cima.
+- **Owarin, onze abertos.** Imprevisto, agitação, ingratidão.
+
+E há o grande alívio: **Aláfia, dezesseis abertos**, a paz completa. Quando nenhum búzio abre, a caída se chama *opirá*, e o jogo para até que se faça o cuidado pedido.
+
+## O mesmo odu, dois recados
+
+Todo odu pode vir em **ire**, o lado bom, ou em **osogbo**, o lado difícil. Obará em ire é mesa farta. Em osogbo, é fartura que escapa pela boca. Quem lê só o número perde metade da resposta, e por isso o jogo tem mais de uma caída.
+
+## Um exemplo
+
+A pergunta é sobre abrir um negócio com um amigo. Cai **Ejiokô** e, na segunda, **Ejilaxeborá**. Parceria existe, mas há dúvida; a justiça de Xangô pede papel assinado. O conselho é simples: sociedade, sim, com contrato.
 
 ## Perguntas frequentes
 
-**Búzios e Ifá são a mesma coisa?** São da mesma família, mas têm instrumentos diferentes. Ifá é jogado pelo babalaô com o opelê ou os ikins e tem 256 odùs. Veja o [oráculo de Ifá](/oraculos/ifa).
+**Os orixás de cada odu são sempre os mesmos?** Variam entre as nações. Cada casa joga como aprendeu.
 
-**O odù mostra meu orixá de cabeça?** Uma caída só não basta. Leia [como descobrir meu orixá](/blog/como-descobrir-meu-orixa).
+**Aviso difícil é destino?** Não. O aviso vem para dar tempo de cuidar.
 
-**Como faço uma consulta?** Veja [como funciona o jogo de búzios](/oraculos/buzios).
-`,
+**Onde consulto?** Veja o [jogo de búzios](/oraculos/buzios) e, para ir mais fundo, o [oráculo de Ifá](/oraculos/ifa).
+    `,
     category: "buzios",
     author: "Mãe Serena de Oya",
     date: '',
     publishedAt: "2026-12-25T10:30:00.000-03:00",
-    updatedAt: "2026-12-25T10:30:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/significado-dos-odus-jogo-de-buzios.jpg",
     altText: "Dezesseis búzios abertos e fechados sobre a peneira do jogo",
     tags: ["Odus", "Jogo de Búzios", "Orixás", "Merindilogun"],
     views: 0,
     status: 'published',
-    focusKeyword: "odus do jogo de búzios",
-    relatedKeywords: ["significado dos odus", "16 odus", "merindilogun", "orixás dos odus", "quantos búzios abertos"],
-    seoTitle: "16 Odus do Jogo de Búzios: Orixás e Significado",
-    seoDescription: "Odus do jogo de búzios: a lista dos 16, quantos búzios abertos em cada um, os orixás que respondem e o que cada caída fala de amor, dinheiro e caminho.",
+    focusKeyword: "odus de búzios",
+    relatedKeywords: ["odu do amor", "odu do dinheiro", "significado dos odus", "orixás e odus", "ire e osogbo"],
+    seoTitle: "Odus de Búzios: o Que Falam de Amor e Dinheiro",
+    seoDescription: "Odus de búzios explicados por assunto: quais falam de amor, de dinheiro, de trabalho e de família, os orixás que respondem e o que é cair em ire ou osogbo.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/significado-dos-odus-jogo-de-buzios",
   },
   {
     id: "casa-significado-das-runas",
-    title: "Significado das Runas: as 24 Runas do Futhark Antigo",
+    title: "Como Jogar Runas: Significado e Três Tiragens para Começar",
     slug: "significado-das-runas",
-    summary: "O significado das 24 runas nórdicas, a tradução verdadeira de cada nome, quais podem sair invertidas e as tiragens mais usadas.",
+    summary: "Como tirar runas em casa, o que elas falam de amor, trabalho e proteção e três tiragens com exemplo.",
     content: `
-O **significado das runas** começa pelo nome de cada uma. As runas são letras: formavam o alfabeto dos antigos povos germânicos, chamado *futhark* pelas seis primeiras. O jogo de hoje usa as 24 runas do Futhark Antigo, divididas em três famílias de oito.
+As **runas nórdicas** são vinte e quatro letras de um alfabeto antigo, riscadas em pedra, osso ou madeira. Cada letra tem um nome, e o nome é uma coisa do mundo: gado, granizo, sol, cavalo. Quem lê runas parte dessa imagem e pergunta o que ela tem a ver com a vida de quem consulta.
 
-## Primeira família: a de Freyr
+## O jeito mais simples de tirar
 
-| Runa | Nome | Tradução | Sentido na leitura |
-|---|---|---|---|
-| ᚠ | Fehu | gado, riqueza | dinheiro, bens, generosidade |
-| ᚢ | Uruz | auroque, o boi selvagem | força, saúde, coragem |
-| ᚦ | Thurisaz | gigante, espinho | defesa, conflito, pausa antes de agir |
-| ᚨ | Ansuz | um deus | palavra, conselho, mensagem |
-| ᚱ | Raidho | cavalgada | viagem, caminho, ritmo certo |
-| ᚲ | Kenaz | tocha | luz, conhecimento, criação |
-| ᚷ | Gebo | presente | troca, parceria, casamento |
-| ᚹ | Wunjo | alegria | harmonia, sucesso, bem-estar |
+1. Guarde as runas num saco de pano.
+2. Pense numa pergunta só, com começo e fim.
+3. Ponha a mão no saco sem olhar e puxe.
+4. Coloque a pedra na mesa do jeito que ela saiu, sem virar.
+5. Leia primeiro o nome, depois o sentido.
 
-## Segunda família: a de Hagal
+Parece pouco, mas o erro de quase todo iniciante está no segundo passo: pergunta larga demais traz resposta larga demais.
 
-| Runa | Nome | Tradução | Sentido na leitura |
-|---|---|---|---|
-| ᚺ | Hagalaz | granizo | ruptura que limpa |
-| ᚾ | Naudiz | necessidade | falta, paciência, aprendizado |
-| ᛁ | Isa | gelo | espera, paralisação |
-| ᛃ | Jera | colheita | recompensa no tempo certo |
-| ᛇ | Eihwaz | teixo | resistência, proteção |
-| ᛈ | Perthro | sentido incerto | destino, sorte, o que está oculto |
-| ᛉ | Algiz | alce | guarda, defesa espiritual |
-| ᛊ | Sowilo | sol | vitória, energia, clareza |
+## Quando a pergunta é de amor
 
-## Terceira família: a de Tyr
+- **Gebo ᚷ, presente:** troca justa entre dois. É a runa da parceria e do casamento.
+- **Wunjo ᚹ, alegria:** harmonia, fase boa.
+- **Ehwaz ᛖ, cavalo:** confiança; os dois andam no mesmo passo.
+- **Berkano ᛒ, bétula:** algo nasce ou recomeça.
+- **Isa ᛁ, gelo:** pausa. O sentimento não acabou, mas ninguém se mexe.
 
-| Runa | Nome | Tradução | Sentido na leitura |
-|---|---|---|---|
-| ᛏ | Tiwaz | o deus Tyr | justiça, honra, coragem |
-| ᛒ | Berkano | bétula | nascimento, recomeço |
-| ᛖ | Ehwaz | cavalo | confiança, progresso a dois |
-| ᛗ | Mannaz | ser humano | a pessoa, a ajuda dos outros |
-| ᛚ | Laguz | água | emoção, intuição |
-| ᛜ | Ingwaz | o deus Ing | fim de ciclo, gestação |
-| ᛞ | Dagaz | dia | despertar, mudança para melhor |
-| ᛟ | Othala | herança | família, terra, raízes |
+## Quando a pergunta é de trabalho e dinheiro
 
-## Runas invertidas
+- **Fehu ᚠ, gado:** o dinheiro que entra e circula.
+- **Jera ᛃ, colheita:** resultado no tempo certo, nem antes nem depois.
+- **Raidho ᚱ, cavalgada:** viagem, mudança, bom ritmo.
+- **Naudiz ᚾ, necessidade:** aperto que ensina a escolher o essencial.
+- **Tiwaz ᛏ, o deus Tyr:** disputa que se vence com honra.
 
-Muitos leitores dão sentido contrário à runa que cai de cabeça para baixo. Nove delas são simétricas e **não se invertem**: Gebo, Hagalaz, Naudiz, Isa, Jera, Eihwaz, Sowilo, Ingwaz e Dagaz. A leitura invertida é costume moderno; as fontes antigas não falam dela.
+## Quando a pergunta é de proteção
 
-## Existe runa em branco?
+- **Algiz ᛉ, alce:** guarda. A mais lembrada quando o assunto é defesa.
+- **Thurisaz ᚦ, espinho:** alguém pode ferir; pare antes de reagir.
+- **Eihwaz ᛇ, teixo:** resistência de árvore velha.
+- **Hagalaz ᚺ, granizo:** quebra que limpa o terreno.
 
-A chamada "runa de Odin", sem nenhum sinal, foi criada em 1982. Ela não aparece em nenhuma tradição antiga, e muitos praticantes não a usam.
+## Três tiragens, da menor à maior
 
-## Tiragens para começar
+| Tiragem | Posições | Boa para |
+|---|---|---|
+| Uma runa | conselho | o dia de hoje |
+| Três runas | situação, caminho, resultado | decidir um passo |
+| Cinco em cruz | centro, raiz, rumo, obstáculo, ajuda | entender um problema |
 
-- **Uma runa:** conselho do dia.
-- **Três runas:** a situação, o caminho e o resultado. É a mais próxima do que o romano Tácito descreveu.
-- **Cinco runas em cruz:** o centro mostra a questão; em volta ficam a raiz, o rumo, o obstáculo e a ajuda.
+## Um exemplo de leitura
 
-Não se pergunta a mesma coisa duas vezes seguidas.
+Pergunta: *devo aceitar o convite para trabalhar em outra cidade?* Saem **Naudiz, Raidho e Jera**. A situação é de aperto. O caminho é justamente a viagem. O resultado vem como colheita: demora um pouco e recompensa. A leitura inclina para o sim, com o aviso de não esperar retorno no primeiro mês.
+
+## Duas verdades que pouca gente conta
+
+A runa de cabeça para baixo é costume moderno, e nove das vinte e quatro nem podem ser invertidas, porque são iguais dos dois lados. A pedra em branco também é novidade: apareceu em 1982 e não faz parte do alfabeto antigo. Use se fizer sentido para você, mas saiba de onde vem.
 
 ## Perguntas frequentes
 
-**De que material são as runas?** As tradicionais são de madeira, osso ou pedra. O antigo costume era pintá-las de vermelho.
+**Posso perguntar de novo no mesmo dia?** Só se a situação mudou. Repetir por ansiedade embaralha o recado.
 
-**Onde faço uma leitura?** Conheça o [oráculo das runas](/oraculos/runas).
-`,
+**Runa ruim existe?** Não. Existe runa que pede cuidado, e saber antes já é metade do caminho.
+
+**Quer uma leitura completa?** Conheça o [oráculo das runas](/oraculos/runas).
+    `,
     category: "runas",
     author: "Sábio Liam Nordic",
     date: '',
     publishedAt: "2026-12-25T11:00:00.000-03:00",
-    updatedAt: "2026-12-25T11:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/significado-das-runas.jpg",
     altText: "Pedras com runas nórdicas entalhadas sobre pano escuro",
     tags: ["Runas", "Futhark", "Tradição Nórdica", "Oráculos"],
     views: 0,
     status: 'published',
-    focusKeyword: "significado das runas",
-    relatedKeywords: ["runas nórdicas", "24 runas", "runas invertidas", "futhark antigo", "como jogar runas"],
-    seoTitle: "Significado das Runas: as 24 Runas do Futhark Antigo",
-    seoDescription: "Significado das runas: a lista completa das 24 do Futhark Antigo, a tradução de cada nome, as runas que não se invertem e como fazer uma tiragem simples.",
+    focusKeyword: "runas nórdicas",
+    relatedKeywords: ["como jogar runas", "tiragem de runas", "runas do amor", "runas significado", "futhark antigo"],
+    seoTitle: "Runas Nórdicas: Como Jogar e o Que Cada Uma Diz",
+    seoDescription: "Runas nórdicas para quem está começando: como tirar, o que cada uma fala sobre amor, trabalho e proteção, e três tiragens com exemplo de leitura pronta.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/significado-das-runas",
   },
   {
     id: "casa-portal-do-tarot-2026",
-    title: "Consulta de Tarot Online: Como Funciona e Como Fazer a Pergunta Certa",
+    title: "Primeira Consulta de Tarot Online: o Que Esperar, Passo a Passo",
     slug: "portal-do-tarot-2026",
-    summary: "O que esperar de uma consulta de tarot online: as 78 cartas, as tiragens mais usadas, como formular a pergunta e o que o tarot não faz.",
+    summary: "O que preparar, como a conversa acontece e como aproveitar bem os seus minutos.",
     content: `
-Uma **consulta de tarot online** funciona como a presencial: você traz uma pergunta, as cartas são embaralhadas e abertas na hora, e a leitura nasce da combinação entre o que saiu e a posição de cada carta. O que muda é o lugar: em vez da mesa de alguém, a tela do seu celular.
+A primeira **consulta de tarot online** dá um frio na barriga, e é normal. Você não precisa entender de cartas para começar. Precisa de uma pergunta sincera e de alguns minutos sem interrupção.
 
-## As 78 cartas do tarot
+## Antes de abrir o chat
 
-O baralho completo tem dois grupos:
+Tenha à mão:
 
-- **22 Arcanos Maiores**, do Louco ao Mundo. Falam das grandes viradas da vida.
-- **56 Arcanos Menores**, em quatro naipes. **Copas** trata de sentimentos, **Ouros** de dinheiro e trabalho, **Espadas** de pensamento e conflito, **Paus** de ação e vontade.
+- o seu nome completo de nascimento;
+- a sua data de nascimento;
+- a pergunta escrita, em uma ou duas frases;
+- se envolver alguém, o nome dessa pessoa.
 
-Quando muitos Maiores aparecem juntos, o assunto é maior do que parece. Quando dominam os Menores, a solução costuma estar no dia a dia.
+Escrever antes economiza tempo. Como a consulta é cobrada por minuto, chegar com a pergunta pronta rende mais do que contar a história inteira enquanto o relógio corre.
 
-## As tiragens mais usadas
+## Como a conversa acontece
 
-- **Uma carta:** conselho rápido para o dia.
-- **Três cartas:** a raiz da questão, o que atua agora e o rumo.
-- **Ferradura, com sete cartas:** boa para decisões com muitos lados.
-- **Cruz Celta, com dez cartas:** a mais completa para um tema difícil.
+1. Você escolhe um oraculista e abre a consulta.
+2. Diz o que quer saber.
+3. As cartas são embaralhadas e abertas na hora.
+4. Vem a leitura: o que saiu, em que posição, e o que isso tem a ver com a sua pergunta.
+5. Você pergunta sobre o que não ficou claro.
 
-## Como fazer a pergunta certa
+O tempo e o saldo ficam na tela. Você encerra quando quiser.
 
-1. **Uma coisa de cada vez.** "Devo aceitar a proposta da empresa?" rende mais do que "como fica minha vida?".
-2. **Coloque um prazo.** "Até o fim do mês" dá contorno à leitura.
-3. **Pergunte pelo que você pode fazer.** O tarot conversa melhor com quem está disposto a agir.
-4. **Não repita a pergunta por ansiedade.** Se a resposta incomodou, espere a poeira baixar antes de voltar ao assunto.
+## O que as cartas mostram primeiro
 
-## O que o tarot não faz
+O baralho tem 78 cartas. As 22 maiores falam das grandes fases. As 56 menores falam do dia a dia, por naipe: Copas para o que se sente, Ouros para o que se tem, Espadas para o que se pensa, Paus para o que se faz. Numa mesa cheia de Copas, o problema que parecia de trabalho pode ser do coração.
 
-O tarot mostra tendências, obstáculos e conselhos. Não dá diagnóstico, não substitui médico, advogado ou psicólogo e não decide por ninguém. Cartas assustadoras, como A Morte e A Torre, quase sempre falam de fim de ciclo e de estrutura que precisa cair, não de tragédia marcada.
+## Uma boa sequência de perguntas
 
-## Antes de começar a sua consulta
+| Ordem | Pergunta | Para quê |
+|---|---|---|
+| 1 | O que está acontecendo de verdade? | ver a raiz |
+| 2 | O que eu não estou enxergando? | achar o ponto cego |
+| 3 | O que posso fazer agora? | sair com um passo |
 
-Tenha à mão o seu nome completo de nascimento e a sua data de nascimento. Se a pergunta envolver outra pessoa, os dados dela também ajudam. Depois escolha um momento tranquilo e escreva a pergunta com as suas palavras.
+Quem começa por "o que vai acontecer?" recebe um desfecho. Quem passa pelas três sai com um plano.
+
+## Não se assuste com estes nomes
+
+**A Morte** é fim de fase. **A Torre** é estrutura fraca que cai. **O Diabo** é apego. Nenhuma delas marca tragédia, e todas vêm com algo a fazer.
+
+## Depois da consulta
+
+Anote as cartas e a frase que mais mexeu com você. Releia uma semana depois. É nesse intervalo que muita leitura faz sentido. E dê tempo antes de voltar ao mesmo assunto: a situação precisa se mover para as cartas terem o que dizer.
+
+## O que o tarot não substitui
+
+Médico, advogado, psicólogo e a conversa que você está evitando. Ele ajuda a enxergar; a decisão continua sua.
 
 ## Perguntas frequentes
 
-**Tarot e baralho cigano são iguais?** Não. Veja as diferenças em [baralho cigano ou tarot](/blog/baralho-cigano-vs-tarot).
+**Vou ter que contar tudo?** Não. Conte o necessário para a leitura fazer sentido.
 
-**Dá para receber só um sim ou não?** Dá. Explicamos em [tarot sim ou não](/blog/tarot-sim-ou-nao).
+**E se eu travar na pergunta?** Escreva como falaria com um amigo. A leitura ajuda a arrumar.
 
-**Onde faço a consulta?** Conheça o [oráculo do tarot](/oraculos/tarot).
-`,
+**Por onde começo?** Conheça o [oráculo do tarot](/oraculos/tarot) ou, se quiser algo mais direto, veja [tarot sim ou não](/blog/tarot-sim-ou-nao).
+    `,
     category: "tarot",
     author: "Helena da Luz",
     date: '',
     publishedAt: "2026-09-05T08:00:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/portal-do-tarot-2026.jpg",
     altText: "Três arcanos do tarot abertos sobre a mesa à luz de velas",
     tags: ["Tarot Online", "Arcanos Maiores", "Consulta de Tarot", "Tiragens"],
     views: 0,
     status: 'published',
     focusKeyword: "consulta de tarot online",
-    relatedKeywords: ["tarot online", "tiragem de tarot", "arcanos maiores", "como perguntar ao tarot"],
-    seoTitle: "Consulta de Tarot Online: Como Funciona e o Que Perguntar",
-    seoDescription: "Consulta de tarot online: entenda as 78 cartas, as tiragens mais usadas, como fazer a pergunta certa e o que esperar da leitura antes de começar a sua.",
+    relatedKeywords: ["primeira consulta de tarot", "tarot por chat", "como funciona tarot online", "preparar consulta de tarot"],
+    seoTitle: "Primeira Consulta de Tarot Online: o Que Esperar",
+    seoDescription: "Consulta de tarot online pela primeira vez: o que preparar, como a conversa acontece, como não gastar minutos à toa e o que fazer depois.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/portal-do-tarot-2026",
   },
   {
     id: "casa-baralho-cigano-vs-tarot",
-    title: "Baralho Cigano ou Tarot: Diferenças e Qual Escolher",
+    title: "Tarot e Baralho Cigano: a Mesma Pergunta nos Dois Baralhos",
     slug: "baralho-cigano-vs-tarot",
-    summary: "A diferença entre baralho cigano e tarot: número de cartas, origem, jeito de ler e para que tipo de pergunta cada um responde melhor.",
+    summary: "Uma pergunta só, lida nos dois baralhos, para você ver a diferença na prática e escolher o seu.",
     content: `
-**Baralho cigano ou tarot?** A dúvida é comum, e a resposta depende mais da pergunta do que da pessoa. Os dois são oráculos de cartas, mas nasceram em lugares diferentes e conversam de jeitos diferentes.
+A **diferença entre tarot e baralho cigano** fica clara quando se faz a mesma pergunta aos dois. Foi o que fizemos aqui, com uma dúvida bem comum: *a empresa vai me promover?*
 
-## A diferença em um quadro
+## A resposta do baralho cigano
 
-| | Baralho Cigano | Tarot |
+Saem **Torre, Cavaleiro, Montanha**. A Torre é a empresa. O Cavaleiro é uma notícia a caminho. A Montanha é um atraso. A frase se monta sozinha: *vem novidade da empresa, mas ela esbarra num obstáculo e demora*.
+
+Repare que ninguém falou de sentimento. O baralho cigano contou **o que acontece**.
+
+## A resposta do tarot
+
+Saem **Oito de Ouros, O Imperador, Sete de Paus**. Você trabalhou bem. Existe uma autoridade que decide. E você vai precisar defender o seu lugar. A leitura vira conselho: *mostre os seus resultados e peça a conversa*.
+
+O tarot falou de **você dentro da situação**.
+
+## O que mudou de um para o outro
+
+| | Baralho cigano | Tarot |
 |---|---|---|
-| Cartas | 36 | 78 |
-| Origem | Alemanha, por volta de 1799 | norte da Itália, século XV |
-| Imagens | objetos do dia a dia: casa, chave, navio | figuras e cenas, como o Mago e a Torre |
-| Leitura | cartas em conjunto, formando frases | cada carta na sua posição |
-| Melhor para | fatos, prazos, gente em volta | motivos, escolhas, amadurecimento |
+| Quantas cartas | 36 | 78 |
+| De onde veio | Alemanha, fim do século XVIII | norte da Itália, século XV |
+| A imagem | coisas: navio, chave, casa | cenas e figuras: o Mago, a Morte |
+| Como se lê | em fila, uma carta puxa a outra | por posição na mesa |
+| Tom da resposta | notícia | conversa |
 
-## O baralho cigano fala por vizinhança
+## Um teste rápido para escolher
 
-No baralho cigano, também chamado de **Petit Lenormand**, a carta sozinha é uma palavra. O sentido vem da vizinha. **O Coração** ao lado do **Anel** aponta compromisso; ao lado da **Cobra**, pede atenção a uma terceira pessoa. **A Carta** perto dos **Ratos** pode ser notícia que se perde no caminho.
+Leia a sua pergunta em voz alta.
 
-É por isso que ele responde tão bem a perguntas práticas: quem está por trás de uma situação, se a resposta demora, o que chega primeiro.
+- Ela começa com **quem, quando ou o quê**? Vá de baralho cigano.
+- Ela começa com **por que ou como**? Vá de tarot.
+- Você já sabe o que vai acontecer e quer saber o que fazer? Tarot.
+- Você só quer saber se a resposta chega? Baralho cigano.
 
-Apesar do nome, o baralho não foi criado pelos ciganos. Ele nasceu como jogo de mesa na Alemanha e ganhou, no Brasil, a força e o jeito das ciganas que o adotaram. Conheça o [significado das 36 cartas](/blog/significado-das-cartas-do-baralho-cigano).
+## Dúvidas de quem já tentou os dois
 
-## O tarot olha por dentro
+**"Tirei nos dois e deu diferente."** Quase sempre um falou do fato e o outro da sua atitude. No exemplo da promoção, os dois concordam: há demora, e há algo a fazer.
 
-O tarot trabalha com camadas. **O Eremita** não diz apenas que você está só: pergunta o que essa solidão está ensinando. **O Enforcado** mostra que a pausa tem um motivo. Quem está diante de uma escolha grande, ou repetindo a mesma história, costuma sair do tarot com mais clareza sobre si.
+**"O baralho cigano é dos ciganos?"** O desenho nasceu na Alemanha, como jogo de mesa. O nome e a força que ele tem no Brasil vieram com as cartomantes e com o povo cigano, que o adotaram.
 
-## Qual escolher para a sua pergunta
+**"O tarot é mais pesado?"** As figuras assustam mais. A Morte e A Torre têm nome forte, mas falam de fim de fase e de mudança. No cigano, o Caixão faz o mesmo papel.
 
-- "Ele vai me procurar esta semana?" → **baralho cigano**.
-- "Por que meus relacionamentos terminam do mesmo jeito?" → **tarot**.
-- "A proposta de trabalho é confiável?" → **baralho cigano**.
-- "É hora de mudar de profissão?" → **tarot**.
+## Dá para combinar?
 
-Se a dúvida tem os dois lados, comece pelo baralho cigano para entender o que está acontecendo e depois leve ao tarot o que fazer com isso.
+Dá, em duas etapas. Primeiro o cigano, para saber o que está em jogo. Depois o tarot, para decidir a postura. O que não funciona é misturar as cartas dos dois na mesma mesa: cada baralho tem a sua língua.
 
-## Perguntas frequentes
+## Para quem quer aprender
 
-**Um é mais forte que o outro?** Não. Quem dá força à leitura é a pergunta bem feita e o respeito pelo que saiu.
+O cigano costuma ser mais rápido no começo, porque são menos cartas e imagens conhecidas. O tarot pede mais estudo e devolve mais camadas. Escolha aquele cuja imagem conversa com você, e fique um tempo só com ele.
 
-**Posso usar os dois na mesma consulta?** Pode, desde que cada um responda à sua parte. Misturar os significados confunde.
+## Continue por aqui
 
-**Por onde começo?** Veja o [oráculo do baralho cigano](/oraculos/baralho-cigano) e o [oráculo do tarot](/oraculos/tarot).
-`,
+- [As 36 cartas em combinação](/blog/significado-das-cartas-do-baralho-cigano)
+- [Consultar o baralho cigano](/oraculos/baralho-cigano)
+- [Consultar o tarot](/oraculos/tarot)
+    `,
     category: "cigano",
     author: "Mística Vânia",
     date: '',
     publishedAt: "2026-09-04T09:30:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/baralho-cigano-vs-tarot.jpg",
     altText: "Cartas do baralho cigano ao lado de cartas de tarot",
     tags: ["Baralho Cigano", "Tarot", "Lenormand", "Cartomancia"],
     views: 0,
     status: 'published',
-    focusKeyword: "baralho cigano ou tarot",
-    relatedKeywords: ["diferença entre tarot e baralho cigano", "petit lenormand", "baralho cigano 36 cartas", "qual oráculo escolher"],
-    seoTitle: "Baralho Cigano ou Tarot: Diferenças e Qual Escolher",
-    seoDescription: "Baralho cigano ou tarot? Veja a diferença entre as 36 cartas do Lenormand e as 78 do tarot, a origem de cada um e qual responde melhor à sua pergunta.",
+    focusKeyword: "diferença entre tarot e baralho cigano",
+    relatedKeywords: ["tarot ou baralho cigano", "lenormand e tarot", "qual oráculo escolher", "baralho cigano 36 cartas"],
+    seoTitle: "Tarot e Baralho Cigano: a Mesma Pergunta nos Dois",
+    seoDescription: "Diferença entre tarot e baralho cigano na prática: a mesma pergunta lida nos dois, o que cada um mostra e um teste rápido para escolher.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/baralho-cigano-vs-tarot",
   },
   {
     id: "casa-mesa-radionica-quantica",
-    title: "Mesa Radiônica: O Que É, Como Funciona e Para Que Serve",
+    title: "Mesa Radiônica: os Sete Campos da Leitura, Um por Um",
     slug: "mesa-radionica-quantica",
-    summary: "O que é a mesa radiônica, a relação com a radiestesia e o pêndulo, o que se observa numa leitura e os limites dessa prática.",
+    summary: "O que cada um dos sete campos mostra, sinais de desgaste do dia a dia e o que fazer depois da leitura.",
     content: `
-A **mesa radiônica** é um conjunto de gráficos usado com um pêndulo para observar como anda a energia de uma pessoa, de uma casa ou de uma situação. Ela nasceu de uma arte mais antiga, a **radiestesia**, conhecida desde os tempos em que se procurava água com uma vareta de aveleira.
+A **mesa radiônica** é um painel de gráficos sobre o qual um pêndulo responde. A leitura da nossa casa passa por **sete campos**, e entender cada um deles ajuda a aproveitar muito mais a resposta.
 
-## Radiestesia, pêndulo e mesa: qual a diferença
+## 1. Campo emocional
 
-- **Radiestesia** é a arte de perceber o que está escondido pela reação de um instrumento na mão.
-- **Pêndulo** é o instrumento mais comum: um peso de cristal, metal ou madeira preso a um fio curto.
-- **Mesa radiônica** é o painel de gráficos sobre o qual o pêndulo responde.
+Mostra como anda o coração. Quando está gasto, a pessoa chora fácil ou não sente nada. O cuidado começa por dar nome ao que sente, para alguém de confiança.
 
-O nome "quântica", que virou moda, é propaganda. A mesa radiônica é uma prática espiritual, não um exame nem uma teoria da física.
+## 2. Campo mental
 
-## O que se observa em uma leitura
+É o barulho da cabeça. Sinal de desgaste: pensar na mesma coisa às três da manhã. Ajuda escrever as preocupações numa folha e separar as que dependem de você.
 
-Na leitura da casa são sete campos: **emocional, mental, material, relacional, espiritual, de proteção e de vitalidade**. Cada um mostra onde há força, onde há desgaste e o que está pedindo cuidado primeiro.
+## 3. Campo material
 
-A tradição liga essa observação aos sete **chakras**, os centros de energia que vão da base da coluna ao alto da cabeça.
+Fala de dinheiro, trabalho e corpo da casa. Um campo material fraco nem sempre é falta de renda; muitas vezes é falta de ordem. Contas à vista clareiam mais do que contas escondidas na gaveta.
 
-## Como se usa o pêndulo
+## 4. Campo relacional
 
-1. Sente-se, respire e acalme a cabeça. Não se consulta com raiva, medo ou pressa.
-2. Segure o fio entre o polegar e o indicador, com o cotovelo apoiado.
-3. Combine as respostas antes: um giro para o sim, outro para o não.
-4. Faça uma pergunta de cada vez e espere o movimento nascer sozinho.
+São os laços. Quando pesa, a pessoa dá muito e recebe pouco, ou briga sempre com o mesmo tipo de gente. O conselho costuma ser limite, não rompimento.
 
-O maior erro é entrar com a resposta desejada na cabeça. O pêndulo acompanha a mão, e a mão acompanha a vontade.
+## 5. Campo espiritual
 
-## Como se preparar
+É a ligação com a fé, qualquer que seja a sua. Enfraquece quando a pessoa para de rezar, de agradecer ou de se perguntar o que é importante.
 
-- Escolha **um assunto** para a leitura.
-- Beba água e desligue as notificações.
-- Anote o que aparecer. O valor está em comparar com o que você sente e faz nos dias seguintes.
+## 6. Campo de proteção
 
-## Os limites da mesa radiônica
+Mostra o quanto você absorve do ambiente. Quem volta exausto de certas visitas conhece bem esse campo. Menos exposição e mais descanso já mudam o resultado.
 
-Ela não cura doença, não mede nada em laboratório e não substitui tratamento. Pode ajudar a enxergar com calma onde está o peso, e essa clareza já é muita coisa. Dor, insônia persistente e tristeza que não passa pedem profissional de saúde.
+## 7. Campo de vitalidade
+
+A energia do dia a dia. Se ela está baixa há semanas, olhe primeiro para o sono, a comida e os exames. **Cansaço que não passa é assunto de médico.**
+
+## Como a leitura junta os sete
+
+| Se o mais fraco é | e o mais forte é | o caminho pode ser |
+|---|---|---|
+| Emocional | Relacional | pedir colo a quem já oferece |
+| Material | Mental | transformar plano em planilha |
+| Proteção | Espiritual | voltar à oração e pôr limite |
+| Vitalidade | Mental | parar de pensar e dormir |
+
+O campo mais forte é a ferramenta para cuidar do mais fraco. Essa é a parte que mais ajuda, e a que muita gente pula.
+
+## De onde vem essa prática
+
+Da **radiestesia**, a arte antiga de achar água com uma vareta e de responder perguntas com um pêndulo. A palavra "quântica", colada ao nome nos últimos anos, é só moda: a mesa é prática espiritual, não ciência de laboratório, e quem a trata com respeito não precisa desse enfeite.
+
+## O que ela não faz
+
+Não diagnostica, não cura e não troca de lugar com tratamento nenhum. Também não serve para vigiar outra pessoa. É um retrato de como você está hoje, para decidir por onde começar.
+
+## Depois da leitura
+
+Escolha **um** campo, não os sete. Decida uma atitude pequena para a semana. Só então pense em repetir.
 
 ## Perguntas frequentes
 
-**Funciona à distância?** Na tradição, sim: usa-se o nome completo e a data de nascimento da pessoa.
+**Com que frequência fazer?** Quando algo tiver mudado. Antes disso, a mesa tende a repetir o recado.
 
-**De quanto em quanto tempo fazer?** Quando a situação mudar. Repetir toda semana sem mudar nada só repete a resposta.
+**O pêndulo pode errar?** A mão tem vontade própria. Por isso se pergunta com calma e sem desejar a resposta.
 
-**Onde faço?** Conheça a [mesa radiônica da casa](/oraculos/mesa-radionica). Se a sua busca é por limpeza, leia [limpeza espiritual](/blog/limpeza-espiritual-e-blindagem-aurica).
-`,
+**Onde faço a minha?** Na [mesa radiônica](/oraculos/mesa-radionica). Se o peso estiver em casa, leia [limpeza espiritual](/blog/limpeza-espiritual-e-blindagem-aurica).
+    `,
     category: "mesaradionica",
     author: "Aura Celeste",
     date: '',
     publishedAt: "2026-09-03T11:00:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/mesa-radionica-quantica.jpg",
     altText: "Pêndulo de cristal sobre um gráfico circular de radiestesia",
     tags: ["Mesa Radiônica", "Radiestesia", "Pêndulo", "Chakras"],
     views: 0,
     status: 'published',
     focusKeyword: "mesa radiônica",
-    relatedKeywords: ["mesa radiônica como funciona", "radiestesia", "pêndulo radiestesia", "sete chakras", "mesa radiônica quântica"],
-    seoTitle: "Mesa Radiônica: O Que É, Como Funciona e Para Que Serve",
-    seoDescription: "Mesa radiônica: entenda o que é, a ligação com a radiestesia e o pêndulo, os sete campos observados na leitura, como se preparar e quais são os limites.",
+    relatedKeywords: ["sete campos da mesa radiônica", "pêndulo", "radiestesia", "harmonização energética"],
+    seoTitle: "Mesa Radiônica: os Sete Campos da Leitura",
+    seoDescription: "Mesa radiônica campo por campo: o que o emocional, o mental, o material, o relacional, o espiritual, a proteção e a vitalidade mostram.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/mesa-radionica-quantica",
   },
   {
     id: "casa-jogo-de-buzios-online-sagrado",
-    title: "Jogo de Búzios Online: Como Funciona e o Que Ele Responde",
+    title: "Consulta de Búzios: o Que Perguntar e Como Ouvir a Resposta",
     slug: "jogo-de-buzios-online-sagrado",
-    summary: "Como funciona o jogo de búzios, o que as dezesseis conchas mostram, a diferença para Ifá e como se preparar para uma consulta com respeito.",
+    summary: "Perguntas prontas por assunto, como ouvir um aviso sem medo e o que só se resolve no terreiro.",
     content: `
-O **jogo de búzios online** segue o mesmo fundamento do jogo de terreiro: dezesseis conchas são lançadas, conta-se quantas caíram abertas, e esse número diz qual **odù** está falando. O odù é o caminho; por ele respondem os orixás.
+Uma boa **consulta de búzios** depende de duas pessoas: de quem joga e de quem pergunta. A primeira cuida das conchas. A segunda pode chegar com meio caminho andado, se souber o que quer ouvir.
 
-## De onde vem o jogo de búzios
+## O jogo em poucas linhas
 
-O nome iorubá é *merindilogun*, "dezesseis". Conta a tradição que foi **Oxum** quem recebeu o direito de jogar, e por isso o jogo é tão ligado a ela e às mães de santo. No Brasil ele cresceu dentro do Candomblé e hoje é respeitado também em muitas casas de Umbanda.
+Dezesseis búzios caem na peneira. Conta-se quantos ficaram abertos, e o número mostra o **odù**, o caminho que está falando. Pelo odù respondem os orixás. Conta a tradição que **Oxum** ganhou o direito de jogar, e o jogo ficou sob o cuidado das mães de santo.
 
-## O que os búzios respondem
+## Perguntas prontas para começar
 
-- como está o caminho e o que o atrapalha;
-- que orixá está respondendo naquele momento;
-- se o recado vem no lado bom, o **ire**, ou no lado difícil, o **osogbo**;
-- que cuidado a tradição ensina: um ebó, um resguardo, uma mudança de atitude.
+**Amor**
 
-Veja a [lista dos 16 odus e o que cada um fala](/blog/significado-dos-odus-jogo-de-buzios).
+- o que está afastando a gente?
+- esta relação me fortalece?
+- o que eu preciso curar antes de recomeçar?
 
-## Búzios e Ifá não são a mesma coisa
+**Trabalho e dinheiro**
 
-| | Búzios | Ifá |
-|---|---|---|
-| Quem joga | mãe ou pai de santo | babalaô |
-| Instrumento | dezesseis conchas | opelê ou ikins |
-| Odùs | 16 principais | 256 |
+- o que está fechando o meu caminho?
+- é tempo de sair ou de ficar?
+- por onde o dinheiro está indo embora?
 
-São parentes próximos, e muitos odùs têm o mesmo nome nos dois. Conheça também o [oráculo de Ifá](/oraculos/ifa).
+**Família e casa**
 
-## Como se preparar
+- que cuidado a minha casa está pedindo?
+- como eu ajudo sem carregar o peso dos outros?
 
-1. **Venha com calma.** Evite consultar no meio de uma briga ou depois de beber.
-2. **Traga uma pergunta principal.** As outras aparecem no caminho.
-3. **Diga a verdade.** Esconder o problema só atrasa o conselho.
-4. **Ouça até o fim.** Um aviso sério vem sempre com o jeito de cuidar.
+**Caminho espiritual**
 
-## O que pede terreiro
+- que orixá está cuidando de mim agora?
+- o que eu prometi e esqueci?
 
-Há coisas que nenhuma consulta à distância resolve: iniciação, borí, feitura, assentamento e a confirmação do orixá de cabeça são feitos por sacerdote, em casa de axé. O jogo online orienta; o fundamento se faz com a mão de quem tem licença para isso.
+## Perguntas que travam o jogo
 
-## Como fazer uma boa pergunta aos búzios
+- a mesma, repetida de outro jeito para ver se muda;
+- "quem fez isso contra mim?": búzio sério não aponta culpado pelo nome;
+- as que dependem só de outra pessoa;
+- as que já têm resposta no exame ou no contrato.
 
-O jogo responde melhor a uma situação de cada vez. Em vez de "como está a minha vida?", pergunte "o que está fechando o meu caminho no trabalho?". Se a pergunta envolve outra pessoa, tenha o nome completo dela em mãos. E, depois da resposta, pergunte o que fazer: o conselho é parte do jogo tanto quanto a previsão.
+## Como ouvir um aviso
+
+Todo odù pode vir pelo lado bom, o **ire**, ou pelo difícil, o **osogbo**. Um osogbo assusta, mas é cuidado: a tradição avisa **para dar tempo**. O jogo sério nunca para no aviso. Ele diz também o que fazer, seja um resguardo, um ebó, uma visita ao médico ou uma mudança de atitude.
+
+Se alguém só assusta e não ensina caminho, ou cobra uma fortuna para tirar o medo que acabou de pôr, vá embora.
+
+## O que se faz à distância e o que não se faz
+
+| Pela consulta online | Só no terreiro |
+|---|---|
+| orientação e conselho | iniciação e feitura |
+| leitura do momento | borí |
+| sinal do orixá que responde | confirmação do orixá de cabeça |
+| cuidado simples ensinado pela tradição | assentamento |
+
+## Um exemplo
+
+A pergunta: *por que não paro em emprego nenhum?* Cai **Odi**, o caminho do que está fechado. A leitura fala de um ciclo antigo que se repete e de queda seguida de volta por cima. O conselho: olhar o que há de igual nas três últimas saídas, antes de procurar a quarta vaga.
+
+## Depois do jogo
+
+Agradeça, anote e cumpra o que foi pedido. Conselho de búzio guardado na gaveta não abre caminho. E respeite o tempo antes de jogar de novo sobre a mesma coisa.
 
 ## Perguntas frequentes
 
-**O jogo mostra meu orixá?** Pode dar sinais, mas a confirmação é do terreiro. Leia [como descobrir meu orixá](/blog/como-descobrir-meu-orixa).
+**Preciso ser do axé?** Não. Precisa de respeito.
 
-**Aviso ruim quer dizer que vai acontecer?** Não. Aviso não é sentença: a tradição avisa para que dê tempo de cuidar.
+**Posso consultar menstruada?** O costume varia de casa para casa, e no terreiro vale a regra da casa. Pergunte sem vergonha.
 
-**Como começo?** Veja [como funciona a consulta de búzios](/oraculos/buzios).
-`,
+**Onde jogo?** No [jogo de búzios](/oraculos/buzios). Para entender cada caída, veja [os odus por assunto](/blog/significado-dos-odus-jogo-de-buzios).
+    `,
     category: "buzios",
     author: "Mãe Serena de Oya",
     date: '',
     publishedAt: "2026-09-02T14:15:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/jogo-de-buzios-online-sagrado.jpg",
     altText: "Búzios caídos sobre a peneira cercada de fios de contas",
     tags: ["Jogo de Búzios", "Orixás", "Odus", "Tradição Afro-brasileira"],
     views: 0,
     status: 'published',
-    focusKeyword: "jogo de búzios online",
-    relatedKeywords: ["jogo de búzios como funciona", "consulta de búzios", "merindilogun", "búzios e orixás"],
-    seoTitle: "Jogo de Búzios Online: Como Funciona e o Que Responde",
-    seoDescription: "Jogo de búzios online: como as 16 conchas falam pelos odus, o que perguntar, a diferença entre búzios e Ifá e como se preparar com respeito à tradição.",
+    focusKeyword: "consulta de búzios",
+    relatedKeywords: ["jogo de búzios online", "o que perguntar nos búzios", "búzios amor", "búzios trabalho"],
+    seoTitle: "Consulta de Búzios: o Que Perguntar no Jogo",
+    seoDescription: "Consulta de búzios sem dúvida: perguntas prontas de amor, trabalho e família, como ouvir um aviso sem medo e o que só se resolve dentro do terreiro.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/jogo-de-buzios-online-sagrado",
   },
   {
     id: "casa-tarot-do-amor-como-funciona",
-    title: "Tarot do Amor: Cartas, Tiragens e Perguntas Que Funcionam",
+    title: "Tarot do Amor: as Cartas de Cada Fase do Relacionamento",
     slug: "tarot-do-amor-como-funciona",
-    summary: "Como funciona o tarot do amor, as cartas que mais falam de relacionamento, uma tiragem para o casal e as perguntas que trazem clareza.",
+    summary: "As cartas da paquera, do namoro, da crise e do recomeço, com uma tiragem de quatro cartas para o casal.",
     content: `
-O **tarot do amor** é o uso das 78 cartas para entender um vínculo: o que existe entre duas pessoas, o que atrapalha e para onde a história caminha. Ele não lê pensamento como quem abre um diário. Mostra a dinâmica do casal, e isso costuma ajudar mais.
+No **tarot do amor**, a mesma carta diz coisas diferentes conforme a fase da relação. O Louco no primeiro encontro é aventura. No décimo ano de casamento, é alguém querendo respirar. Veja as cartas pela história, do começo ao recomeço.
 
-## As cartas que mais falam de amor
+## Fase 1: quem está só
 
-**Sinais de afeto e encontro**
+- **O Eremita:** tempo de se conhecer, sem pressa de preencher o vazio.
+- **A Estrela:** o coração volta a confiar.
+- **Nove de Copas:** satisfação própria. É daqui que nascem os bons encontros.
+- **Quatro de Copas:** a oferta está na mesa e você não está vendo.
 
-- **Os Enamorados:** escolha do coração, atração, decisão a dois.
-- **Dois de Copas:** reciprocidade, encontro equilibrado.
-- **Ás de Copas:** sentimento que nasce ou renasce.
-- **Dez de Copas:** felicidade em família.
-- **A Imperatriz:** carinho, fertilidade, cuidado.
+## Fase 2: a paquera
 
-**Sinais de atenção**
+- **Pajem de Copas:** mensagem carinhosa, timidez.
+- **Cavaleiro de Copas:** romance, declaração. Confira se as atitudes acompanham.
+- **O Louco:** entusiasmo sem garantia.
+- **Os Enamorados:** atração verdadeira e uma escolha a fazer.
 
-- **O Diabo:** desejo forte, com risco de apego e ciúme.
-- **Três de Espadas:** mágoa que ainda dói.
-- **Oito de Copas:** alguém se afastando por escolha.
-- **A Torre:** ruptura de uma base que já estava frágil.
+## Fase 3: o compromisso
 
-Nenhuma delas fecha a questão sozinha. O Diabo ao lado de Dois de Copas é paixão correspondida; ao lado do Cinco de Espadas, é disputa.
+- **Dois de Copas:** troca igual dos dois lados.
+- **O Hierofante:** união assumida, família, papel assinado.
+- **Quatro de Paus:** festa, casa, celebração.
+- **Dez de Copas:** a paz de quem construiu junto.
 
-## Uma tiragem simples para o casal
+## Fase 4: a crise
 
-1. Como eu estou nesta relação.
-2. Como a outra pessoa está.
-3. O que nos une.
-4. O que nos separa.
-5. O conselho.
+- **Cinco de Paus:** brigas por pouca coisa.
+- **Dois de Espadas:** ninguém quer tocar no assunto.
+- **O Diabo:** ciúme e apego confundidos com amor.
+- **Três de Espadas:** a mágoa precisa ser dita.
 
-Leia primeiro as cartas três e quatro. Elas explicam as outras.
+## Fase 5: o recomeço ou o fim
 
-## Perguntas que funcionam
+- **A Temperança:** reconciliação aos poucos.
+- **O Julgamento:** segunda chance, com verdade.
+- **A Morte:** esta forma da relação acabou. Pode nascer outra, com a mesma pessoa ou não.
+- **Oito de Copas:** hora de partir com dignidade.
 
-- "O que eu preciso enxergar neste relacionamento?"
-- "O que impede a nossa reaproximação?"
-- "Vale a pena conversar agora ou esperar?"
+## Tiragem de quatro cartas para o casal
 
-E as que costumam confundir: perguntar a mesma coisa todos os dias, ou querer que a carta confirme uma suspeita sem conversar com a pessoa.
+| Posição | Mostra |
+|---|---|
+| 1 | em que fase estamos |
+| 2 | o que eu trago |
+| 3 | o que a outra pessoa traz |
+| 4 | o próximo passo |
 
-## Um cuidado importante
+Comece pela primeira. Se ela for da fase da crise e a quarta for do compromisso, há trabalho, mas há futuro. Se a primeira for de compromisso e a segunda de quem está só, talvez você esteja acompanhado e solitário.
 
-O tarot não acusa ninguém. Uma carta de segredo ou de engano pede atenção e conversa, não acusação. E se existe medo, ameaça ou violência dentro da relação, o primeiro passo não é a mesa de tarot: ligue **180**, a Central de Atendimento à Mulher, ou **190** em emergência.
+## Uma leitura de exemplo
 
-## Quando não abrir o tarot do amor
+**Cinco de Paus, A Imperatriz, Dois de Espadas, A Temperança.** Estamos na fase das brigas pequenas. Eu trago cuidado. O outro traz silêncio. O próximo passo é conversa mansa, sem cobrar tudo na mesma noite.
 
-Logo depois de uma briga, a pergunta sai do susto e a leitura fica turva: espere um dia. Também não vale abrir o jogo para vigiar alguém. O tarot mostra a relação e o que você pode fazer nela; o que é segredo do outro continua sendo dele.
+## O limite das cartas
+
+O tarot fala da relação, não invade a cabeça do outro. Não prova traição e não serve para acusar. E carta nenhuma pede paciência com agressão: nesse caso, **180** ou, em perigo, **190**.
 
 ## Perguntas frequentes
 
-**Preciso dos dados da outra pessoa?** O nome completo e a data de nascimento ajudam, mas a leitura também pode ser feita só com os seus.
+**Serve para casais do mesmo sexo?** Claro. Rei e Rainha falam de jeito de amar, não de gênero.
 
-**O tarot diz se ele volta?** Explicamos com calma em [ele vai voltar?](/blog/ele-vai-voltar-tarot-do-amor).
+**Posso perguntar sobre alguém que mal conheço?** Pode, mas pergunte o que esse encontro traz para você.
 
-**Onde faço a leitura?** Veja o [oráculo do tarot](/oraculos/tarot).
-`,
+**Onde consulto?** No [oráculo do tarot](/oraculos/tarot). Se a dúvida é a volta, leia [ele vai voltar?](/blog/ele-vai-voltar-tarot-do-amor).
+    `,
     category: "tarot",
     author: "Helena da Luz",
     date: '',
     publishedAt: "2026-09-01T10:00:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/tarot-do-amor-como-funciona.jpg",
     altText: "Cartas de copas do tarot com vela e pétalas de rosa vermelha",
     tags: ["Tarot do Amor", "Relacionamento", "Os Enamorados", "Naipe de Copas"],
     views: 0,
     status: 'published',
     focusKeyword: "tarot do amor",
-    relatedKeywords: ["tarot do amor online", "cartas de amor no tarot", "tiragem para relacionamento", "o que ele sente por mim tarot"],
-    seoTitle: "Tarot do Amor: Cartas, Tiragens e o Que Perguntar",
-    seoDescription: "Tarot do amor: as cartas que falam de paixão, compromisso e fim, uma tiragem simples para o casal e as perguntas que trazem clareza ao relacionamento.",
+    relatedKeywords: ["cartas de amor no tarot", "tarot relacionamento", "tiragem para casal", "tarot para solteiros"],
+    seoTitle: "Tarot do Amor: as Cartas de Cada Fase",
+    seoDescription: "Tarot do amor fase por fase: as cartas da paquera, do namoro, da crise e do recomeço, o que cada uma pede e uma tiragem de quatro cartas.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/tarot-do-amor-como-funciona",
   },
   {
     id: "casa-limpeza-espiritual-e-blindagem-aurica",
-    title: "Limpeza Espiritual: Sinais, Banho de Descarrego e Proteção da Casa",
+    title: "Limpeza Espiritual da Casa e do Corpo: a Ordem Certa",
     slug: "limpeza-espiritual-e-blindagem-aurica",
-    summary: "O que é limpeza espiritual, os sinais que levam a procurar uma, como se faz um banho de descarrego com segurança e como cuidar da casa.",
+    summary: "Faxina, defumação, banho e oração na ordem certa, com os cuidados de segurança que quase ninguém conta.",
     content: `
-A **limpeza espiritual** é o cuidado de tirar o peso que se acumula na pessoa e na casa: inveja, briga, luto, ambiente carregado. Em quase todas as tradições ela começa pelo mesmo caminho: água, erva, fumaça e oração.
+Muita gente faz a **limpeza espiritual** de trás para a frente: toma o banho, deita na cama desarrumada e volta para a mesma briga. A tradição tem uma ordem, e ela começa pela vassoura.
 
-## Sinais que levam a procurar uma limpeza
+## Primeiro, a casa por fora
 
-- cansaço depois de estar com certas pessoas ou lugares;
-- brigas seguidas dentro de casa, sem motivo claro;
-- sono agitado e sensação de peso;
-- tudo travando ao mesmo tempo.
+1. Abra portas e janelas.
+2. Jogue fora o que está quebrado e o que você guarda com raiva.
+3. Limpe os cantos, atrás da porta e embaixo da cama.
+4. Deixe entrar sol.
 
-Um aviso honesto: esses mesmos sinais aparecem em anemia, problema de tireoide, ansiedade e depressão. Se duram mais de duas semanas, **procure também um médico**. Uma coisa não impede a outra.
+Parece faxina comum, e é. Fumaça em cima de sujeira só muda o cheiro.
 
-## Banho de descarrego: como se faz
+## Depois, a defumação
 
-O banho tradicional usa **alecrim, sálvia e arruda**, com um punhado de **sal grosso** medido pela mão de quem vai se banhar.
+Com ervas secas em brasa, ande **dos fundos para a porta da rua**, para empurrar o peso para fora. Porta aberta, passo calmo, oração da sua fé.
 
-1. Macere as ervas com as mãos em cerca de dois litros de água limpa.
-2. Deixe descansar por meia hora, com o pedido de limpeza e proteção.
-3. Tome o seu banho de higiene normal.
-4. Jogue o banho de ervas **do pescoço para baixo**, sem esfregar.
-5. Devolva as ervas usadas à terra.
+**Segurança:** use um recipiente que aguente o calor, não deixe a brasa sozinha e tire da casa quem tem asma, bebês e animais até o ar limpar.
 
-**Cuidados:** não use em pele ferida, irritada ou alérgica. Arruda não deve ser usada por **grávidas**, e o seu sumo com sol pode queimar a pele. Crianças pequenas não tomam esse banho. Nada disso se bebe.
+## Em seguida, o corpo
 
-Depois do descarrego, muita gente toma nos dias seguintes um banho calmo, de camomila e pétalas de rosa branca, para reequilibrar.
+O banho de descarrego tradicional leva **alecrim, sálvia e arruda**, com um punhado de sal grosso.
 
-## Limpeza da casa
+| Etapa | Como |
+|---|---|
+| Preparar | macere as ervas em uns dois litros de água |
+| Esperar | meia hora, com o seu pedido |
+| Lavar | tome antes o banho de sempre |
+| Jogar | do pescoço para baixo, sem esfregar |
+| Devolver | as ervas voltam para a terra |
 
-- **Comece pela faxina.** Tire o que está quebrado, abra as janelas, deixe entrar sol.
-- **Defume dos fundos para a porta da rua**, com ervas secas em brasa, porta aberta e atenção ao fogo e a quem tem asma.
-- **Termine com oração** na linha da sua fé.
+## Quem não deve tomar esse banho
 
-## O que mantém a proteção
+- **grávidas**, por causa da arruda;
+- crianças pequenas;
+- quem tem ferida, alergia ou pele irritada;
+- quem vai se expor ao sol logo depois: o sumo da arruda pode queimar.
 
-Banho nenhum segura uma casa onde continua a briga que trouxe o peso. Proteção é também limite: menos exposição, menos fofoca, mais descanso, conversa em dia. Quem tem devoção encontra força na [Oração de São Cipriano](/blog/oracao-de-sao-cipriano), que pede para desligar o mal.
+E nunca se bebe. Na dúvida sobre alguma erva, pergunte a um médico ou farmacêutico.
+
+## Por fim, a oração e o silêncio
+
+Feche com a reza que for sua: salmo, ponto, Pai-Nosso ou conversa com o seu santo. Quem tem devoção usa a [oração de São Cipriano](/blog/oracao-de-sao-cipriano), feita para desligar o mal. Nos dias seguintes, um banho calmo de camomila e pétalas de rosa branca ajuda a reequilibrar.
+
+## O que faz o peso voltar
+
+- a mesma briga, no mesmo cômodo;
+- contar os planos para quem torce contra;
+- noites mal dormidas;
+- visita que só chega para reclamar.
+
+Banho limpa. **Limite** mantém limpo.
+
+## Quando não é espiritual
+
+Cansaço, insônia, irritação e desânimo também são sinais de anemia, tireoide, ansiedade e depressão. Se passam de duas semanas, marque uma consulta. Se vier pensamento de não querer viver, ligue já para o **CVV, 188**, a qualquer hora. Cuidar do corpo não ofende santo nenhum.
 
 ## Perguntas frequentes
 
-**Posso tomar banho de sal grosso toda semana?** Não é preciso. Ele tira o ruim e também o bom; o costume é usá-lo só quando há necessidade.
+**De quanto em quanto tempo?** Quando houver necessidade. Sal grosso toda semana leva embora também o que é bom.
 
-**Como sei se é demanda ou cansaço?** Uma leitura ajuda a separar. Veja o [jogo de búzios](/oraculos/buzios) e a [mesa radiônica](/oraculos/mesa-radionica).
-`,
+**Posso fazer por alguém que não acredita?** Limpe a sua parte da casa e respeite a dele.
+
+**Como sei se é demanda?** Antes de culpar alguém, consulte com calma: [búzios](/oraculos/buzios) ou [mesa radiônica](/oraculos/mesa-radionica).
+    `,
     category: "limpeza",
     author: "Aura Celeste",
     date: '',
     publishedAt: "2026-08-31T16:00:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/limpeza-espiritual-e-blindagem-aurica.jpg",
     altText: "Ervas de arruda e alecrim com vela branca para banho de descarrego",
     tags: ["Limpeza Espiritual", "Banho de Descarrego", "Ervas", "Proteção"],
     views: 0,
     status: 'published',
     focusKeyword: "limpeza espiritual",
-    relatedKeywords: ["banho de descarrego", "banho de sal grosso e arruda", "como tirar mau-olhado", "proteção espiritual da casa"],
-    seoTitle: "Limpeza Espiritual: Sinais, Banho de Descarrego e Casa",
-    seoDescription: "Limpeza espiritual: os sinais que pedem atenção, como preparar o banho de descarrego com ervas e sal grosso, a defumação da casa e os cuidados com a saúde.",
+    relatedKeywords: ["banho de descarrego", "defumação da casa", "ervas para limpeza", "proteção espiritual"],
+    seoTitle: "Limpeza Espiritual da Casa e do Corpo: a Ordem Certa",
+    seoDescription: "Limpeza espiritual na ordem certa: faxina, defumação, banho de ervas e oração, com os cuidados para grávidas, crianças, animais e quem tem asma ou alergia.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/limpeza-espiritual-e-blindagem-aurica",
   },
   {
     id: "casa-mapa-astral-e-transitos-2026",
-    title: "Mapa Astral: Como Ler o Sol, a Lua e o Ascendente",
+    title: "As Doze Casas do Mapa Astral Explicadas Uma por Uma",
     slug: "mapa-astral-e-transitos-2026",
-    summary: "O que é o mapa astral, o papel do Sol, da Lua e do Ascendente, as doze casas e por que a hora e a cidade de nascimento fazem diferença.",
+    summary: "De que área da vida cada casa fala, o que é casa vazia e por que a hora de nascimento decide tudo.",
     content: `
-O **mapa astral** é o retrato do céu no instante em que você nasceu, visto do lugar em que você nasceu. Por isso duas pessoas do mesmo signo podem ser tão diferentes: o signo do Sol é só uma parte do desenho.
-
-## O Sol, a Lua e o Ascendente
-
-- **Sol:** quem você é, a vontade, a vitalidade. Depende da data.
-- **Lua:** como você sente e o que acalma você. Muda de signo a cada dois dias e meio, então às vezes a hora decide.
-- **Ascendente:** como você chega nos lugares e começa as coisas. Muda a cada duas horas, mais ou menos. Sem a **hora** e a **cidade** de nascimento, não dá para saber.
-
-Quem lê só o Sol lê um terço da história.
-
-## Os quatro elementos
-
-| Elemento | Signos | Jeito |
-|---|---|---|
-| Fogo | Áries, Leão, Sagitário | ação, entusiasmo |
-| Terra | Touro, Virgem, Capricórnio | construção, constância |
-| Ar | Gêmeos, Libra, Aquário | ideias, conversa |
-| Água | Câncer, Escorpião, Peixes | emoção, intuição |
+Quase todo mundo conhece o próprio signo. Pouca gente sabe **onde** ele trabalha. No **mapa astral**, essa resposta está nas doze casas: elas dividem o céu em áreas da vida, e cada planeta age na casa em que caiu.
 
 ## As doze casas
 
-As casas mostram **em que área da vida** cada planeta trabalha. A primeira fala de você; a segunda, de dinheiro; a quarta, da família; a sétima, dos relacionamentos; a décima, da carreira. Vênus na sétima e Vênus na décima contam histórias bem diferentes, mesmo no mesmo signo.
+| Casa | Área da vida |
+|---|---|
+| 1 | você, o corpo, o jeito de chegar |
+| 2 | dinheiro, bens, valores |
+| 3 | conversa, estudo, irmãos |
+| 4 | família, casa, raiz |
+| 5 | filhos, romance, criação |
+| 6 | rotina, trabalho diário, saúde |
+| 7 | casamento, sociedade, o outro |
+| 8 | crises, heranças, o que se divide |
+| 9 | viagens, fé, estudos longos |
+| 10 | carreira, nome, reconhecimento |
+| 11 | amigos, grupos, projetos |
+| 12 | o que fica nos bastidores, recolhimento |
 
-## Os aspectos: planetas que conversam
+## Como ler um planeta numa casa
 
-Quando dois planetas formam certos ângulos, eles se ajudam ou se provocam. **Trígono** e **sextil** facilitam. **Quadratura** e **oposição** criam tensão, e é nessa tensão que muita gente encontra força para mudar.
+Junte três perguntas:
 
-## Como descobrir a sua hora de nascimento
+1. **O quê?** O planeta. Vênus é afeto, Marte é ação, Mercúrio é palavra.
+2. **Como?** O signo. Em Touro, devagar; em Áries, correndo.
+3. **Onde?** A casa.
 
-Procure na **certidão de inteiro teor**, no registro da maternidade ou na caderneta de vacinação antiga. Se só souber "de manhã cedo", já ajuda, mas o Ascendente fica em aberto. Desconfie de quem crava um Ascendente sem perguntar a hora.
+Exemplo: **Marte em Gêmeos na casa 3**. Ação, com rapidez, na conversa. É quem debate, escreve, discute no grupo da família. O mesmo Marte na casa 6 põe essa pressa no trabalho diário.
 
-## E os trânsitos?
+## E a casa vazia?
 
-Trânsito é a posição dos planetas hoje comparada com o seu mapa. **Saturno** volta ao ponto de origem por volta dos 29 anos e cobra maturidade. **Júpiter** leva cerca de doze anos para dar a volta e abre períodos de crescimento.
+Não é defeito. São dez planetas para doze casas, então sempre sobra espaço. Casa sete vazia não quer dizer ficar só. Quer dizer que o tema não é o centro das atenções, e a resposta vem do planeta que rege o signo daquela casa.
+
+## Por que a hora importa tanto
+
+O **Ascendente** é o signo que nascia no horizonte quando você nasceu, e é ele que abre a casa 1. Muda mais ou menos a cada duas horas. Com a hora errada, todas as casas andam. Por isso:
+
+- sem hora, dá para ler o Sol, a Lua e os planetas nos signos;
+- sem hora e cidade, **não** dá para ler casas nem Ascendente.
+
+Quem promete as duas coisas sem perguntar está chutando. A certidão de inteiro teor e a maternidade são os melhores lugares para procurar.
+
+## As quatro casas mais fortes
+
+A 1, a 4, a 7 e a 10 são os pilares: você, a família, o outro e o mundo. Planeta ali aparece na vida com mais barulho. Comece a leitura por elas.
+
+## Quando o céu de hoje toca o seu mapa
+
+Os planetas continuam andando. Quando um deles passa por uma casa sua, o assunto dela esquenta: Júpiter na casa 10 costuma abrir portas na carreira; Saturno na casa 4 pede para arrumar a relação com a família. Saturno leva cerca de 29 anos para dar a volta, e Júpiter, cerca de doze.
 
 ## Perguntas frequentes
 
-**Nasci no dia da virada do signo. Qual é o meu?** O Sol não muda de signo sempre no mesmo dia. O ano e a hora decidem.
+**Meu irmão gêmeo tem o mesmo mapa?** Quase. Alguns minutos podem mudar o Ascendente ou o começo de uma casa.
 
-**Horário de verão atrapalha?** Muda a conta. Um cálculo bem feito considera o horário que valia na sua cidade naquele dia.
+**Qual casa mostra o amor?** A 5 mostra o romance; a 7, o compromisso.
 
-**Onde faço a leitura?** Conheça o [oráculo da astrologia](/oraculos/astrologia) e, para somar o seu nome ao mapa, a [numerologia do nome](/blog/numerologia-do-nome-como-calcular).
-`,
+**Onde faço o meu?** No [oráculo da astrologia](/oraculos/astrologia). Para juntar o nome à leitura, veja a [numerologia do nome](/blog/numerologia-do-nome-como-calcular).
+    `,
     category: "astrologia",
     author: "Mestre Gabriel Astros",
     date: '',
     publishedAt: "2026-08-30T13:20:00.000Z",
-    updatedAt: "2026-12-25T09:00:00.000-03:00",
-    readTime: '3 min',
+    updatedAt: "2026-12-25T13:00:00.000-03:00",
+    readTime: "3 min",
     coverImage: "/blog/mapa-astral-e-transitos-2026.jpg",
     altText: "Roda do zodíaco com os doze signos em dourado sobre céu noturno",
     tags: ["Mapa Astral", "Astrologia", "Ascendente", "Signos"],
     views: 0,
     status: 'published',
     focusKeyword: "mapa astral",
-    relatedKeywords: ["mapa astral online", "como ler mapa astral", "sol lua e ascendente", "casas astrológicas", "hora de nascimento"],
-    seoTitle: "Mapa Astral: Como Ler o Sol, a Lua e o Ascendente",
-    seoDescription: "Mapa astral: aprenda a ler o Sol, a Lua, o Ascendente e as doze casas, e entenda por que a hora e a cidade de nascimento mudam o resultado do seu mapa.",
+    relatedKeywords: ["casas astrológicas", "doze casas", "casa vazia no mapa astral", "ascendente", "hora de nascimento"],
+    seoTitle: "As Doze Casas do Mapa Astral, Uma por Uma",
+    seoDescription: "Mapa astral pelas doze casas: de que área da vida cada uma fala, o que muda quando um planeta cai nela, casa vazia e por que a hora importa.",
     canonicalUrl: "https://oraculos-ts.vercel.app/blog/mapa-astral-e-transitos-2026",
   },
 ];
