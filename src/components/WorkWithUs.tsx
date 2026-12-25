@@ -1,8 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { BriefcaseBusiness, CheckCircle2, Upload, Camera, Trash2, Image as ImageIcon, Loader2 } from 'lucide-react';
 import { auth } from '../firebase';
+import { ORACLE_CATEGORIES } from '../data/oracleConfig';
+import type { OracleType } from '../types';
 
-const ORACLES = ['tarot', 'cigano', 'astrologia', 'numerologia', 'buzios', 'ifa', 'runas', 'iching', 'cristais', 'mesaradionica'];
+const ORACLES = ['tarot', 'cigano', 'astrologia', 'numerologia', 'buzios', 'ifa', 'runas', 'iching', 'cristais', 'mesaradionica', 'saocipriano'];
 
 export const WorkWithUs: React.FC = () => {
   const [form, setForm] = useState({
@@ -102,7 +104,7 @@ export const WorkWithUs: React.FC = () => {
     try {
       const currentUser = auth.currentUser;
       if (!currentUser) {
-        window.dispatchEvent(new CustomEvent('oraculos:open-auth'));
+        window.dispatchEvent(new CustomEvent('oraculos:abrir-cadastro', { detail: 'login' }));
         throw new Error('Entre ou crie sua conta antes de enviar a candidatura. Assim o painel profissional será vinculado corretamente.');
       }
       const idToken = await currentUser.getIdToken(true);
@@ -119,7 +121,7 @@ export const WorkWithUs: React.FC = () => {
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.success) throw new Error(body.error?.message || 'Não foi possível enviar a candidatura.');
       setSuccess(true);
-      setMessage('Candidatura enviada. A administração analisará seus dados antes da publicação no marketplace.');
+      setMessage('Candidatura enviada. A administração analisará seus dados antes de publicar o seu perfil.');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Falha ao enviar candidatura.');
     } finally {
@@ -243,9 +245,9 @@ export const WorkWithUs: React.FC = () => {
           <legend className="text-sm font-bold text-amber-200">Oráculos atendidos</legend>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {ORACLES.map((oracle) => (
-              <label key={oracle} className="flex gap-2 items-center text-sm text-slate-300 capitalize">
+              <label key={oracle} className="flex gap-2 items-center text-sm text-slate-300">
                 <input type="checkbox" checked={form.oracles.includes(oracle)} onChange={() => setForm({ ...form, oracles: form.oracles.includes(oracle) ? form.oracles.filter((item) => item !== oracle) : [...form.oracles, oracle] })} />
-                {oracle}
+                {ORACLE_CATEGORIES[oracle as OracleType]?.name || oracle}
               </label>
             ))}
           </div>

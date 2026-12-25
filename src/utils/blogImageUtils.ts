@@ -5,25 +5,26 @@ import React from 'react';
  * Garante que NENHUM post fique sem imagem, mesmo offline ou em caso de falha de rede/CDNs externas.
  */
 export const BLOG_CATEGORY_FALLBACK_IMAGES: Record<string, string> = {
-  tarot: '/blog/tarot-arcanos.svg',
-  cigano: '/blog/baralho-cigano.svg',
-  'baralho-cigano': '/blog/baralho-cigano.svg',
-  lenormand: '/blog/baralho-cigano.svg',
-  mesaradionica: '/blog/mesa-radionica.svg',
-  'mesa-radionica': '/blog/mesa-radionica.svg',
-  buzios: '/blog/jogo-buzios.svg',
-  'jogo-buzios': '/blog/jogo-buzios.svg',
-  ifa: '/blog/jogo-buzios.svg',
-  astrologia: '/blog/astrologia-mapa.svg',
-  'mapa-astral': '/blog/astrologia-mapa.svg',
-  limpeza: '/blog/limpeza-espiritual.svg',
-  espiritualidade: '/blog/limpeza-espiritual.svg',
-  runas: '/blog/default-spiritual.svg',
-  anjos: '/blog/default-spiritual.svg',
-  numerologia: '/blog/astrologia-mapa.svg',
-  videncia: '/blog/default-spiritual.svg',
-  default: '/blog/default-spiritual.svg',
+  tarot: '/blog/portal-do-tarot-2026.jpg',
+  cigano: '/blog/significado-das-cartas-do-baralho-cigano.jpg',
+  mesaradionica: '/blog/mesa-radionica-quantica.jpg',
+  saocipriano: '/blog/cartas-de-sao-cipriano-significado.jpg',
+  buzios: '/blog/jogo-de-buzios-online-sagrado.jpg',
+  astrologia: '/blog/mapa-astral-e-transitos-2026.jpg',
+  limpeza: '/blog/limpeza-espiritual-e-blindagem-aurica.jpg',
+  runas: '/blog/significado-das-runas.jpg',
+  numerologia: '/blog/numerologia-do-nome-como-calcular.jpg',
+  default: '/blog/quem-foi-sao-cipriano.jpg',
 };
+
+const NOMES_DAS_CATEGORIAS: Record<string, string> = {
+  tarot: 'Tarot', cigano: 'Baralho Cigano', mesaradionica: 'Mesa Radiônica', saocipriano: 'São Cipriano',
+  buzios: 'Búzios', astrologia: 'Astrologia', limpeza: 'Limpeza Espiritual', runas: 'Runas', numerologia: 'Numerologia',
+};
+
+export function nomeDaCategoria(categoria?: string): string {
+  return NOMES_DAS_CATEGORIAS[normalizeBlogCategory(categoria)] || 'Espiritualidade';
+}
 
 /**
  * Normaliza e sanitiza a categoria oracular para busca da imagem adequada.
@@ -36,6 +37,7 @@ export function normalizeBlogCategory(category?: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
 
+  if (clean.includes('cipriano') || clean.includes('feiticeiro') || clean.includes('bruxo')) return 'saocipriano';
   if (clean.includes('tarot')) return 'tarot';
   if (clean.includes('cigano') || clean.includes('lenormand')) return 'cigano';
   if (clean.includes('radionica') || clean.includes('radiestesia') || clean.includes('pendulo')) return 'mesaradionica';

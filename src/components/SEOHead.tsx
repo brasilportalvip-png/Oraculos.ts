@@ -44,7 +44,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   description,
   canonicalPath,
   ogType = 'website',
-  ogImage = `${SITE_ORIGIN}/brand/logo-oraculos.png`,
+  ogImage = `${SITE_ORIGIN}/brand/og-oraculos.jpg`,
   ogImageAlt = 'ORACULOS.TS — consultas oraculares online',
   noIndex = false,
   jsonLd,

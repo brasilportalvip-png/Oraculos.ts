@@ -1,3 +1,4 @@
+import { jogarMoedas, semear } from '../sorteio.js';
 export interface IChingInput {
   fullName: string;
   birthDate: string;
@@ -1115,10 +1116,8 @@ const HEXAGRAMAS: HexagramaIChing[] = [
 ];
 function normalizar(texto:string):string{return String(texto||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
 function limparNome(nome:string):string{return String(nome||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z]/g,'');}
-function somaTexto(texto:string):number{return Array.from(String(texto||'')).reduce((t,c,i)=>t+c.charCodeAt(0)*(i+1),0);}
 function gerarSemente(input:IChingInput):number{
-  const n=limparNome(input.fullName),d=String(input.birthDate||'').replace(/\D/g,''),p=normalizar(input.question||'');
-  return somaTexto(n)*3+somaTexto(d)*5+somaTexto(p)*11+n.length*17+d.length*23;
+  return semear(limparNome(input.fullName),String(input.birthDate||'').replace(/\D/g,''),normalizar(input.question||''));
 }
 function detectarTema(pergunta:string):TemaIChing{
   const t=normalizar(pergunta);
@@ -1140,8 +1139,7 @@ function interpretarLinha(pos:number,v:6|7|8|9):string{
 }
 function gerarLinhas(semente:number):LinhaIChing[]{
   const out:LinhaIChing[]=[];
-  for(let i=0;i<6;i++){const b=Math.abs(semente+(i+1)*97+Math.floor(semente/(i+3))*13)%16;
-    const valor:6|7|8|9=b===0?6:b<=5?7:b<=10?8:9;
+  for(let i=0;i<6;i++){const valor=jogarMoedas(semente,i);
     out.push({posicao:(i+1) as 1|2|3|4|5|6,valor,natureza:valor===7||valor===9?'yang':'yin',mutavel:valor===6||valor===9,interpretacao:interpretarLinha(i+1,valor)});
   } return out;
 }

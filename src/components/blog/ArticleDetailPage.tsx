@@ -1,21 +1,23 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Calendar, Clock, User, Tag, Share2, Check, MessageSquare, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Tag, Share2, Check, MessageSquare } from 'lucide-react';
 import { INITIAL_BLOG_POSTS } from '../../data/mockData';
 import { SEOHead } from '../SEOHead';
 import { MarkdownContent } from './MarkdownContent';
-import { breadcrumbJsonLd } from '../../seo/yoast';
+import { breadcrumbJsonLd, SITE } from '../../seo/yoast';
 import { NotFoundPage } from '../NotFoundPage';
-import { getSafeBlogImage, handleBlogImageError } from '../../utils/blogImageUtils';
+import { getSafeBlogImage, handleBlogImageError, nomeDaCategoria } from '../../utils/blogImageUtils';
 
 interface ArticleDetailPageProps {
   slug: string;
   onBack: () => void;
+  onConsult: () => void;
   onSelectArticle: (slug: string) => void;
 }
 
 export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   slug,
   onBack,
+  onConsult,
   onSelectArticle,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -28,6 +30,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   }
 
   const canonicalUrl = `/blog/${post.slug}`;
+  const capaAbsoluta = `${SITE}${getSafeBlogImage(post.coverImage, post.category)}`;
   const safeCover = getSafeBlogImage(post.coverImage, post.category);
 
   const handleCopyLink = () => {
@@ -37,7 +40,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   };
 
   const handleShareWhatsApp = () => {
-    const text = encodeURIComponent(`✨ Sabedoria dos Oráculos: ${post.title}\n\nLeia o artigo completo no Portal ORACULOS.TS:\n${window.location.href}`);
+    const text = encodeURIComponent(`${post.title}\n${window.location.href}`);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
@@ -49,7 +52,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
         keywords={[post.focusKeyword, ...(post.relatedKeywords || [])].filter(Boolean).join(', ')}
         canonicalPath={canonicalUrl}
         ogType="article"
-        ogImage={safeCover}
+        ogImage={capaAbsoluta}
         jsonLd={[breadcrumbJsonLd([
           { nome: 'Blog', caminho: '/blog' },
           { nome: post.title, caminho: canonicalUrl },
@@ -58,17 +61,19 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.summary,
-          image: safeCover,
+          image: capaAbsoluta,
           author: {
-            '@type': 'Person',
-            name: post.author,
+            '@type': 'Organization',
+            name: 'ORACULOS.TS',
+            url: SITE,
           },
           publisher: {
             '@type': 'Organization',
             name: 'ORACULOS.TS',
             url: 'https://oraculos-ts.vercel.app',
           },
-          datePublished: post.date,
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt || post.publishedAt,
           mainEntityOfPage: `https://oraculos-ts.vercel.app${canonicalUrl}`,
           inLanguage: 'pt-BR',
         }]}
@@ -108,7 +113,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-amber-400 font-semibold">
           <span className="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 uppercase tracking-wider">
-            {post.category.toUpperCase()}
+            {nomeDaCategoria(post.category)}
           </span>
           <span className="text-gray-500">•</span>
           <span className="flex items-center gap-1 text-gray-400">
@@ -122,11 +127,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
         </h1>
 
         <div className="flex items-center gap-4 text-xs text-gray-400 pt-2 border-b border-purple-900/40 pb-4">
-          <span className="flex items-center gap-1.5 text-gray-200">
-            <User className="w-3.5 h-3.5 text-purple-400" />
-            {post.author}
-          </span>
-          <span>•</span>
           <span className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5" />
             {post.date}
@@ -134,45 +134,34 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
         </div>
       </div>
 
-      {/* Featured Image - 100% Guaranteed */}
+      {/* Capa */}
       <div className="rounded-3xl overflow-hidden border border-[#d4af37]/30 shadow-2xl bg-gray-950">
         <img
           src={safeCover}
           alt={post.altText || post.title}
           onError={(e) => handleBlogImageError(e, post.category)}
-          className="w-full h-64 sm:h-80 object-cover"
+          width={1200}
+          height={630}
+          className="w-full h-auto aspect-[1200/630] object-cover"
         />
       </div>
 
       {/* Article Content */}
-      <article className="p-6 sm:p-8 rounded-3xl bg-[#150F26]/60 border border-purple-800/30 space-y-5 text-sm sm:text-base text-gray-200 font-light leading-relaxed">
+      <article className="p-6 sm:p-8 rounded-3xl bg-[#150F26]/60 border border-purple-800/30 space-y-5 text-base text-gray-100 leading-relaxed">
         <MarkdownContent markdown={post.content} />
       </article>
 
-      {/* High-Conversion CTA Section */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-500/20 via-[#150F26] to-purple-950/40 border border-[#d4af37]/50 shadow-2xl space-y-4 text-center sm:text-left">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-[11px] font-bold gold-accent uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              Orientação Imediata ao Vivo
-            </div>
-            <h3 className="font-serif text-2xl text-white font-normal">
-              Deseja uma consulta particular com nossas cartas sagradas?
-            </h3>
-            <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
-              Receba orientações claras sobre amor, caminhos financeiros e proteção com tarólogos experientes e sigilo 100% garantido.
-            </p>
-          </div>
-
-          <button
-            onClick={onBack}
-            className="w-full sm:w-auto px-6 py-3.5 bg-[#d4af37] hover:bg-[#b8952b] text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:scale-105 cursor-pointer whitespace-nowrap flex items-center justify-center gap-2"
-          >
-            <MessageSquare className="w-4 h-4" />
-            Escolher Especialista Agora
-          </button>
-        </div>
+      {/* Convite para consultar */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#d4af37]/40 bg-black/40 p-5 text-center sm:text-left">
+        <p className="text-base text-gray-100">Quer abrir o jogo para o seu caso?</p>
+        <button
+          type="button"
+          onClick={onConsult}
+          className="w-full sm:w-auto min-h-[46px] px-6 bg-[#d4af37] hover:bg-[#b8952b] text-black font-bold text-sm rounded-xl transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+        >
+          <MessageSquare className="w-4 h-4" />
+          Escolher oraculista
+        </button>
       </div>
 
       {/* Tags */}
@@ -192,7 +181,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
 
       {/* Related Posts */}
       <div className="pt-8 border-t border-purple-900/40 space-y-4">
-        <h3 className="font-serif text-xl font-light text-white">Outros Artigos Recomendados</h3>
+        <h3 className="font-serif text-xl font-light text-white">Leia também</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[...INITIAL_BLOG_POSTS]
             .filter((p) => p.id !== post.id)
@@ -216,12 +205,12 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
               />
               <div className="space-y-1 overflow-hidden">
                 <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
-                  {other.category}
+                  {nomeDaCategoria(other.category)}
                 </span>
-                <h4 className="text-xs font-semibold text-white line-clamp-1 group-hover:text-amber-300 transition-colors">
+                <h4 className="text-sm font-semibold text-white line-clamp-2 group-hover:text-amber-300 transition-colors">
                   {other.title}
                 </h4>
-                <p className="text-[11px] text-gray-400 line-clamp-1 font-light">
+                <p className="text-xs text-gray-300 line-clamp-1">
                   {other.summary}
                 </p>
               </div>

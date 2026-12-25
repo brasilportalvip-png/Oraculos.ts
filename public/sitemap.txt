@@ -11,6 +11,8 @@ https://oraculos-ts.vercel.app/oraculos/runas
 https://oraculos-ts.vercel.app/oraculos/i-ching
 https://oraculos-ts.vercel.app/oraculos/cristais
 https://oraculos-ts.vercel.app/oraculos/mesa-radionica
+https://oraculos-ts.vercel.app/oraculos/sao-cipriano
+https://oraculos-ts.vercel.app/especialistas/ai_c21
 https://oraculos-ts.vercel.app/especialistas/ai_c1
 https://oraculos-ts.vercel.app/especialistas/ai_c2
 https://oraculos-ts.vercel.app/especialistas/ai_c3
@@ -38,6 +40,11 @@ https://oraculos-ts.vercel.app/especialistas/c4
 https://oraculos-ts.vercel.app/especialistas/c5
 https://oraculos-ts.vercel.app/especialistas/c6
 https://oraculos-ts.vercel.app/blog
+https://oraculos-ts.vercel.app/blog/significado-das-runas
+https://oraculos-ts.vercel.app/blog/significado-dos-odus-jogo-de-buzios
+https://oraculos-ts.vercel.app/blog/oracao-de-sao-cipriano
+https://oraculos-ts.vercel.app/blog/cartas-de-sao-cipriano-significado
+https://oraculos-ts.vercel.app/blog/quem-foi-sao-cipriano
 https://oraculos-ts.vercel.app/blog/vou-conseguir-o-emprego-tarot
 https://oraculos-ts.vercel.app/blog/numerologia-do-nome-como-calcular
 https://oraculos-ts.vercel.app/blog/como-descobrir-meu-orixa
@@ -58,3 +65,4 @@ https://oraculos-ts.vercel.app/termos
 https://oraculos-ts.vercel.app/privacidade
 https://oraculos-ts.vercel.app/cookies
 https://oraculos-ts.vercel.app/reembolso
+https://oraculos-ts.vercel.app/excluir-conta

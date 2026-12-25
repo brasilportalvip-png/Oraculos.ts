@@ -1,3 +1,4 @@
+import { numeroDaCasa, semear, sortearIndice } from '../sorteio.js';
 export interface MesaRadionicaInput {
   fullName: string;
   birthDate: string;
@@ -445,14 +446,6 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaTexto(texto: string): number {
-  return Array.from(String(texto || '')).reduce(
-    (total, caractere, indice) =>
-      total + caractere.charCodeAt(0) * (indice + 1),
-    0
-  );
-}
-
 function detectarTema(pergunta: string): TemaMesaRadionica {
   const texto = normalizar(pergunta);
 
@@ -476,15 +469,10 @@ function detectarTema(pergunta: string): TemaMesaRadionica {
 }
 
 function gerarSemente(input: MesaRadionicaInput): number {
-  const nome = limparNome(input.fullName);
-  const data = String(input.birthDate || '').replace(/\D/g, '');
-  const pergunta = normalizar(input.question || '');
-
-  return (
-    somaTexto(nome) * 7 +
-    somaTexto(data) * 11 +
-    somaTexto(pergunta) * 17 +
-    nome.length * 23
+  return semear(
+    limparNome(input.fullName),
+    String(input.birthDate || '').replace(/\D/g, ''),
+    normalizar(input.question || '')
   );
 }
 
@@ -492,13 +480,7 @@ function percentualCampo(
   semente: number,
   deslocamento: number
 ): number {
-  const bruto = Math.abs(
-    semente +
-    deslocamento * deslocamento * 29 +
-    Math.floor(semente / (deslocamento + 3)) * 7
-  );
-
-  return 20 + (bruto % 81);
+  return 20 + (numeroDaCasa(semente, deslocamento + 1000) % 81);
 }
 
 function classificarNivel(percentual: number): NivelCampo {
@@ -521,12 +503,7 @@ function selecionarIndicador(
       indicador.id !== excluir
   );
 
-  const indice =
-    Math.abs(
-      semente +
-      deslocamento * 31 +
-      deslocamento * deslocamento * 13
-    ) % candidatos.length;
+  const indice = sortearIndice(semente, deslocamento, candidatos.length);
 
   return candidatos[indice];
 }

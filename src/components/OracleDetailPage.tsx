@@ -1,11 +1,12 @@
 import React from 'react';
-import { ArrowLeft, Clock, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 import { ORACLE_CATEGORIES } from '../data/oracleConfig';
 import { Consultant, OracleType } from '../types';
 import { canonicalOracleSlug, oracleTypeFromSlug } from '../routing/routes';
 import { SEOHead } from './SEOHead';
 import { ORACLE_DESCRIPTIONS } from '../data/oracleDescriptions';
-import { seoOraculo, breadcrumbJsonLd, faqJsonLd } from '../seo/yoast';
+import { seoOraculo, breadcrumbJsonLd, faqJsonLd, capaDoOraculo, CATEGORIA_DO_ORACULO } from '../seo/yoast';
+import { INITIAL_BLOG_POSTS } from '../data/mockData';
 import { ConsultantCard } from './ConsultantCard';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -48,7 +49,10 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
   });
 
   const displayConsultants = matchingConsultants;
-  const seoDoOraculo = seoOraculo(String(details.canonical || '').split('/').pop() || '');
+  const slug = String(details.canonical || '').split('/').pop() || '';
+  const seoDoOraculo = seoOraculo(slug);
+  const capa = capaDoOraculo(slug);
+  const artigos = INITIAL_BLOG_POSTS.filter((p) => p.category === CATEGORIA_DO_ORACULO[slug]).slice(0, 3);
 
   return (
     <div className="space-y-10 pb-16">
@@ -57,6 +61,8 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
         description={seoDoOraculo?.descricao || details.subtitle}
         keywords={seoDoOraculo?.palavraChave}
         canonicalPath={details.canonical}
+        ogImage={capa}
+        ogImageAlt={seoDoOraculo?.titulo || details.title}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -95,10 +101,6 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
       {/* Hero Header */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#1F1638]/80 to-[#0B0813] border border-purple-800/40 p-6 sm:p-10 shadow-2xl">
         <div className="relative z-10 space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            Motor Oracular Oficial ORACULOS.TS
-          </div>
           <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-light text-white leading-tight">
             {details.h1}
           </h1>
@@ -119,26 +121,34 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
         </div>
       </div>
 
+      <img
+        src={capa}
+        alt={seoDoOraculo?.titulo || details.title}
+        width={1200}
+        height={630}
+        className="w-full h-auto rounded-3xl border border-[#d4af37]/30"
+      />
+
       {/* Two Column Content: History & How It Works */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 sm:p-8 rounded-2xl bg-[#150F26]/60 border border-purple-800/30 space-y-3">
-          <h2 className="font-serif text-xl font-light text-amber-200">Tradição & Origem Histórica</h2>
-          <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+          <h2 className="font-serif text-xl font-light text-amber-200">Origem e tradição</h2>
+          <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
             {details.history}
           </p>
           <div className="pt-2 text-xs font-mono text-amber-400/80">
-            Base Espiritual: {details.symbolsCount}
+            {details.symbolsCount}
           </div>
         </div>
 
         <div className="p-6 sm:p-8 rounded-2xl bg-[#150F26]/60 border border-purple-800/30 space-y-3">
-          <h2 className="font-serif text-xl font-light text-amber-200">Como Funciona a Consulta ao Vivo</h2>
-          <p className="text-xs sm:text-sm text-gray-300 font-light leading-relaxed">
+          <h2 className="font-serif text-xl font-light text-amber-200">Como funciona a consulta</h2>
+          <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
             {details.howItWorks}
           </p>
           <div className="pt-2 flex items-center gap-4 text-xs text-purple-300">
-            <span className="flex items-center gap-1"><ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Tarifação por Minuto Real</span>
-            <span className="flex items-center gap-1"><Clock className="w-4 h-4 text-amber-400" aria-hidden="true" /> Chat Seguro em tempo real</span>
+            <span className="flex items-center gap-1"><ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Paga só os minutos usados</span>
+            <span className="flex items-center gap-1"><Clock className="w-4 h-4 text-amber-400" aria-hidden="true" /> Resposta na hora</span>
           </div>
         </div>
       </div>
@@ -151,7 +161,7 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
               Especialistas Disponíveis em {oracleConfig.name}
             </h2>
             <p className="text-xs text-gray-400">
-              Escolha seu oraculista credenciado para um atendimento acolhedor e profundo.
+              Escolha o seu oraculista e abra o jogo agora.
             </p>
           </div>
           <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold rounded-full">
@@ -173,12 +183,41 @@ export const OracleDetailPage: React.FC<OracleDetailPageProps> = ({
   ) : (
     <div className="sm:col-span-2 lg:col-span-4 rounded-2xl border border-purple-800/30 bg-[#150F26]/60 p-6 text-center">
       <p className="text-sm text-gray-300">
-        Nenhum consultor credenciado está disponível para este oráculo no momento.
+        Nenhum oraculista está disponível para este oráculo no momento.
       </p>
     </div>
   )}
 </div>
       </div>
+
+      {seoDoOraculo && (
+        <section aria-labelledby="duvidas-titulo" className="space-y-4">
+          <h2 id="duvidas-titulo" className="font-serif text-2xl font-light text-white">Perguntas frequentes</h2>
+          <dl className="grid gap-4 md:grid-cols-2">
+            {seoDoOraculo.faq.map((f) => (
+              <div key={f.pergunta} className="rounded-2xl border border-white/10 bg-black/30 p-5">
+                <dt className="text-base font-semibold text-amber-200">{f.pergunta}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-gray-200">{f.resposta}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {artigos.length > 0 && (
+        <section aria-labelledby="artigos-titulo" className="space-y-3">
+          <h2 id="artigos-titulo" className="font-serif text-2xl font-light text-white">Leia também</h2>
+          <ul className="space-y-2">
+            {artigos.map((p) => (
+              <li key={p.slug}>
+                <a href={`/blog/${p.slug}`} className="inline-flex items-center gap-2 text-base text-[#d4af37] hover:underline underline-offset-4">
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /> {p.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 };

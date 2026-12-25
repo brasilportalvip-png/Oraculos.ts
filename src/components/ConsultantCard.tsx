@@ -1,3 +1,4 @@
+import { dec } from '../utils/numeros';
 import React from 'react';
 import { Star, MessageSquare, Video, Heart, Shield, Clock } from 'lucide-react';
 import { Consultant, OracleType } from '../types';
@@ -115,16 +116,13 @@ const chosenOracle: OracleType =
           </p>
         </div>
 
-        {/* Rating & Consultations */}
-        <div className="flex items-center justify-between text-sm py-1 border-y border-white/5">
-          <div className="flex items-center gap-1.5">
-            <span className="text-[#d4af37] font-bold text-base">★★★★★</span>
-            <span className="text-xs text-gray-400">({consultant.totalReviews})</span>
+        {/* Só aparece com avaliação de cliente de verdade */}
+        {consultant.totalReviews > 0 && (
+          <div className="flex items-center gap-1.5 text-sm py-1 border-y border-white/5">
+            <span className="text-[#d4af37] font-bold">★ {dec(consultant.rating, 1)}</span>
+            <span className="text-xs text-gray-400">({consultant.totalReviews} avaliações)</span>
           </div>
-          <span className="text-xs text-gray-400">
-            <strong className="text-white font-mono">{consultant.totalConsultations}</strong> atendimentos
-          </span>
-        </div>
+        )}
 
         {/* Specialties */}
         <div className="flex flex-wrap gap-1.5">
@@ -156,13 +154,13 @@ const chosenOracle: OracleType =
           </span>
           <div className="text-right">
   <span className="text-sm font-semibold text-white font-mono">
-    {consultant.pricePerMinute.toFixed(2)} min{' '}
+    {dec(consultant.pricePerMinute)} min{' '}
 
     <span className="text-[10px] text-gray-500 font-sans">
       do saldo/min de atendimento
     </span>
   </span>
-  {consultant.videoEnabled && <span className="block text-[10px] text-purple-300">Vídeo: {Number(consultant.videoPricePerMinute || consultant.pricePerMinute).toFixed(2)} min/min</span>}
+  {consultant.videoEnabled && <span className="block text-[10px] text-purple-300">Vídeo: {dec(Number(consultant.videoPricePerMinute || consultant.pricePerMinute))} min/min</span>}
 </div>
         </div>
 

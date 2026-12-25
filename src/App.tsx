@@ -6,10 +6,13 @@ import { Footer } from './components/Footer';
 import { ConsultantShowcase } from './components/showcase/ConsultantShowcase';
 import { ConsultantProfileModal } from './components/ConsultantProfileModal';
 import { MercadoPagoRechargeModal } from './components/MercadoPagoRechargeModal';
-import SpecialTarotPlan, { SpecialOrderReturn } from './components/SpecialTarotPlan';
+import { SpecialOrderReturn } from './components/SpecialTarotPlan';
 
+import { BookOffer } from './components/BookOffer';
+import { PopupDoLivro } from './components/PopupDoLivro';
 import { SEOHead } from './components/SEOHead';
-import { SEO_PAGINAS, breadcrumbJsonLd } from './seo/yoast';
+import { SEO_PAGINAS, SITE, breadcrumbJsonLd } from './seo/yoast';
+import { livroJsonLd } from './data/livro';
 import { Consultant, OracleType } from './types';
 import { LegalDocType } from './components/LegalPage';
 import { RouteAccessGuard } from './components/RouteAccessGuard';
@@ -66,6 +69,9 @@ const ArticleDetailPage = lazyWithRetry(() => import('./components/blog/ArticleD
 const NotFoundPage = lazyWithRetry(() => import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const WorkWithUs = lazyWithRetry(() => import('./components/WorkWithUs').then((m) => ({ default: m.WorkWithUs })));
 
+const PAGINAS_COM_ANUNCIO = new Set(['showcase', 'specialists', 'oracles', 'oracleDetail', 'specialistDetail', 'blog', 'articleDetail', 'howItWorks']);
+const LIVRO_JSONLD = livroJsonLd(SITE);
+
 /**
  * A rota vem sempre do endereço real. Antes, ao abrir "/" o site restaurava a
  * última página da sessão — quem clicava no logo ou voltava ao início via outra
@@ -88,6 +94,7 @@ function MainAppContent() {
 
     try {
       window.history.pushState(newRoute, '', targetPath);
+      window.scrollTo(0, 0);
     } catch {
       // Fallback
     }
@@ -140,7 +147,8 @@ function MainAppContent() {
       return;
     }
 
-    window.alert(result.message);
+    // Visitante: a janela de entrar já abriu
+    if (isAuthenticated) window.alert(result.message);
   }
 };
 
@@ -166,6 +174,7 @@ function MainAppContent() {
                 description={SEO_PAGINAS.inicio.descricao}
                 keywords={SEO_PAGINAS.inicio.palavraChave}
                 canonicalPath="/"
+                jsonLd={LIVRO_JSONLD}
               />
               <ConsultantShowcase
                 selectedOracleCategory={selectedOracle}
@@ -181,8 +190,25 @@ function MainAppContent() {
                 }}
                 onStartConsultation={handleStartConsultation}
               />
-              {/* Plano Especial: jogo de tarot com profissional */}
-              <div className="pb-14 px-1"><SpecialTarotPlan /></div>
+              {/* O livro da casa */}
+              <div className="pb-14"><BookOffer /></div>
+            </>
+          )}
+
+          {currentRoute.view === 'specialists' && (
+            <>
+              <SEOHead
+                title={SEO_PAGINAS.especialistas.titulo}
+                description={SEO_PAGINAS.especialistas.descricao}
+                keywords={SEO_PAGINAS.especialistas.palavraChave}
+                canonicalPath="/especialistas"
+                jsonLd={breadcrumbJsonLd([{ nome: 'Especialistas', caminho: '/especialistas' }])}
+              />
+              <ConsultantShowcase
+                soLista
+                onSelectConsultant={(c) => navigateTo(`especialistas/${c.id}`)}
+                onStartConsultation={handleStartConsultation}
+              />
             </>
           )}
 
@@ -200,7 +226,7 @@ function MainAppContent() {
             <SpecialistDetailPage
               consultantId={currentRoute.param || ''}
               consultants={consultants}
-              onBack={() => navigateTo('oracles')}
+              onBack={() => navigateTo('especialistas')}
               onStartConsultation={handleStartConsultation}
             />
           )}
@@ -209,6 +235,7 @@ function MainAppContent() {
             <ArticleDetailPage
               slug={currentRoute.param || ''}
               onBack={() => navigateTo('blog')}
+              onConsult={() => navigateTo('showcase')}
               onSelectArticle={(slug) => navigateTo(`blog/${slug}`)}
             />
           )}
@@ -247,7 +274,7 @@ function MainAppContent() {
                 canonicalPath="/blog"
                 jsonLd={breadcrumbJsonLd([{ nome: 'Blog', caminho: '/blog' }])}
               />
-              <BlogSection />
+              <BlogSection onSelectArticle={(slug) => navigateTo(`blog/${slug}`)} />
             </>
           )}
 
@@ -262,7 +289,7 @@ function MainAppContent() {
               />
               <div className="space-y-12">
                 <HowItWorks />
-                <HelpAndPrivacy />
+                <HelpAndPrivacy secundaria />
               </div>
             </>
           )}
@@ -370,6 +397,9 @@ function MainAppContent() {
           onClose={() => setIsRechargeModalOpen(false)}
         />
       )}
+
+      {/* Anúncios do livro, só nas páginas de passeio */}
+      <PopupDoLivro pausado={Boolean(activeSession) || isRechargeModalOpen || /[?&]pagamento=/.test(window.location.search) || !PAGINAS_COM_ANUNCIO.has(currentRoute.view)} />
 
       {/* Volta do Mercado Pago do Plano Especial: envio do comprovante no WhatsApp */}
       <SpecialOrderReturn />

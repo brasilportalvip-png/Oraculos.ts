@@ -2,62 +2,112 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/tarot</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/tarot.jpg</image:loc>
+      <image:title>Tarot Online: Consulta de Tarot com 78 Arcanos</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/baralho-cigano</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/baralho-cigano.jpg</image:loc>
+      <image:title>Baralho Cigano Online: Consulta Lenormand</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/astrologia</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/astrologia.jpg</image:loc>
+      <image:title>Mapa Astral Online e Consulta de Astrologia</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/numerologia</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/numerologia.jpg</image:loc>
+      <image:title>Numerologia Online: Mapa do Nome e Data</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/buzios</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/buzios.jpg</image:loc>
+      <image:title>Jogo de Búzios Online: Odùs e Orixás</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/ifa</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/ifa.jpg</image:loc>
+      <image:title>Consulta de Ifá Online: Os Odùs do Destino</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/runas</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/runas.jpg</image:loc>
+      <image:title>Runas Online: Consulta de Runas Nórdicas</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/i-ching</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/i-ching.jpg</image:loc>
+      <image:title>I Ching Online: Consulta dos 64 Hexagramas</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/cristais</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/cristais.jpg</image:loc>
+      <image:title>Oráculo dos Cristais: Leitura Energética Online</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/oraculos/mesa-radionica</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/mesa-radionica.jpg</image:loc>
+      <image:title>Mesa Radiônica Online: Análise Energética</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/oraculos/sao-cipriano</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/brand/oraculos/sao-cipriano.jpg</image:loc>
+      <image:title>Cartas de São Cipriano Online: Oráculo do Bruxo</image:title>
+    </image:image>
   </url>
 </urlset>

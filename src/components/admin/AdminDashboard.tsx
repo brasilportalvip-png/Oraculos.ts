@@ -1,4 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { dec } from '../../utils/numeros';
+import type { ResumoDoPainel } from '../../../serverlib/services/resumoDoPainel';
+import type { OracleType } from '../../types';
+import { ORACLE_CATEGORIES } from '../../data/oracleConfig';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import {
   AreaChart,
   Area,
@@ -33,6 +37,7 @@ import {
   Award,
   UserCog,
   MessagesSquare,
+  BookOpen,
 } from 'lucide-react';
 import { useConsultation } from '../../context/ConsultationContext';
 import { auth } from '../../firebase';
@@ -40,8 +45,12 @@ import { SecurityProtectionCenter } from './SecurityProtectionCenter';
 import { AdminWorkforcePanel } from './AdminWorkforcePanel';
 import { ProductionCommitteePanel } from './ProductionCommitteePanel';
 import { AdminAccountsPanel } from './AdminAccountsPanel';
+import { ChamadosPanel } from './ChamadosPanel';
 import { AdminConsultationAudit } from './AdminConsultationAudit';
 import { handleAvatarError, getSafeConsultantAvatar, getGenderAwareAvatarFallback } from '../../utils/avatarUtils';
+
+// A leitura de PDF é pesada: só carrega quando o administrador abre o Cérebro.
+const KnowledgeBrain = lazy(() => import('./KnowledgeBrain').then((m) => ({ default: m.KnowledgeBrain })));
 
 interface AuditLog {
   id: string;
@@ -56,18 +65,12 @@ interface AuditLog {
 }
 
 export const AdminDashboard: React.FC = () => {
-  const { consultants, transactions, pastSessions } = useConsultation();
-  const [activeTab, setActiveTab] = useState<'overview' | 'workforce' | 'accounts' | 'consultationAudit' | 'securityCenter' | 'productionCommittee' | 'aiCentral' | 'securityLogs' | 'coupons'>('workforce');
+  const { consultants } = useConsultation();
+  // Números de verdade, somados no servidor com todos os clientes
+  const [resumo, setResumo] = useState<ResumoDoPainel | null>(null);
+  const [resumoErro, setResumoErro] = useState('');
+  const [activeTab, setActiveTab] = useState<'overview' | 'cerebro' | 'chamados' | 'workforce' | 'accounts' | 'consultationAudit' | 'securityCenter' | 'productionCommittee' | 'aiCentral' | 'securityLogs' | 'coupons'>('workforce');
   const platformFee = '30';
-
-  // AI Feature Toggles
-  const [aiToggles, setAiToggles] = useState({
-    interpretation: true,
-    blogSeo: true,
-    moderation: true,
-    supportAssistant: true,
-    adminReports: true,
-  });
 
   // AI Executive Report State
   const [reportLoading, setReportLoading] = useState(false);
@@ -94,41 +97,36 @@ export const AdminDashboard: React.FC = () => {
     if (isNaN(pricePerMinute) || pricePerMinute <= 0) return;
 
     try {
-      const stored = localStorage.getItem('oraculos_consultant_prices');
-      const currentOverrides = stored ? JSON.parse(stored) : {};
-      currentOverrides[consultant.id] = pricePerMinute;
-      localStorage.setItem('oraculos_consultant_prices', JSON.stringify(currentOverrides));
-    } catch {}
-
-    setEditingPrices((prev) => ({ ...prev, [consultant.id]: pricePerMinute.toFixed(2) }));
-    setPriceSaveMessage(`Preço de ${consultant.name} salvo: R$ ${pricePerMinute.toFixed(2)}/min`);
-    window.dispatchEvent(new Event('oraculos:consultants-updated'));
-
-    try {
-      let token = await auth.currentUser?.getIdToken(true).catch(() => null);
+      const token = await auth.currentUser?.getIdToken(true).catch(() => null);
       if (!token) throw new Error('Sessão administrativa expirada. Entre novamente.');
-      await fetch(`/api/admin/consultants/${consultant.id}/pricing`, {
+      const res = await fetch(`/api/admin/consultants/${consultant.id}/pricing`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ pricePerMinute, active: true }),
+        body: JSON.stringify({ pricePerMinute, videoPricePerMinute: consultant.videoPricePerMinute, videoEnabled: consultant.videoEnabled, active: true }),
       });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.success) throw new Error(body.error?.message || 'O servidor não salvou o preço.');
+      setEditingPrices((prev) => ({ ...prev, [consultant.id]: pricePerMinute.toFixed(2) }));
+      setPriceSaveMessage(`Preço de ${consultant.name} salvo: ${dec(pricePerMinute)} min do saldo por minuto`);
+      window.dispatchEvent(new Event('oraculos:consultants-updated'));
     } catch (err) {
-      console.warn('Preço persistido localmente:', err);
+      setPriceSaveMessage(`Preço NÃO salvo. ${err instanceof Error ? err.message : 'Tente de novo.'}`);
     }
   };
 
-  // Dynamic Revenue Calculation by Day of Week
-  const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  const revenueData = daysOfWeek.map((day, dayIndex) => {
-    const dayTx = transactions.filter((t) => {
-      if (t.type !== 'recharge' || t.status !== 'completed') return false;
-      const d = new Date(t.date);
-      return !isNaN(d.getTime()) && d.getDay() === dayIndex;
-    });
-    const receita = dayTx.reduce((sum, t) => sum + t.amount, 0);
-    const comissao = Number((receita * (parseFloat(platformFee) / 100)).toFixed(2));
-    return { day, receita, comissao };
-  });
+  useEffect(() => {
+    void (async () => {
+      try {
+        const token = await auth.currentUser?.getIdToken();
+        const res = await fetch('/api/admin/resumo', { headers: { Authorization: `Bearer ${token || ''}` } });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.data) throw new Error(body.error?.message || 'Não foi possível somar os números agora.');
+        setResumo(body.data);
+      } catch (erro) {
+        setResumoErro(erro instanceof Error ? erro.message : 'Não foi possível somar os números agora.');
+      }
+    })();
+  }, []);
 
   // Dynamic Oracle Share Calculation from Real Sessions
   const oracleColorMap: Record<string, string> = {
@@ -143,18 +141,14 @@ export const AdminDashboard: React.FC = () => {
     'i-ching': '#6366F1',
     cristais: '#EC4899',
     'mesa-radionica': '#14B8A6',
+    'sao-cipriano': '#B91C1C',
   };
 
-  const oracleCounts: Record<string, number> = {};
-  pastSessions.forEach((s) => {
-    const oracleKey = s.oracle || 'tarot';
-    oracleCounts[oracleKey] = (oracleCounts[oracleKey] || 0) + 1;
-  });
-
+  const oracleCounts: Record<string, number> = resumo?.porOraculo || {};
   const totalOracleSessions = Object.values(oracleCounts).reduce((a, b) => a + b, 0);
   const oracleShareData = totalOracleSessions > 0
     ? Object.entries(oracleCounts).map(([name, count]) => ({
-        name: name.toUpperCase(),
+        name: ORACLE_CATEGORIES[name as OracleType]?.name || name,
         value: Math.round((count / totalOracleSessions) * 100),
         color: oracleColorMap[name.toLowerCase()] || '#D4AF37',
       }))
@@ -230,11 +224,10 @@ export const AdminDashboard: React.FC = () => {
           stats: {
             totalRevenue: totalGrossRevenue,
             adminCommissionTotal: totalAdminCommission,
-            completedSessionsTotal: pastSessions.length,
+            completedSessionsTotal: totalCompletedSessions,
             totalConsultants: consultants.length,
-            totalClients: new Set(pastSessions.map(s => s.clientId).concat(transactions.map(t => t.userId))).size || 0,
-          },
-          period: 'Julho 2026',
+                      },
+          period: new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -301,15 +294,13 @@ export const AdminDashboard: React.FC = () => {
     }
   };
 
-  const totalGrossRevenue = transactions
-    .filter((t) => t.type === 'recharge' && t.status === 'completed')
-    .reduce((acc, curr) => acc + curr.amount, 0);
+  const totalGrossRevenue = resumo?.faturamento || 0;
 
   const totalAdminCommission = Number(
     (totalGrossRevenue * (parseFloat(platformFee) / 100)).toFixed(2)
   );
 
-  const totalCompletedSessions = pastSessions.length;
+  const totalCompletedSessions = resumo?.consultas || 0;
 
   const filteredLogs = auditLogs.filter((log) => {
     if (logFilter === 'ALL') return true;
@@ -353,6 +344,19 @@ export const AdminDashboard: React.FC = () => {
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'accounts' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'}`}
         >
           <UserCog className="w-4 h-4" /> Contas e perfis
+        </button>
+        <button
+          onClick={() => setActiveTab('cerebro')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'cerebro' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'}`}
+        >
+          <BookOpen className="w-4 h-4" /> Cérebro
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('chamados')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeTab === 'chamados' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'}`}
+        >
+          <MessagesSquare className="w-4 h-4" /> Chamados
         </button>
         <button
           onClick={() => setActiveTab('consultationAudit')}
@@ -437,6 +441,13 @@ export const AdminDashboard: React.FC = () => {
       {activeTab === 'securityCenter' && <SecurityProtectionCenter />}
       {activeTab === 'workforce' && <AdminWorkforcePanel consultants={consultants} />}
       {activeTab === 'accounts' && <AdminAccountsPanel />}
+      {activeTab === 'chamados' && <ChamadosPanel />}
+
+      {activeTab === 'cerebro' && (
+        <Suspense fallback={<p className="py-10 text-center text-sm text-gray-400">Abrindo o Cérebro...</p>}>
+          <KnowledgeBrain />
+        </Suspense>
+      )}
       {activeTab === 'consultationAudit' && <AdminConsultationAudit />}
 
       {/* TAB 1: OVERVIEW & FINANCE */}
@@ -450,7 +461,7 @@ export const AdminDashboard: React.FC = () => {
                 R$ {totalGrossRevenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </p>
               <div className="flex items-center gap-1 text-[11px] text-gray-400 font-semibold">
-                <span>{transactions.length > 0 ? `${transactions.length} transações registradas` : 'Sem transações no período'}</span>
+                <span>{resumo ? `${resumo.recargas} recargas aprovadas` : resumoErro || 'Somando...'}</span>
               </div>
             </div>
 
@@ -461,7 +472,7 @@ export const AdminDashboard: React.FC = () => {
               <p className="text-3xl font-black gold-accent font-mono">
                 R$ {totalAdminCommission.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </p>
-              <p className="text-[11px] text-gray-500">Calculado sobre transações confirmadas</p>
+              <p className="text-[11px] text-gray-500">Calculado sobre as recargas aprovadas</p>
             </div>
 
             <div className="p-6 glass-card border border-white/10 rounded-2xl space-y-2 shadow-xl">
@@ -487,14 +498,14 @@ export const AdminDashboard: React.FC = () => {
 
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={revenueData}>
+                  <AreaChart data={resumo?.porDia || []}>
                     <defs>
                       <linearGradient id="colorRec" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#D4AF37" stopOpacity={0.8} />
                         <stop offset="95%" stopColor="#D4AF37" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} />
+                    <XAxis dataKey="dia" stroke="#94a3b8" fontSize={12} />
                     <YAxis stroke="#94a3b8" fontSize={12} />
                     <Tooltip
                       contentStyle={{ backgroundColor: '#050508', borderColor: '#D4AF37', borderRadius: '12px' }}
@@ -578,9 +589,9 @@ export const AdminDashboard: React.FC = () => {
                   <tr className="border-b border-white/10 text-gray-400 uppercase tracking-wider">
                     <th className="py-3 px-4">Consultor</th>
                     <th className="py-3 px-4">Especialidades</th>
-                    <th className="py-3 px-4">Consumo/min (R$)</th>
+                    <th className="py-3 px-4">Consumo por minuto (min)</th>
                     <th className="py-3 px-4">Atendimentos</th>
-                    <th className="py-3 px-4">Ganhos Acumulados</th>
+                    <th className="py-3 px-4">Minutos Atendidos</th>
                     <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-4 text-right">Ação</th>
                   </tr>
@@ -626,9 +637,9 @@ export const AdminDashboard: React.FC = () => {
                         </div>
                       </td>
 
-                      <td className="py-3 px-4">{c.totalConsultations}</td>
+                      <td className="py-3 px-4">{resumo?.porConsultor[c.id]?.consultas || 0}</td>
                       <td className="py-3 px-4 font-mono text-emerald-400 font-bold">
-                        R$ {(c.totalEarned || 0).toFixed(2)}
+                        {dec(resumo?.porConsultor[c.id]?.minutos)} min
                       </td>
                       <td className="py-3 px-4">
                         <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase">
@@ -660,7 +671,7 @@ export const AdminDashboard: React.FC = () => {
                   Módulo de Inteligência Artificial (Gemini 3.6 Flash)
                 </h2>
                 <p className="text-xs text-gray-400 font-light">
-                  Controle central de ativação dos serviços da IA no backend para SEO, moderação, relatório e consulta.
+                  Relatório executivo com os números do site.
                 </p>
               </div>
 
@@ -681,84 +692,6 @@ export const AdminDashboard: React.FC = () => {
                   </>
                 )}
               </button>
-            </div>
-
-            {/* AI Switches Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-white/10">
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">1. Interpretação Oracular por IA</span>
-                  <input
-                    type="checkbox"
-                    checked={aiToggles.interpretation}
-                    onChange={(e) => setAiToggles({ ...aiToggles, interpretation: e.target.checked })}
-                    className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-                  />
-                </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
-                  Auxilia o oraculista durante o atendimento no chat com interpretações espirituais automáticas.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">2. Gerador de Blog & Otimizador SEO</span>
-                  <input
-                    type="checkbox"
-                    checked={aiToggles.blogSeo}
-                    onChange={(e) => setAiToggles({ ...aiToggles, blogSeo: e.target.checked })}
-                    className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-                  />
-                </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
-                  Gera artigos completos com metadados SEO (meta title, description, keywords e Schema.org).
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">3. Moderação & Filtro Antispam</span>
-                  <input
-                    type="checkbox"
-                    checked={aiToggles.moderation}
-                    onChange={(e) => setAiToggles({ ...aiToggles, moderation: e.target.checked })}
-                    className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-                  />
-                </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
-                  Analisa mensagens das salas de atendimento detectando agressividade, comportamentos abusivos e spam.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">4. Respostas Rápidas de Suporte</span>
-                  <input
-                    type="checkbox"
-                    checked={aiToggles.supportAssistant}
-                    onChange={(e) => setAiToggles({ ...aiToggles, supportAssistant: e.target.checked })}
-                    className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-                  />
-                </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
-                  Assistente virtual para responder dúvidas frequentes sobre cobrança por minuto e saldo Mercado Pago.
-                </p>
-              </div>
-
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white">5. Análise Executiva e Insights</span>
-                  <input
-                    type="checkbox"
-                    checked={aiToggles.adminReports}
-                    onChange={(e) => setAiToggles({ ...aiToggles, adminReports: e.target.checked })}
-                    className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-                  />
-                </div>
-                <p className="text-[11px] text-gray-400 leading-relaxed">
-                  Processa relatórios estratégicos de faturamento, retenção de usuários e sugestões de cupons.
-                </p>
-              </div>
             </div>
           </div>
 

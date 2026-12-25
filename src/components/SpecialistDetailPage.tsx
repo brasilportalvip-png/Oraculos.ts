@@ -1,6 +1,8 @@
+import { dec } from '../utils/numeros';
 import React from 'react';
 import { ArrowLeft, Star, ShieldCheck, Clock, MessageSquare, Video, Calendar, Sparkles } from 'lucide-react';
 import { Consultant, OracleType } from '../types';
+import { ORACLE_CATEGORIES } from '../data/oracleConfig';
 import { SEOHead } from './SEOHead';
 import { breadcrumbJsonLd } from '../seo/yoast';
 import { NotFoundPage } from './NotFoundPage';
@@ -42,13 +44,12 @@ export const SpecialistDetailPage: React.FC<SpecialistDetailPageProps> = ({
         jsonLd={[
           {
             '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: consultant.name,
-            jobTitle: consultant.title,
+            '@type': 'Service',
+            name: `${consultant.name}: ${consultant.title}`,
             description: consultant.bio,
-            image: consultant.avatar,
+            image: `https://oraculos-ts.vercel.app${consultant.avatar}`,
             url: `https://oraculos-ts.vercel.app${canonicalUrl}`,
-            worksFor: { '@type': 'Organization', name: 'ORACULOS.TS', url: 'https://oraculos-ts.vercel.app' },
+            provider: { '@type': 'Organization', name: 'ORACULOS.TS', url: 'https://oraculos-ts.vercel.app' },
           },
           breadcrumbJsonLd([
             { nome: 'Especialistas', caminho: '/especialistas' },
@@ -109,22 +110,21 @@ export const SpecialistDetailPage: React.FC<SpecialistDetailPageProps> = ({
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-gray-300 pt-1">
-              <span className="flex items-center gap-1 text-amber-400 font-bold">
-                <Star className="w-4 h-4 fill-amber-400" />
-                {consultant.rating.toFixed(1)}
-                <span className="text-gray-400 font-normal">({consultant.totalReviews} avaliações)</span>
-              </span>
-              <span className="text-gray-400">|</span>
-              <span className="text-gray-300">{consultant.totalConsultations} consultas</span>
-              <span className="text-gray-400">|</span>
-              <span className="text-gray-300">{consultant.experienceYears} anos de vivência</span>
+              {consultant.totalReviews > 0 && (
+                <span className="flex items-center gap-1 text-amber-400 font-bold">
+                  <Star className="w-4 h-4 fill-amber-400" />
+                  {dec(consultant.rating, 1)}
+                  <span className="text-gray-400 font-normal">({consultant.totalReviews} avaliações)</span>
+                </span>
+              )}
+              {consultant.experienceYears > 0 && <span>{consultant.experienceYears} anos de experiência</span>}
             </div>
           </div>
 
           <div className="text-left sm:text-right bg-black/40 p-4 rounded-2xl border border-white/5 w-full sm:w-auto">
-            <div className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Valor por minuto</div>
+            <div className="text-[11px] text-gray-400 uppercase tracking-wider font-semibold">Consumo por minuto</div>
             <div className="text-2xl font-black text-white font-mono">
-              R$ {consultant.pricePerMinute.toFixed(2)}
+              {dec(consultant.pricePerMinute)} min do saldo
             </div>
           </div>
         </div>
@@ -137,14 +137,14 @@ export const SpecialistDetailPage: React.FC<SpecialistDetailPageProps> = ({
           </p>
 
           <div>
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-2">Especialidades Oraculares</span>
+            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-2">Oráculos que atende</span>
             <div className="flex flex-wrap gap-2">
               {consultant.specialties.map((spec) => (
                 <span
                   key={spec}
                   className="px-3 py-1 bg-purple-950/60 border border-purple-700/50 rounded-full text-xs text-purple-200"
                 >
-                  ✓ {spec.toUpperCase()}
+                  {ORACLE_CATEGORIES[spec as OracleType]?.name || spec}
                 </span>
               ))}
             </div>
@@ -166,7 +166,7 @@ export const SpecialistDetailPage: React.FC<SpecialistDetailPageProps> = ({
             className="flex-1 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl cursor-pointer flex items-center justify-center gap-2 border border-white/10 transition-colors"
           >
             <Video className="w-4 h-4 text-purple-400" />
-            {consultant.videoEnabled ? `Vídeo — ${Number(consultant.videoPricePerMinute || consultant.pricePerMinute).toFixed(2)} min/min` : 'Vídeo indisponível'}
+            {consultant.videoEnabled ? `Vídeo — ${dec(Number(consultant.videoPricePerMinute || consultant.pricePerMinute))} min/min` : 'Vídeo indisponível'}
           </button>
         </div>
       </div>
@@ -174,7 +174,7 @@ export const SpecialistDetailPage: React.FC<SpecialistDetailPageProps> = ({
       {/* Reviews Section */}
       {consultant.reviews && consultant.reviews.length > 0 && (
         <div className="space-y-4">
-          <h3 className="font-serif text-xl font-light text-white">Avaliações Verificadas de Consulentes</h3>
+          <h3 className="font-serif text-xl font-light text-white">Avaliações de clientes</h3>
           <div className="space-y-3">
             {consultant.reviews.map((rev) => (
               <div key={rev.id} className="p-4 rounded-2xl bg-[#150F26]/60 border border-purple-900/30 space-y-2">

@@ -18,7 +18,6 @@ import type {
   UserRole,
 } from '../types';
 
-import { DEMO_USERS } from '../data/mockData';
 import { auth } from '../firebase';
 
 interface AuthResult {
@@ -51,7 +50,6 @@ resetPassword: (
   email: string,
 ) => Promise<AuthResult>;
 
-switchRole: (role: UserRole) => void;  
 
 addMinutes: (minutes: number) => void;
 deductMinutes: (minutes: number) => boolean;
@@ -75,15 +73,17 @@ syncMinuteBalance: (minutes: number) => void;
 }
 
 const guestUser = {
-  ...(DEMO_USERS.client as UserProfile),
   id: 'guest',
   name: 'Visitante',
+  birthFullName: '',
+  birthDate: '',
   email: '',
   role: 'user' as UserRole,
+  status: 'active',
   balance: 0,
   minuteBalance: 0,
   favorites: [],
-};
+} as unknown as UserProfile;
 
 function normalizeUserProfile(
   data: UserProfile,
@@ -590,25 +590,6 @@ const resetPassword = async (
     }
   };
 
-  const switchRole = (role: UserRole) => {
-    const newUser = DEMO_USERS[role];
-
-    if (newUser) {
-      const normalized = normalizeUserProfile(
-        newUser as UserProfile,
-      );
-      setUser(normalized);
-      setIsAuthenticated(true);
-      setAuthLoading(false);
-      try {
-        localStorage.setItem('oraculos_user', JSON.stringify(normalized));
-        sessionStorage.setItem('oraculos_user', JSON.stringify(normalized));
-      } catch {}
-    }
-  };
-
-  
-
   const addMinutes = (minutes: number) => {
   setUser((previous) => ({
     ...previous,
@@ -723,7 +704,6 @@ const syncMinuteBalance = (
   login,
   logout,
   resetPassword,
-  switchRole,
         addMinutes,
 deductMinutes,
 syncMinuteBalance,

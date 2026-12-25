@@ -12,3 +12,6 @@ coverage/
 
 # relatorio do teste de usuario real
 TESTE_USUARIO_REAL/
+
+# livro do Cérebro no modo local: nunca vai para o GitHub
+data/rag-brain/

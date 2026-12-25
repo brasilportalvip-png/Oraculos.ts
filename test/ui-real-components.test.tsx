@@ -189,7 +189,7 @@ describe('TESTES DA INTERFACE REAL: ConsultantProfileModal E OraclesDirectory', 
             onSelectOracleCategory={(oracle) => {
               setSelectedCategory(oracle);
               const matched = INITIAL_CONSULTANTS.find(
-                (c) => !c.isAI && (c.specialties || []).includes(oracle)
+                (c) => /^c\d/.test(c.id) && (c.specialties || []).includes(oracle)
               );
               if (matched) setActiveConsultant(matched);
             }}

@@ -1,3 +1,4 @@
+import { semear, sortearIndice } from '../sorteio.js';
 export interface CristaisInput {
   fullName: string;
   birthDate: string;
@@ -82,6 +83,7 @@ export interface CristaisResultado {
   resumoParaOraculo: string;
 }
 
+/** Só entram no jogo as pedras de que o livro da casa fala. */
 const CRISTAIS: Cristal[] = [
   {
     id: 'quartzo-transparente',
@@ -414,36 +416,6 @@ const CRISTAIS: Cristal[] = [
     polaridade: 'neutra'
   },
   {
-    id: 'aventurina-verde',
-    nome: 'Aventurina Verde',
-    cor: 'verde',
-    elemento: 'Terra e Água',
-    chakra: 'Cardíaco',
-    vibracao: 'crescimento, equilíbrio e oportunidade',
-    palavrasChave: ['crescimento', 'equilíbrio', 'oportunidade', 'bem-estar', 'confiança'],
-    significado:
-      'Representa crescimento gradual, equilíbrio e abertura para oportunidades.',
-    luz:
-      'esperança, renovação, estabilidade, confiança e expansão moderada.',
-    sombra:
-      'acomodação, dependência da sorte e adiamento de decisões.',
-    amor:
-      'favorece cura, leveza e abertura para relações mais equilibradas.',
-    trabalho:
-      'mostra oportunidades que crescem com constância.',
-    prosperidade:
-      'é associada a crescimento gradual e administração equilibrada.',
-    espiritualidade:
-      'representa renovação e harmonia entre coração e realidade.',
-    conselho:
-      'aproveite oportunidades com constância, não apenas entusiasmo.',
-    alerta:
-      'não espere que a sorte substitua planejamento.',
-    usoEspiritual:
-      'pode representar crescimento e equilíbrio.',
-    polaridade: 'favorável'
-  },
-  {
     id: 'pirita',
     nome: 'Pirita',
     cor: 'dourado metálico',
@@ -561,36 +533,6 @@ const CRISTAIS: Cristal[] = [
       'não transforme emoção momentânea em verdade definitiva.',
     usoEspiritual:
       'pode representar ciclos e sensibilidade.',
-    polaridade: 'neutra'
-  },
-  {
-    id: 'labradorita',
-    nome: 'Labradorita',
-    cor: 'cinza com reflexos',
-    elemento: 'Água e Ar',
-    chakra: 'Frontal',
-    vibracao: 'mistério, percepção e transformação',
-    palavrasChave: ['percepção', 'mistério', 'transformação', 'limite', 'intuição'],
-    significado:
-      'Representa percepção sutil, transformação e necessidade de distinguir aparência de essência.',
-    luz:
-      'intuição, criatividade, proteção espiritual, adaptação e visão.',
-    sombra:
-      'fantasia, confusão, projeção e fascínio pelo oculto.',
-    amor:
-      'pede cuidado com idealização e leitura excessiva de sinais.',
-    trabalho:
-      'favorece criatividade e percepção de tendências.',
-    prosperidade:
-      'aconselha verificar fatos antes de seguir uma impressão.',
-    espiritualidade:
-      'representa mistério, percepção e transformação de identidade.',
-    conselho:
-      'use a intuição como hipótese, não como prova.',
-    alerta:
-      'o brilho do mistério pode esconder falta de clareza.',
-    usoEspiritual:
-      'pode representar percepção e transição.',
     polaridade: 'neutra'
   },
   {
@@ -714,36 +656,6 @@ const CRISTAIS: Cristal[] = [
     polaridade: 'neutra'
   },
   {
-    id: 'jaspe-vermelho',
-    nome: 'Jaspe Vermelho',
-    cor: 'vermelho terroso',
-    elemento: 'Terra e Fogo',
-    chakra: 'Básico',
-    vibracao: 'resistência, estabilidade e ação',
-    palavrasChave: ['resistência', 'estabilidade', 'ação', 'coragem', 'persistência'],
-    significado:
-      'Representa resistência, estabilidade, coragem e capacidade de agir de forma concreta.',
-    luz:
-      'firmeza, persistência, energia, disciplina e presença.',
-    sombra:
-      'teimosia, dureza, impulsividade e insistência improdutiva.',
-    amor:
-      'pede atitudes consistentes e respeito aos limites.',
-    trabalho:
-      'favorece execução, perseverança e construção.',
-    prosperidade:
-      'mostra resultado por disciplina e continuidade.',
-    espiritualidade:
-      'representa aterramento e coragem.',
-    conselho:
-      'mantenha constância sem perder flexibilidade.',
-    alerta:
-      'persistência não é obrigação de insistir no que acabou.',
-    usoEspiritual:
-      'pode representar força e estabilidade.',
-    polaridade: 'favorável'
-  },
-  {
     id: 'onix',
     nome: 'Ônix',
     cor: 'preto',
@@ -772,36 +684,6 @@ const CRISTAIS: Cristal[] = [
     usoEspiritual:
       'pode representar disciplina e proteção.',
     polaridade: 'neutra'
-  },
-  {
-    id: 'rodonita',
-    nome: 'Rodonita',
-    cor: 'rosa com preto',
-    elemento: 'Terra e Água',
-    chakra: 'Cardíaco',
-    vibracao: 'reparação, perdão e responsabilidade emocional',
-    palavrasChave: ['perdão', 'reparação', 'equilíbrio emocional', 'limite', 'compaixão'],
-    significado:
-      'Representa reparação emocional, perdão consciente e responsabilidade pelos próprios padrões.',
-    luz:
-      'compaixão, equilíbrio, maturidade, reconciliação interna e restauração.',
-    sombra:
-      'culpa, ressentimento, repetição de feridas e tentativa de salvar todos.',
-    amor:
-      'pede reparação, diálogo e perdão sem retorno automático a padrões nocivos.',
-    trabalho:
-      'favorece mediação e correção de conflitos.',
-    prosperidade:
-      'mostra necessidade de reparar decisões e reorganizar relações.',
-    espiritualidade:
-      'representa compaixão com responsabilidade.',
-    conselho:
-      'perdoe sem abandonar o aprendizado e os limites.',
-    alerta:
-      'perdão não exige tolerar repetição de dano.',
-    usoEspiritual:
-      'pode representar reparação emocional.',
-    polaridade: 'favorável'
   },
   {
     id: 'esmeralda',
@@ -864,64 +746,184 @@ const CRISTAIS: Cristal[] = [
     polaridade: 'favorável'
   },
   {
-    id: 'azurita',
-    nome: 'Azurita',
-    cor: 'azul profundo',
-    elemento: 'Ar e Água',
-    chakra: 'Frontal',
-    vibracao: 'visão, compreensão e profundidade',
-    palavrasChave: ['visão', 'compreensão', 'profundidade', 'intuição', 'verdade'],
-    significado:
-      'Representa visão profunda, compreensão e investigação de causas.',
-    luz:
-      'discernimento, intuição, inteligência, percepção e estudo.',
-    sombra:
-      'obsessão mental, isolamento, interpretação excessiva e confusão.',
-    amor:
-      'pede compreender padrões antes de reagir.',
-    trabalho:
-      'favorece análise, pesquisa e estratégia.',
-    prosperidade:
-      'mostra ganhos por conhecimento especializado.',
-    espiritualidade:
-      'representa visão interior e investigação consciente.',
-    conselho:
-      'vá à causa, não apenas ao sintoma.',
-    alerta:
-      'profundidade sem aterramento pode virar confusão.',
-    usoEspiritual:
-      'pode representar investigação e discernimento.',
-    polaridade: 'neutra'
+    id: 'quartzo-verde',
+    nome: 'Quartzo Verde',
+    cor: 'verde',
+    elemento: 'Água',
+    chakra: 'Cardíaco',
+    vibracao: 'abundância e criatividade',
+    palavrasChave: ["abundância", "estudos", "criatividade", "renovação", "calma"],
+    significado: 'A pedra principal de Câncer: abundância, estudos e criatividade.',
+    luz: 'abundância, estudos e criatividade.',
+    sombra: 'não espere a colheita antes de plantar.',
+    amor: 'no amor, pede abundância e criatividade.',
+    trabalho: 'no trabalho, pede abundância e estudos.',
+    prosperidade: 'na prosperidade, pede estudos e renovação.',
+    espiritualidade: 'na espiritualidade, lembra renovação e calma.',
+    conselho: 'cuide do que está crescendo com constância.',
+    alerta: 'não espere a colheita antes de plantar.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
   },
   {
-    id: 'howlita',
-    nome: 'Howlita',
-    cor: 'branco com veios cinza',
+    id: 'jaspe',
+    nome: 'Jaspe',
+    cor: 'terroso',
+    elemento: 'Terra',
+    chakra: 'Básico',
+    vibracao: 'firmeza e coragem',
+    palavrasChave: ["firmeza", "coragem", "raiz", "proteção", "constância"],
+    significado: 'Pedra ligada a Áries e Escorpião e, no jaspe verde, aos gnomos da terra: firmeza, raiz e coragem.',
+    luz: 'firmeza, coragem e raiz.',
+    sombra: 'firmeza não é teimosia.',
+    amor: 'no amor, pede firmeza e raiz.',
+    trabalho: 'no trabalho, pede firmeza e coragem.',
+    prosperidade: 'na prosperidade, pede coragem e proteção.',
+    espiritualidade: 'na espiritualidade, lembra proteção e constância.',
+    conselho: 'firme os pés antes do próximo passo.',
+    alerta: 'firmeza não é teimosia.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'turquesa',
+    nome: 'Turquesa',
+    cor: 'azul-esverdeada',
+    elemento: 'Terra',
+    chakra: 'Laríngeo',
+    vibracao: 'força, proteção e comunicação',
+    palavrasChave: ["força", "proteção", "comunicação", "êxito", "sabedoria"],
+    significado: 'Dá força, protege e ajuda a comunicação; garante êxito no amor e nas viagens, com coragem e sabedoria.',
+    luz: 'força, proteção e comunicação.',
+    sombra: 'palavra dita sem cuidado também fere.',
+    amor: 'no amor, pede força e comunicação.',
+    trabalho: 'no trabalho, pede força e proteção.',
+    prosperidade: 'na prosperidade, pede proteção e êxito.',
+    espiritualidade: 'na espiritualidade, lembra êxito e sabedoria.',
+    conselho: 'diga com clareza o que precisa ser dito.',
+    alerta: 'palavra dita sem cuidado também fere.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'agata-de-fogo',
+    nome: 'Ágata-de-Fogo',
+    cor: 'vermelho-alaranjada',
+    elemento: 'Fogo',
+    chakra: 'Umbilical',
+    vibracao: 'coragem e família',
+    palavrasChave: ["coragem", "família", "casamento", "calor", "atitude"],
+    significado: 'Coragem, melhora da relação com a família e casamento feliz.',
+    luz: 'coragem, família e casamento.',
+    sombra: 'coragem sem escuta vira briga.',
+    amor: 'no amor, pede coragem e casamento.',
+    trabalho: 'no trabalho, pede coragem e família.',
+    prosperidade: 'na prosperidade, pede família e calor.',
+    espiritualidade: 'na espiritualidade, lembra calor e atitude.',
+    conselho: 'dê o primeiro passo na conversa que está parada.',
+    alerta: 'coragem sem escuta vira briga.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'rubi',
+    nome: 'Rubi',
+    cor: 'vermelho',
+    elemento: 'Fogo',
+    chakra: 'Cardíaco',
+    vibracao: 'alegria e elegância',
+    palavrasChave: ["alegria", "beleza", "vigor", "coração", "brilho"],
+    significado: 'Pedra do Sol: dissipa tristezas e amarguras e traz beleza e elegância.',
+    luz: 'alegria, beleza e vigor.',
+    sombra: 'não deixe a amargura decidir por você.',
+    amor: 'no amor, pede alegria e vigor.',
+    trabalho: 'no trabalho, pede alegria e beleza.',
+    prosperidade: 'na prosperidade, pede beleza e coração.',
+    espiritualidade: 'na espiritualidade, lembra coração e brilho.',
+    conselho: 'volte para o que lhe dá alegria de verdade.',
+    alerta: 'não deixe a amargura decidir por você.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'safira',
+    nome: 'Safira',
+    cor: 'azul',
     elemento: 'Ar',
+    chakra: 'Frontal',
+    vibracao: 'verdade e consciência pura',
+    palavrasChave: ["verdade", "consciência", "arrependimento", "clareza", "fé"],
+    significado: 'Pedra de Júpiter: inspira o arrependimento das faltas; verdade e consciência pura.',
+    luz: 'verdade, consciência e arrependimento.',
+    sombra: 'culpa guardada não conserta nada.',
+    amor: 'no amor, pede verdade e arrependimento.',
+    trabalho: 'no trabalho, pede verdade e consciência.',
+    prosperidade: 'na prosperidade, pede consciência e clareza.',
+    espiritualidade: 'na espiritualidade, lembra clareza e fé.',
+    conselho: 'reconheça o que precisa ser reparado.',
+    alerta: 'culpa guardada não conserta nada.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'topazio',
+    nome: 'Topázio',
+    cor: 'dourado',
+    elemento: 'Fogo',
+    chakra: 'Plexo solar',
+    vibracao: 'ardor e força',
+    palavrasChave: ["ardor", "força", "defesa", "vontade", "ânimo"],
+    significado: 'Preserva de ódios e vinganças; ardor e força.',
+    luz: 'ardor, força e defesa.',
+    sombra: 'não responda ódio com ódio.',
+    amor: 'no amor, pede ardor e defesa.',
+    trabalho: 'no trabalho, pede ardor e força.',
+    prosperidade: 'na prosperidade, pede força e vontade.',
+    espiritualidade: 'na espiritualidade, lembra vontade e ânimo.',
+    conselho: 'proteja a sua energia de quem alimenta rancor.',
+    alerta: 'não responda ódio com ódio.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'perola',
+    nome: 'Pérola',
+    cor: 'branca',
+    elemento: 'Água',
+    chakra: 'Cardíaco',
+    vibracao: 'união e pureza',
+    palavrasChave: ["união", "pureza", "delicadeza", "casa", "paz"],
+    significado: 'Pedra da Lua: favorece as uniões; pureza e castidade.',
+    luz: 'união, pureza e delicadeza.',
+    sombra: 'silêncio demais também afasta.',
+    amor: 'no amor, pede união e delicadeza.',
+    trabalho: 'no trabalho, pede união e pureza.',
+    prosperidade: 'na prosperidade, pede pureza e casa.',
+    espiritualidade: 'na espiritualidade, lembra casa e paz.',
+    conselho: 'cuide da relação com delicadeza.',
+    alerta: 'silêncio demais também afasta.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
+  },
+  {
+    id: 'diamante',
+    nome: 'Diamante',
+    cor: 'transparente',
+    elemento: 'Fogo',
     chakra: 'Coronário',
-    vibracao: 'paciência, pausa e serenidade',
-    palavrasChave: ['paciência', 'pausa', 'serenidade', 'observação', 'autocontrole'],
-    significado:
-      'Representa paciência, serenidade e necessidade de reduzir reatividade.',
-    luz:
-      'calma, reflexão, autocontrole, descanso e compreensão.',
-    sombra:
-      'passividade, demora excessiva, repressão e fuga de conflito.',
-    amor:
-      'pede reduzir reatividade e conversar depois que a emoção baixar.',
-    trabalho:
-      'favorece planejamento e pausa antes de responder sob pressão.',
-    prosperidade:
-      'aconselha evitar decisões financeiras impulsivas.',
-    espiritualidade:
-      'representa silêncio e serenidade.',
-    conselho:
-      'diminua a velocidade para enxergar melhor.',
-    alerta:
-      'paz não significa evitar toda decisão difícil.',
-    usoEspiritual:
-      'pode representar pausa e autocontrole.',
-    polaridade: 'neutra'
+    vibracao: 'promessa e reconciliação',
+    palavrasChave: ["promessa", "reconciliação", "amor", "firmeza", "clareza"],
+    significado: 'Ajuda a cumprir promessas; reconciliação e amor.',
+    luz: 'promessa, reconciliação e amor.',
+    sombra: 'promessa sem atitude perde o valor.',
+    amor: 'no amor, pede promessa e amor.',
+    trabalho: 'no trabalho, pede promessa e reconciliação.',
+    prosperidade: 'na prosperidade, pede reconciliação e firmeza.',
+    espiritualidade: 'na espiritualidade, lembra firmeza e clareza.',
+    conselho: 'cumpra o que prometeu, começando pelo pequeno.',
+    alerta: 'promessa sem atitude perde o valor.',
+    usoEspiritual: 'pode acompanhar a oração e o recolhimento.',
+    polaridade: 'favorável'
   }
 ];
 
@@ -941,24 +943,11 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaTexto(texto: string): number {
-  return Array.from(String(texto || '')).reduce(
-    (total, caractere, indice) =>
-      total + caractere.charCodeAt(0) * (indice + 1),
-    0
-  );
-}
-
 function gerarSemente(input: CristaisInput): number {
-  const nome = limparNome(input.fullName);
-  const nascimento = String(input.birthDate || '').replace(/\D/g, '');
-  const pergunta = normalizar(input.question || '');
-
-  return (
-    somaTexto(nome) * 5 +
-    somaTexto(nascimento) * 7 +
-    somaTexto(pergunta) * 13 +
-    nome.length * 17
+  return semear(
+    limparNome(input.fullName),
+    String(input.birthDate || '').replace(/\D/g, ''),
+    normalizar(input.question || '')
   );
 }
 
@@ -987,20 +976,7 @@ function selecionarCristal(
   deslocamento: number,
   usados: Set<number>
 ): Cristal {
-  let indice =
-    Math.abs(
-      semente +
-      deslocamento * deslocamento * 11 +
-      deslocamento * 23
-    ) % CRISTAIS.length;
-
-  while (usados.has(indice)) {
-    indice = (indice + 1) % CRISTAIS.length;
-  }
-
-  usados.add(indice);
-
-  return CRISTAIS[indice];
+  return CRISTAIS[sortearIndice(semente, deslocamento, CRISTAIS.length, usados)];
 }
 
 function interpretarPorTema(

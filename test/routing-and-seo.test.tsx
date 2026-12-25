@@ -27,6 +27,8 @@ describe('roteamento público canônico', () => {
     expect(oracleTypeFromSlug('baralho-cigano')).toBe('cigano');
     expect(oracleTypeFromSlug('i-ching')).toBe('iching');
     expect(oracleTypeFromSlug('mesa-radionica')).toBe('mesaradionica');
+    expect(canonicalOracleSlug('saocipriano')).toBe('sao-cipriano');
+    expect(oracleTypeFromSlug('sao-cipriano')).toBe('saocipriano');
   });
 
   it('normaliza aliases sem criar conteúdo duplicado', () => {
@@ -47,7 +49,8 @@ describe('roteamento público canônico', () => {
 
   it('rejeita identificadores vazios, caminhos aninhados e oráculos inexistentes', () => {
     expect(parseRouteLocation('/oraculos/oraculo-falso')).toEqual({ view: 'notFound' });
-    expect(parseRouteLocation('/especialistas/')).toEqual({ view: 'oracles' });
+    expect(parseRouteLocation('/especialistas/')).toEqual({ view: 'specialists' });
+    expect(canonicalPathForRoute({ view: 'specialists' })).toBe('/especialistas');
     expect(parseRouteLocation('/especialistas/c1/detalhes')).toEqual({ view: 'notFound' });
     expect(parseRouteLocation('/blog/post/subpagina')).toEqual({ view: 'notFound' });
   });

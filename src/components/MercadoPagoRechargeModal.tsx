@@ -1,3 +1,4 @@
+import { dec } from '../utils/numeros';
 import React, {
   useEffect,
   useState,
@@ -322,7 +323,7 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex overflow-y-auto bg-black/80 p-4 backdrop-blur-md"
         role="presentation"
         onMouseDown={(event) => {
           if (
@@ -353,7 +354,7 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="mercado-pago-title"
-          className="relative my-8 w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-500/30 bg-[#150F26] text-slate-100 shadow-2xl"
+          className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-amber-500/30 bg-[#150F26] text-slate-100 shadow-2xl m-auto"
         >
           <div className="flex items-center justify-between border-b border-purple-900/40 bg-gradient-to-r from-purple-950/60 to-[#150F26] p-5">
             <div className="flex items-center gap-3">
@@ -455,9 +456,7 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
 
                           <div className="mt-1 text-lg font-bold text-amber-300">
                             R${' '}
-                            {packageItem.priceBrl.toFixed(
-                              2,
-                            )}
+                            {dec(packageItem.priceBrl)}
                           </div>
 
                           <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-300">
@@ -607,9 +606,7 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
 
                 <span className="text-base text-amber-300">
                   R${' '}
-                  {totalPrice.toFixed(
-                    2,
-                  )}
+                  {dec(totalPrice)}
                 </span>
               </div>
             </div>
@@ -655,9 +652,7 @@ export const MercadoPagoRechargeModal: React.FC<Props> = ({
                     <Zap className="h-4 w-4 fill-slate-950" />
 
                     Confirmar Compra - R${' '}
-                    {totalPrice.toFixed(
-                      2,
-                    )}
+                    {dec(totalPrice)}
                   </>
                 )}
               </button>

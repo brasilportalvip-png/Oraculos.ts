@@ -1,64 +1,49 @@
 import React from 'react';
-import { Compass, Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ORACLE_CATEGORIES } from '../data/oracleConfig';
 import { OracleType } from '../types';
+import { canonicalOracleSlug } from '../routing/routes';
+import { capaDoOraculo } from '../seo/yoast';
 
 interface Props {
   onSelectOracleCategory: (oracle: OracleType) => void;
 }
 
-export const OraclesDirectory: React.FC<Props> = ({ onSelectOracleCategory }) => {
-  return (
-    <div className="space-y-8 pb-12">
-      {/* Header */}
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 gold-accent text-xs font-bold uppercase tracking-widest">
-          <Compass className="w-4 h-4 gold-accent" />
-          Arquitetura Modular de Oráculos
-        </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-light text-white">Métodos Oraculares Suportados</h1>
-        <p className="text-xs sm:text-sm text-gray-400 font-light">
-          Nossa plataforma foi desenvolvida para abrigar as tradições divinatórias mais respeitadas do mundo com total suporte e segurança.
-        </p>
-      </div>
-
-      {/* Grid of Oracle Categories */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Object.values(ORACLE_CATEGORIES).map((cat) => (
-          <div
-            key={cat.type}
-            onClick={() => onSelectOracleCategory(cat.type)}
-            className="group relative glass-card border border-white/10 hover:border-[#d4af37]/60 rounded-2xl p-6 transition-all cursor-pointer flex flex-col justify-between overflow-hidden hover:bg-white/[0.05]"
-          >
-            {/* Background Gradient Accent */}
-            <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-br ${cat.bgGradient} opacity-20 blur-2xl pointer-events-none group-hover:scale-150 transition-transform`} />
-
-            <div className="space-y-4 relative z-10">
-              <div className="flex items-center justify-between">
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 gold-accent">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] uppercase font-bold text-gray-500 tracking-wider">
-                  Oráculo Ativo
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">
-                {cat.name}
-              </h3>
-
-              <p className="text-xs text-gray-400 leading-relaxed font-light">
-                {cat.shortDesc}
-              </p>
-            </div>
-
-            <div className="pt-6 mt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider gold-accent group-hover:text-white">
-              <span>Ver Consultores Credenciados</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-        ))}
-      </div>
+export const OraclesDirectory: React.FC<Props> = ({ onSelectOracleCategory }) => (
+  <div className="space-y-8 pb-12">
+    <div className="text-center max-w-2xl mx-auto space-y-3">
+      <h1 className="font-serif text-3xl sm:text-4xl font-light text-white">Escolha o seu oráculo</h1>
+      <p className="text-sm sm:text-base text-gray-300">
+        São {Object.keys(ORACLE_CATEGORIES).length} oráculos. Toque em um para ver como funciona e quem atende.
+      </p>
     </div>
-  );
-};
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {Object.values(ORACLE_CATEGORIES).map((cat) => {
+        const slug = canonicalOracleSlug(cat.type) || cat.type;
+        return (
+          <a
+            key={cat.type}
+            href={`/oraculos/${slug}`}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              onSelectOracleCategory(cat.type);
+            }}
+            className="group glass-card border border-white/10 hover:border-[#d4af37]/70 rounded-2xl overflow-hidden transition-all flex flex-col hover:bg-white/[0.05]"
+          >
+            <img src={capaDoOraculo(slug)} alt="" width={1200} height={630} loading="lazy" className="w-full h-auto" />
+            <div className="p-5 flex-1 space-y-2">
+              <h2 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">{cat.name}</h2>
+              <p className="text-sm text-gray-300 leading-relaxed">{cat.shortDesc}</p>
+            </div>
+            <span className="mx-5 mb-5 pt-3 border-t border-white/10 flex items-center justify-between text-sm font-bold text-[#d4af37] group-hover:text-white">
+              Ver oraculistas
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+);

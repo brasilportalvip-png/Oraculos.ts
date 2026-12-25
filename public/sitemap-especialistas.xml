@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://oraculos-ts.vercel.app/especialistas/ai_c21</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/consultants/bruxo-cipriano.webp</image:loc>
+      <image:title>Bruxo Cipriano — Mestre das Cartas do Grande Livro de São Cipriano</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c1</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -12,7 +22,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c2</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -22,7 +32,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c3</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -32,7 +42,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c4</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -42,17 +52,17 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c5</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://oraculos-ts.vercel.app/consultants/mae-serena-oya.webp</image:loc>
-      <image:title>Mãe Serena de Oya — Sacerdotisa de Búzios, Ifá e Odus</image:title>
+      <image:title>Mãe Serena de Oya — Búzios, Ifá e Odùs</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c6</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -62,7 +72,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c7</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -72,17 +82,17 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c8</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://oraculos-ts.vercel.app/consultants/yanis-mistico.webp</image:loc>
-      <image:title>Yanis Místico — Tarot Terapêutico &amp; Alinhamento de Chakras</image:title>
+      <image:title>Yanis Místico — Tarot &amp; Alinhamento de Chakras</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c9</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -92,7 +102,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c10</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -102,7 +112,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c11</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -112,7 +122,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c12</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -122,7 +132,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c13</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -132,7 +142,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c14</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -142,7 +152,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c15</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -152,7 +162,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c16</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -162,7 +172,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c17</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -172,7 +182,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c18</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -182,7 +192,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c19</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -192,7 +202,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/ai_c20</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -202,7 +212,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c1</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -212,7 +222,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c2</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -222,27 +232,27 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c3</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://oraculos-ts.vercel.app/consultants/mae-serena-humana.webp</image:loc>
-      <image:title>Mãe Serena de Oya — Sacerdotisa de Búzios, Ifá &amp; Odus Ancestrais</image:title>
+      <image:title>Mãe Serena de Oya — Búzios, Ifá e Odùs Ancestrais</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c4</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://oraculos-ts.vercel.app/consultants/clarice-mendonca.webp</image:loc>
-      <image:title>Clarice Mendonça — Litoterapeuta &amp; Mestra em Mesa Radiônica</image:title>
+      <image:title>Clarice Mendonça — Cristais e Mesa Radiônica</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c5</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -252,7 +262,7 @@
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/especialistas/c6</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>

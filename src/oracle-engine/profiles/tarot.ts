@@ -1,3 +1,4 @@
+import { semear, sortearIndice } from '../sorteio.js';
 export interface TarotInput {
   fullName: string;
   birthDate: string;
@@ -21,41 +22,12 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaDigitos(texto: string): number {
-  return String(texto || '')
-    .replace(/\D/g, '')
-    .split('')
-    .reduce((soma, digito) => soma + Number(digito), 0);
-}
-
-function reduzirNumero(n: number): number {
-  while (n > 9 && !NUMEROS_MESTRES.includes(n)) {
-    n = String(n)
-      .split('')
-      .reduce((soma, digito) => soma + Number(digito), 0);
-  }
-
-  return n;
-}
-
-function somaPonderada(texto: string): number {
-  return Array.from(String(texto || '')).reduce(
-    (total, caractere, indice) => total + caractere.charCodeAt(0) * (indice + 1),
-    0
-  );
-}
-
 /**
  * Base da tiragem: nome de nascimento + data natal + pergunta (que inclui a
- * chave do momento da consulta). Antes o valor era reduzido a 1–9, o que fazia
- * existir só ~13 tiragens possíveis. Agora as 78 cartas participam.
+ * chave do momento da consulta).
  */
 function calcularBaseNumerica(nome: string, data: string, pergunta: string): number {
-  const nomeValor = somaPonderada(limparNome(nome));
-  const dataValor = somaPonderada(String(data || '').replace(/\D/g, ''));
-  const perguntaValor = somaPonderada(normalizar(pergunta));
-
-  return nomeValor * 3 + dataValor * 7 + perguntaValor * 11 + reduzirNumero(somaDigitos(data));
+  return semear(limparNome(nome), String(data || '').replace(/\D/g, ''), normalizar(pergunta));
 }
 
 const ARCANOS: any[] = [
@@ -1653,8 +1625,8 @@ function detectarTema(pergunta: string): string {
   return 'geral';
 }
 
-function cartaPorIndice(base: number, salto: number) {
-  return ARCANOS[(base + salto) % ARCANOS.length];
+function cartaPorIndice(base: number, casa: number, usadas: Set<number>) {
+  return ARCANOS[sortearIndice(base, casa, ARCANOS.length, usadas)];
 }
 
 export function buildTarotSupremo(input: TarotInput) {
@@ -1664,13 +1636,14 @@ export function buildTarotSupremo(input: TarotInput) {
 
   const base = calcularBaseNumerica(nome, nascimento, pergunta);
   const tema = detectarTema(pergunta);
+  const usadas = new Set<number>();
 
-  const passado = cartaPorIndice(base, 1);
-  const presente = cartaPorIndice(base, 4);
-  const tendencia = cartaPorIndice(base, 7);
-  const obstaculo = cartaPorIndice(base, 10);
-  const conselho = cartaPorIndice(base, 13);
-  const energiaOculta = cartaPorIndice(base, 16);
+  const passado = cartaPorIndice(base, 1, usadas);
+  const presente = cartaPorIndice(base, 4, usadas);
+  const tendencia = cartaPorIndice(base, 7, usadas);
+  const obstaculo = cartaPorIndice(base, 10, usadas);
+  const conselho = cartaPorIndice(base, 13, usadas);
+  const energiaOculta = cartaPorIndice(base, 16, usadas);
 
  const resumoParaOraculo = `
 TAROT PREMIUM SUPREMO

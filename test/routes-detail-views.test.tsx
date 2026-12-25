@@ -36,7 +36,7 @@ describe('TESTES DE ROTAS INDIVIDUAIS: Especialistas, Artigos, Oráculos e 404',
 
     expect(screen.getByText('Helena da Luz')).toBeTruthy();
     expect(screen.getByText(/Taróloga e Mestra em Baralho Cigano/)).toBeTruthy();
-    expect(screen.getByText('R$ 3.50')).toBeTruthy();
+    expect(screen.getByText('3,50 min do saldo')).toBeTruthy();
   });
 
   it('2. SpecialistDetailPage deve renderizar 404 se o ID do especialista for inexistente', () => {
@@ -72,8 +72,7 @@ describe('TESTES DE ROTAS INDIVIDUAIS: Especialistas, Artigos, Oráculos e 404',
       </AuthProvider>
     );
 
-    expect(screen.getAllByText(/O Portal do Tarot em 2026/)[0]).toBeTruthy();
-    expect(screen.getByText('Helena da Luz')).toBeTruthy();
+    expect(screen.getAllByText(/Consulta de Tarot Online/)[0]).toBeTruthy();
   });
 
   it('4. ArticleDetailPage deve renderizar 404 se o slug do artigo não existir', () => {

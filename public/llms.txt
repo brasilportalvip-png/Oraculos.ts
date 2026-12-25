@@ -1,19 +1,53 @@
 # ORACULOS.TS
 
-> Plataforma brasileira de consultas espirituais online por chat e vídeo com oraculistas: Tarot, Baralho Cigano (Lenormand), Búzios, Ifá, Runas, Astrologia, Numerologia, I Ching, Cristais e Mesa Radiônica.
+> Consultas de Tarot, Baralho Cigano, Búzios, Ifá, Cartas de São Cipriano, Runas, Astrologia, Numerologia, I Ching, Cristais e Mesa Radiônica, com resposta na hora, por chat, em português do Brasil.
 
-Cada leitura cruza os dados natal do consulente (nome completo de nascimento e data de nascimento) com a energia do dia da consulta e, quando citado, do dia do acontecimento. Perguntas que envolvem outras pessoas (amor, sócios, chefes, filhos, funcionários) são lidas conforme o vínculo.
+## Oráculos
+- [Tarot Online: Consulta de Tarot com 78 Arcanos | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/tarot): Tarot online com os 78 arcanos para amor, trabalho e dinheiro. Leitura com seus dados natal e a energia do dia. Respostas claras e sigilo total.
+- [Baralho Cigano Online: Consulta Lenormand | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/baralho-cigano): Baralho cigano online com as 36 cartas Lenormand: respostas rápidas e diretas sobre amor, traição, emprego e dinheiro. Faça a sua pergunta agora.
+- [Mapa Astral Online e Consulta de Astrologia | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/astrologia): Mapa astral online com leitura na hora: signo, ascendente, trânsitos e sinastria amorosa a partir da sua data, hora e cidade de nascimento. Consulte já.
+- [Numerologia Online: Mapa do Nome e Data | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/numerologia): Numerologia online pelo nome de solteiro e data de nascimento: caminho de vida, ano pessoal, dias favoráveis e compatibilidade. Descubra seus números agora.
+- [Jogo de Búzios Online: Odùs e Orixás | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/buzios): Jogo de búzios online com os 16 odùs: o recado dos Orixás sobre caminhos, amor, proteção e prosperidade. Atendimento na hora, com sigilo e respeito.
+- [Consulta de Ifá Online: Os Odùs do Destino | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/ifa): Consulta de Ifá online com os Odùs sagrados: orientação sobre destino, Orí, caminhos abertos e bloqueios, com a sabedoria ancestral iorubá. Agende agora.
+- [Runas Online: Consulta de Runas Nórdicas | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/runas): Runas online com o Futhark antigo: leitura direta sobre decisões, proteção, conflitos e superação, com as 24 pedras. Faça sua pergunta agora.
+- [I Ching Online: Consulta dos 64 Hexagramas | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/i-ching): I Ching online com os 64 hexagramas e linhas mutáveis: saiba o momento certo de agir em mudanças de vida, negócios e relações. Faça a sua consulta.
+- [Oráculo dos Cristais: Leitura Energética Online](https://oraculos-ts.vercel.app/oraculos/cristais): Oráculo dos cristais online: leitura dos seus campos emocional, mental, material e espiritual, com o cristal certo para o seu momento. Consulte agora.
+- [Mesa Radiônica Online: Análise Energética | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos/mesa-radionica): Mesa radiônica online: análise dos sete campos energéticos, bloqueios e prioridades com orientação prática para destravar sua vida. Consulte agora.
+- [Cartas de São Cipriano Online: Oráculo do Bruxo](https://oraculos-ts.vercel.app/oraculos/sao-cipriano): Cartas de São Cipriano online: a cruz do feiticeiro e a cartomancia cruzada do Grande Livro de São Cipriano, com o baralho de 40 cartas. Consulte o bruxo.
 
-## Páginas principais
-- [Início](https://oraculos-ts.vercel.app/)
-- [Oraculistas](https://oraculos-ts.vercel.app/especialistas)
-- [Oráculos](https://oraculos-ts.vercel.app/oraculos)
-- [Blog](https://oraculos-ts.vercel.app/blog)
-- [Como funciona](https://oraculos-ts.vercel.app/como-funciona)
-- [Ajuda e privacidade](https://oraculos-ts.vercel.app/ajuda-e-privacidade)
-- [Termos de uso](https://oraculos-ts.vercel.app/termos)
-- [Política de privacidade](https://oraculos-ts.vercel.app/privacidade)
+## Artigos
+- [Blog de Tarot, Búzios e Espiritualidade | ORACULOS.TS](https://oraculos-ts.vercel.app/blog): Blog de tarot e espiritualidade com guias de Baralho Cigano, Astrologia, Búzios, Runas, limpeza espiritual e São Cipriano, com fundamento. Leia grátis.
+- [Significado das Runas: as 24 Runas do Futhark Antigo](https://oraculos-ts.vercel.app/blog/significado-das-runas): Significado das runas: a lista completa das 24 do Futhark Antigo, a tradução de cada nome, as runas que não se invertem e como fazer uma tiragem simples.
+- [16 Odus do Jogo de Búzios: Orixás e Significado](https://oraculos-ts.vercel.app/blog/significado-dos-odus-jogo-de-buzios): Odus do jogo de búzios: a lista dos 16, quantos búzios abertos em cada um, os orixás que respondem e o que cada caída fala de amor, dinheiro e caminho.
+- [Oração de São Cipriano: Para Que Serve e Como Rezar](https://oraculos-ts.vercel.app/blog/oracao-de-sao-cipriano): Oração de São Cipriano: para que serve, o que ela pede, como rezar com respeito e por que a oração original desfaz e protege em vez de amarrar alguém.
+- [Cartas de São Cipriano: Significado das 40 Cartas](https://oraculos-ts.vercel.app/blog/cartas-de-sao-cipriano-significado): Cartas de São Cipriano: o significado das 40 cartas por naipe, as figuras, os sinais de aviso e como ler a mesa em frases, do jeito antigo. Veja o guia.
+- [Quem Foi São Cipriano: o Feiticeiro Que Virou Santo](https://oraculos-ts.vercel.app/blog/quem-foi-sao-cipriano): Quem foi São Cipriano? Conheça a história do feiticeiro de Antioquia, o encontro com Justina, a conversão, o martírio e a origem do Livro de São Cipriano.
+- [Vou Conseguir o Emprego? Tarot para Entrevista | ORACULOS.TS](https://oraculos-ts.vercel.app/blog/vou-conseguir-o-emprego-tarot): Vou conseguir o emprego? Veja como o tarot lê a entrevista, quem decide a vaga e a energia do dia. Faça sua pergunta e consulte agora mesmo.
+- [Numerologia do Nome: Como Calcular Passo a Passo](https://oraculos-ts.vercel.app/blog/numerologia-do-nome-como-calcular): Numerologia do nome passo a passo: a tabela pitagórica, como calcular seu número de expressão e o que ele revela. Peça o seu mapa completo.
+- [Como Descobrir Meu Orixá de Cabeça (Búzios) | ORACULOS.TS](https://oraculos-ts.vercel.app/blog/como-descobrir-meu-orixa): Como descobrir meu orixá de cabeça? Veja os sinais de cada Orixá e por que o jogo de búzios é o caminho tradicional. Veja como se preparar.
+- [Ele Vai Voltar? O Que o Tarot do Amor Revela | ORACULOS.TS](https://oraculos-ts.vercel.app/blog/ele-vai-voltar-tarot-do-amor): Ele vai voltar? Descubra o que o tarot do amor revela sobre reconciliação, as cartas que indicam volta e como saber. Consulte com sigilo total.
+- [Significado das Cartas do Baralho Cigano (36 Cartas)](https://oraculos-ts.vercel.app/blog/significado-das-cartas-do-baralho-cigano): Significado das cartas do baralho cigano: as 36 cartas do Lenormand explicadas no amor, trabalho e dinheiro. Faça a sua consulta agora.
+- [Tarot Sim ou Não: Quais Cartas Dizem Sim e Não | ORACULOS.TS](https://oraculos-ts.vercel.app/blog/tarot-sim-ou-nao): Tarot sim ou não: veja quais cartas dizem sim, quais dizem não e como perguntar para ter uma resposta clara. Faça a sua pergunta agora mesmo.
+- [Consulta de Tarot Online: Como Funciona e o Que Perguntar](https://oraculos-ts.vercel.app/blog/portal-do-tarot-2026): Consulta de tarot online: entenda as 78 cartas, as tiragens mais usadas, como fazer a pergunta certa e o que esperar da leitura antes de começar a sua.
+- [Baralho Cigano ou Tarot: Diferenças e Qual Escolher](https://oraculos-ts.vercel.app/blog/baralho-cigano-vs-tarot): Baralho cigano ou tarot? Veja a diferença entre as 36 cartas do Lenormand e as 78 do tarot, a origem de cada um e qual responde melhor à sua pergunta.
+- [Mesa Radiônica: O Que É, Como Funciona e Para Que Serve](https://oraculos-ts.vercel.app/blog/mesa-radionica-quantica): Mesa radiônica: entenda o que é, a ligação com a radiestesia e o pêndulo, os sete campos observados na leitura, como se preparar e quais são os limites.
+- [Jogo de Búzios Online: Como Funciona e o Que Responde](https://oraculos-ts.vercel.app/blog/jogo-de-buzios-online-sagrado): Jogo de búzios online: como as 16 conchas falam pelos odus, o que perguntar, a diferença entre búzios e Ifá e como se preparar com respeito à tradição.
+- [Tarot do Amor: Cartas, Tiragens e o Que Perguntar](https://oraculos-ts.vercel.app/blog/tarot-do-amor-como-funciona): Tarot do amor: as cartas que falam de paixão, compromisso e fim, uma tiragem simples para o casal e as perguntas que trazem clareza ao relacionamento.
+- [Limpeza Espiritual: Sinais, Banho de Descarrego e Casa](https://oraculos-ts.vercel.app/blog/limpeza-espiritual-e-blindagem-aurica): Limpeza espiritual: os sinais que pedem atenção, como preparar o banho de descarrego com ervas e sal grosso, a defumação da casa e os cuidados com a saúde.
+- [Mapa Astral: Como Ler o Sol, a Lua e o Ascendente](https://oraculos-ts.vercel.app/blog/mapa-astral-e-transitos-2026): Mapa astral: aprenda a ler o Sol, a Lua, o Ascendente e as doze casas, e entenda por que a hora e a cidade de nascimento mudam o resultado do seu mapa.
+
+## Páginas da casa
+- [Consulta de Tarot Online e Oráculos na Hora | ORACULOS.TS](https://oraculos-ts.vercel.app/): Consulta de tarot online, baralho cigano, búzios, ifá e astrologia com resposta na hora, por chat. Leitura com os seus dados e o dia certo. Comece agora.
+- [Oráculos Online: Tarot, Cigano, Búzios e Mais | ORACULOS.TS](https://oraculos-ts.vercel.app/oraculos): Oráculos online para cada pergunta: Tarot, Baralho Cigano, Búzios, Ifá, Runas, Astrologia, Numerologia, I Ching, Cristais e Mesa Radiônica. Escolha o seu.
+- [Oraculistas Online: Tarot, Búzios e Baralho Cigano](https://oraculos-ts.vercel.app/especialistas): Oraculistas online de tarot, baralho cigano, búzios, astrologia e numerologia. Veja o perfil, o valor por minuto e escolha com quem abrir o jogo agora.
+- [Como Funciona a Consulta Espiritual Online | ORACULOS.TS](https://oraculos-ts.vercel.app/como-funciona): Veja como funciona a consulta espiritual online: cadastre seus dados natal, escolha o oraculista, compre minutos e converse por chat ou vídeo com sigilo.
+- [Central de Ajuda, Privacidade e LGPD | ORACULOS.TS](https://oraculos-ts.vercel.app/ajuda-e-privacidade): Central de ajuda e privacidade do ORACULOS.TS: dúvidas sobre minutos, pagamentos, reembolso, segurança da conta e direitos pela LGPD. Fale com o suporte.
+- [Trabalhe como Tarólogo e Oraculista Online | ORACULOS.TS](https://oraculos-ts.vercel.app/trabalhe-conosco): Trabalhe como tarólogo e oraculista online no ORACULOS.TS: atenda clientes de todo o Brasil por chat e vídeo, defina sua agenda e receba repasses semanais.
+- [Termos de Uso do Site ORACULOS.TS](https://oraculos-ts.vercel.app/termos): As regras de uso do ORACULOS.TS: cadastro, minutos, consultas, conduta e responsabilidades de cada parte, em linguagem clara.
+- [Política de Privacidade do ORACULOS.TS](https://oraculos-ts.vercel.app/privacidade): Quais dados o ORACULOS.TS usa, para quê, com quem são compartilhados, por quanto tempo ficam guardados e como exercer os seus direitos.
+- [Política de Cookies do ORACULOS.TS](https://oraculos-ts.vercel.app/cookies): O que o ORACULOS.TS guarda no seu aparelho: só o necessário para o site funcionar, sem cookies de propaganda e sem rastreamento.
+- [Política de Reembolso e Cancelamento de Minutos](https://oraculos-ts.vercel.app/reembolso): Como pedir o reembolso de minutos não usados em até 7 dias, o que acontece em falhas técnicas e em quanto tempo o dinheiro volta para você.
+- [Excluir Conta e Dados: ORACULOS.TS](https://oraculos-ts.vercel.app/excluir-conta): Como excluir a sua conta do ORACULOS.TS, pelo site ou pelo aplicativo, o que é apagado, o que a lei manda guardar e em quanto tempo.
 
 ## Mapa do site
 - [sitemap.xml](https://oraculos-ts.vercel.app/sitemap.xml)
-- [sitemap.txt](https://oraculos-ts.vercel.app/sitemap.txt)

@@ -221,8 +221,8 @@ export function SpecialOrderReturn({ plan = TAROT_PLAN }: { plan?: SpecialPlan }
   };
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4" role="dialog" aria-modal="true" data-testid="special-order-return">
-      <div className="w-full max-w-md rounded-[2rem] border border-[#d4af37]/50 p-[1px] bg-gradient-to-br from-[#d4af37]/60 via-transparent to-[#d4af37]/30">
+    <div className="fixed inset-0 z-[80] flex bg-black/85 p-4 overflow-y-auto" role="dialog" aria-modal="true" data-testid="special-order-return">
+      <div className="w-full max-w-md rounded-[2rem] border border-[#d4af37]/50 p-[1px] bg-gradient-to-br from-[#d4af37]/60 via-transparent to-[#d4af37]/30 m-auto">
         <div className="bg-[#0b0b12] rounded-[2rem] p-6 sm:p-8 text-center">
           <p className="text-[10px] uppercase tracking-[0.25em] font-black text-[#d4af37] mb-2">✨ {plan.badge}</p>
           {status === 'paid' && <h2 className="text-2xl font-bold font-serif">Pagamento aprovado! 🎉</h2>}
