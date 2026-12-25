@@ -67,7 +67,8 @@ export type OracleType =
   | 'runas'
   | 'iching'
   | 'cristais'
-  | 'mesaradionica';
+  | 'mesaradionica'
+  | 'saocipriano';
 
 export type ConsultantStatus = 'online' | 'busy' | 'offline';
 
@@ -134,6 +135,10 @@ export interface ConsultationSession {
   endTime?: string;
   expiresAt?: string;
   autoEndsAt?: string;
+  /** Início no relógio deste aparelho: o tempo não atrasa com a tela apagada. */
+  inicioMs?: number;
+  /** Última mensagem, no relógio deste aparelho. */
+  ultimaConversaMs?: number;
   durationSeconds: number;
 
 // Consumo de minutos registrado quando a consulta começa.
@@ -147,6 +152,8 @@ consultantEarnings: number;
   ratingGiven?: number;
   reviewText?: string;
   messages: ChatMessage[];
+  /** O jogo que está na mesa; volta ao servidor para a conversa continuar nele. */
+  jogo?: unknown;
 }
 
 export interface ConsultationFinancialRecord {
@@ -292,6 +299,8 @@ export interface BlogPost {
 }
 
 export interface FinancialTransaction {
+  /** Entrou no saldo (recarga, bônus, devolução) ou saiu. */
+  entrada?: boolean;
   id: string;
   userId: string;
   userName: string;

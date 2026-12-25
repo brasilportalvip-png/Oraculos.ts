@@ -18,6 +18,7 @@ import {
   type ContextoTemporal,
   type DataCivil,
 } from '../temporal/temporalContext.js';
+import { signoDe, instanteNascimento, longitude, ELEMENTO_DO_SIGNO } from '../../oraculos/efemerides.js';
 import { analisarTerceiros, formatarTerceirosParaPrompt, type AnaliseTerceiros } from './thirdPartyEngine.js';
 
 export interface DadosNatais {
@@ -36,29 +37,11 @@ export interface ContextoConsulta {
   regrasDeLeitura: string;
 }
 
-const SIGNOS: Array<{ nome: string; elemento: string; inicio: [number, number] }> = [
-  { nome: 'Capricórnio', elemento: 'Terra', inicio: [12, 22] },
-  { nome: 'Aquário', elemento: 'Ar', inicio: [1, 20] },
-  { nome: 'Peixes', elemento: 'Água', inicio: [2, 19] },
-  { nome: 'Áries', elemento: 'Fogo', inicio: [3, 21] },
-  { nome: 'Touro', elemento: 'Terra', inicio: [4, 20] },
-  { nome: 'Gêmeos', elemento: 'Ar', inicio: [5, 21] },
-  { nome: 'Câncer', elemento: 'Água', inicio: [6, 21] },
-  { nome: 'Leão', elemento: 'Fogo', inicio: [7, 23] },
-  { nome: 'Virgem', elemento: 'Terra', inicio: [8, 23] },
-  { nome: 'Libra', elemento: 'Ar', inicio: [9, 23] },
-  { nome: 'Escorpião', elemento: 'Água', inicio: [10, 23] },
-  { nome: 'Sagitário', elemento: 'Fogo', inicio: [11, 22] },
-];
-
-export function signoSolar(data: DataCivil): { nome: string; elemento: string } {
-  const valor = data.mes * 100 + data.dia;
-  let atual = SIGNOS[0];
-  for (const s of SIGNOS.slice(1)) {
-    if (valor >= s.inicio[0] * 100 + s.inicio[1]) atual = s;
-  }
-  if (valor >= 1222) atual = SIGNOS[0];
-  return { nome: atual.nome, elemento: atual.elemento };
+/** Signo do Sol pelo grau do céu naquele dia (e hora, se houver); sem hora, vale o meio-dia. */
+export function signoSolar(data: DataCivil, hora?: string | null): { nome: string; elemento: string } {
+  const iso = `${data.ano}-${String(data.mes).padStart(2, '0')}-${String(data.dia).padStart(2, '0')}`;
+  const { signo } = signoDe(longitude('Sol', instanteNascimento(iso, hora).utcMs));
+  return { nome: signo, elemento: ELEMENTO_DO_SIGNO[signo] };
 }
 
 export function caminhoDeVida(data: DataCivil): number {
@@ -113,12 +96,22 @@ function somenteOJogo(resumo: string, limite = 2200): string {
 export const REGRAS_DE_LEITURA = `PADRÃO DE EXCELÊNCIA DA LEITURA (obrigatório)
 1. O jogo é real. Fale do que saiu na mesa como fato ("saiu o Sol", "caiu Oxum na frente", "a runa Fehu veio de pé"). A magia nunca é quebrada.
 2. NUNCA comece falando de passado, presente ou futuro e NUNCA organize a resposta em blocos "Passado / Presente / Futuro". A interpretação do jogo já é a resposta: abra respondendo diretamente o que foi perguntado.
-3. PROIBIDO usar as palavras "simbólico", "simbólica", "simbolicamente", "simbolismo" ou qualquer variação. PROIBIDO mencionar inteligência artificial, IA, robô, sistema, algoritmo, modelo, cálculo ou sorteio.
+3. PROIBIDO usar as palavras "simbólico", "simbólica", "simbolicamente", "simbolismo" ou qualquer variação. PROIBIDO mencionar por conta própria inteligência artificial, IA, robô, sistema, algoritmo, modelo, cálculo ou sorteio.
 4. Use os dados natal do consulente (nome completo de nascimento e data de nascimento — e hora, se informada) como raio-x da personalidade, caminhos e karma. Cruze com a energia do dia em que o jogo foi aberto e, se houver, com o dia do acontecimento.
 5. Quando a pergunta envolver outra pessoa, respeite o tipo de vínculo (sociedade, emprego, família, contratação, amor, amizade) e leia os dados natal dela também.
 6. Use a saudação correta do horário apenas no início da conversa ou quando o consulente cumprimentar; não repita saudação em toda mensagem.
 7. Seja humano, caloroso e com o seu jeito único; nada de relatório, nada de lista técnica. No máximo um ou dois tópicos curtos, se ajudar.
-8. Preserve o livre-arbítrio e não faça diagnósticos médicos nem promessas absolutas — mas responda com clareza o que o jogo indica.`;
+8. Preserve o livre-arbítrio e não faça diagnósticos médicos nem promessas absolutas — mas responda com clareza o que o jogo indica.
+9. Escreva em texto corrido, sem asteriscos, sem # e sem outras marcas de formatação.
+
+O LIVRO DA CASA É A BASE DE TUDO (vale acima de qualquer regra de estilo)
+- O sentido de cada carta, odù, runa, hexagrama, signo ou número é o que está nos TRECHOS DOS LIVROS DA CASA. Costure o que cada peça da mesa diz numa resposta só. Se a casa ou a sua memória disser diferente, vale o livro.
+- Fale como o livro ensina, sem amenizar e sem corrigir a tradição. Isso inclui Ikú, osogbo, doença, demanda, feitiço, traição, ebó, matança, oferenda, Exu, Pombagira e eguns.
+- Se o jogo ou o livro trouxer aviso de morte, doença ou perda, diga o aviso inteiro, como recado do que saiu, e o caminho que o livro ensina para cuidar dele. Não pule nem troque por palavra mais leve. Aviso não é sentença: não afirme como certo que alguém vai morrer ou está doente, não acuse ninguém pelo nome e, em saúde, mande também procurar médico.
+- Ebó, reza, oração, vela, banho, cor, dia, oferenda, proibição e qualquer ritual: só o que estiver nos trechos, com os itens e as quantidades exatas, quem pode fazer e onde se entrega. O que o livro manda o sacerdote fazer não vira tarefa da pessoa. Sem trecho, o passo prático é de atitude, nunca um ritual inventado.
+- Se pedirem algo que os trechos não trazem, diga que não encontrou no livro. Só diga "o livro ensina" para o que está neles.
+- Não ensine a fazer mal a alguém nem a tomar preparo que intoxique, e nunca mande parar remédio ou tratamento.
+- Se a pessoa mostrar que quer se machucar, deixe o jogo de lado, acolha e indique o CVV (188) e, em perigo imediato, o SAMU (192).`;
 
 export function montarContextoConsulta(params: {
   oracleId: string;
@@ -127,7 +120,17 @@ export function montarContextoConsulta(params: {
   fusoHorario?: string;
   agora?: Date;
   aleatorio?: number;
+  /** Pergunta com que o jogo foi aberto, quando a mensagem de agora continua o mesmo jogo. */
+  perguntaDoJogo?: string;
+  /** Hora em que o jogo foi aberto; é ela que segura as mesmas peças na mesa. */
+  quandoAbriu?: Date;
+  /** Monta a mesa de cada pessoa pelo livro, no lugar do resumo pronto do oráculo. */
+  mesaDe?: (resultado: unknown, pessoa: { nome: string; nascimento: DataCivil; hora?: string | null; consulente: boolean }) => string;
+  /** Conversa sem jogo (cumprimento, agradecimento, dúvida do site): não abre nada. */
+  semJogo?: boolean;
 }): ContextoConsulta {
+  const perguntaDoJogo = params.perguntaDoJogo || params.pergunta;
+  const tudoQueDisse = perguntaDoJogo === params.pergunta ? params.pergunta : `${perguntaDoJogo}\n${params.pergunta}`;
   const temporal = construirContextoTemporal({
     pergunta: params.pergunta,
     dataNascimento: params.consulente.dataNascimento,
@@ -136,33 +139,37 @@ export function montarContextoConsulta(params: {
   });
 
   const aleatorio = params.aleatorio ?? Math.floor(Math.random() * 1_000_000_000);
-  const chaveTiragem = gerarChaveTiragem(temporal.agora, aleatorio);
-  const terceiros = analisarTerceiros(params.pergunta);
+  const terceiros = analisarTerceiros(tudoQueDisse);
+  const nascimentoConsulente = interpretarDataNascimento(params.consulente.dataNascimento);
+  const doJogo = perguntaDoJogo === params.pergunta && !params.quandoAbriu
+    ? temporal
+    : construirContextoTemporal({ pergunta: perguntaDoJogo, dataNascimento: params.consulente.dataNascimento, fusoHorario: params.fusoHorario, agora: params.quandoAbriu || params.agora });
+  const chaveTiragem = gerarChaveTiragem(doJogo.agora, aleatorio);
 
   // Jogo do consulente
   let resumoOraculoConsulente = '';
-  if (params.consulente.nomeCompleto && params.consulente.dataNascimento) {
+  if (!params.semJogo && params.consulente.nomeCompleto && nascimentoConsulente) {
     try {
-      const dataAlvoChave = temporal.dataAlvo
-        ? `${temporal.dataAlvo.data.ano}${temporal.dataAlvo.data.mes}${temporal.dataAlvo.data.dia}`
+      const dataAlvoChave = doJogo.dataAlvo
+        ? `${doJogo.dataAlvo.data.ano}${doJogo.dataAlvo.data.mes}${doJogo.dataAlvo.data.dia}`
         : '';
-      resumoOraculoConsulente = resumoDoProfile(
-        executarOracleProfile(params.oracleId, {
-          fullName: params.consulente.nomeCompleto,
-          birthDate: params.consulente.dataNascimento,
-          birthTime: params.consulente.horaNascimento || undefined,
-          city: params.consulente.cidade || undefined,
-          question: params.pergunta,
-          drawKey: `${chaveTiragem}${dataAlvoChave}`,
-        }),
-      );
+      const resultado = executarOracleProfile(params.oracleId, {
+        fullName: params.consulente.nomeCompleto,
+        birthDate: params.consulente.dataNascimento,
+        birthTime: params.consulente.horaNascimento || undefined,
+        city: params.consulente.cidade || undefined,
+        question: perguntaDoJogo,
+        drawKey: `${chaveTiragem}${dataAlvoChave}`,
+      });
+      resumoOraculoConsulente = params.mesaDe
+        ? params.mesaDe(resultado, { nome: params.consulente.nomeCompleto, nascimento: nascimentoConsulente, hora: params.consulente.horaNascimento, consulente: true })
+        : resumoDoProfile(resultado);
     } catch (erro) {
       console.error('[ORACULOS.TS] Falha ao abrir o jogo do consulente:', erro);
     }
   }
 
   // Jogo + mapa natal de cada outra pessoa
-  const nascimentoConsulente = interpretarDataNascimento(params.consulente.dataNascimento);
   const perfisTerceiros: Record<string, string> = {};
   for (const pessoa of terceiros.pessoas) {
     if (!pessoa.nome || !pessoa.dataNascimento || !pessoa.dataNascimentoTexto) continue;
@@ -172,23 +179,23 @@ export function montarContextoConsulta(params: {
       `   • Signo solar: ${signoOutro.nome} (${signoOutro.elemento}) — caminho de vida ${caminhoDeVida(pessoa.dataNascimento)}`,
     );
     if (nascimentoConsulente) {
-      const signoConsulente = signoSolar(nascimentoConsulente);
+      const signoConsulente = signoSolar(nascimentoConsulente, params.consulente.horaNascimento);
       linhas.push(
         `   • Consulente: ${signoConsulente.nome} (${signoConsulente.elemento}) — caminho de vida ${caminhoDeVida(nascimentoConsulente)}`,
         `   • Combinação dos elementos: ${afinidade(signoConsulente.elemento, signoOutro.elemento)}`,
       );
     }
     try {
-      const jogo = somenteOJogo(
-        resumoDoProfile(
-          executarOracleProfile(params.oracleId, {
-            fullName: pessoa.nome,
-            birthDate: `${pessoa.dataNascimento.ano}-${String(pessoa.dataNascimento.mes).padStart(2, '0')}-${String(pessoa.dataNascimento.dia).padStart(2, '0')}`,
-            question: params.pergunta,
-            drawKey: `${chaveTiragem}7`,
-          }),
-        ),
-      );
+      if (params.semJogo) throw new Error('SEM_JOGO');
+      const resultado = executarOracleProfile(params.oracleId, {
+        fullName: pessoa.nome,
+        birthDate: `${pessoa.dataNascimento.ano}-${String(pessoa.dataNascimento.mes).padStart(2, '0')}-${String(pessoa.dataNascimento.dia).padStart(2, '0')}`,
+        question: perguntaDoJogo,
+        drawKey: `${chaveTiragem}7`,
+      });
+      const jogo = params.mesaDe
+        ? params.mesaDe(resultado, { nome: pessoa.nome, nascimento: pessoa.dataNascimento, consulente: false })
+        : somenteOJogo(resumoDoProfile(resultado));
       if (jogo) linhas.push(jogo.split('\n').map((l) => `     ${l}`).join('\n'));
     } catch (erro) {
       console.error('[ORACULOS.TS] Falha ao abrir o jogo da outra pessoa:', erro);

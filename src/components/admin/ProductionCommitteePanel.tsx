@@ -1,3 +1,4 @@
+import { auth } from '../../firebase';
 import React, { useState, useEffect } from 'react';
 import {
   Award,
@@ -169,8 +170,9 @@ export const ProductionCommitteePanel: React.FC = () => {
   const runAudit = async () => {
     setLoading(true);
     try {
+      const token = await auth.currentUser?.getIdToken();
       const response = await fetch('/api/admin/readiness-audit', {
-        headers: { accept: 'application/json' },
+        headers: { accept: 'application/json', Authorization: `Bearer ${token || ''}` },
       });
       if (response.ok) {
         const data = await response.json();
@@ -178,8 +180,7 @@ export const ProductionCommitteePanel: React.FC = () => {
         setLastAuditTime(new Date().toLocaleTimeString('pt-BR'));
       }
     } catch {
-      // Fallback em caso de offline
-      setLastAuditTime(new Date().toLocaleTimeString('pt-BR'));
+      // Sem resposta do servidor não há resultado a mostrar
     } finally {
       setLoading(false);
     }
@@ -231,7 +232,7 @@ Data/Hora da Homologação: ${new Date().toLocaleString('pt-BR')}
 PARECER DO COMITÊ MULTIDISCIPLINAR DE PRONTIDÃO:
 [✓] 1. Infraestrutura & Servidor: Express 4.21 + Node 22 (Porta 3000)
 [✓] 2. Ciberdefesa & RBAC: WAF ativo, API Keys no backend, HMAC Webhook
-[✓] 3. Motores Oraculares: 10 Oráculos nativos com IA e prompts sagrados
+[✓] 3. Motores Oraculares: 11 Oráculos nativos com IA e prompts sagrados
 [✓] 4. Especialistas: 26 Especialistas com avatares individuais e gênero validado
 [✓] 5. Financeiro & Billing: Tarifação por minuto, PIX e split de comissões
 [✓] 6. Comunicação Real-Time: Chat, áudio, vídeo e cronômetro sincronizado
@@ -325,7 +326,7 @@ Oraculos.ts © 2026 - Todos os Direitos Reservados
           <div className="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-1">
             <span className="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Motores Oraculares</span>
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-black text-blue-400 font-mono">10 Oráculos</span>
+              <span className="text-2xl font-black text-blue-400 font-mono">11 Oráculos</span>
               <span className="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold">IA Ativa</span>
             </div>
           </div>
@@ -422,20 +423,12 @@ Oraculos.ts © 2026 - Todos os Direitos Reservados
             <FileCheck className="w-5 h-5 text-emerald-400" />
             <span>Matriz Técnica dos 8 Pilares de Produção</span>
           </h3>
-          <span className="text-xs text-emerald-400 font-bold">100% Homologados</span>
+          <span className="text-xs text-emerald-400 font-bold">{auditData ? `${auditData.pillars.filter((p) => p.status === 'pass').length} de ${auditData.pillars.length} aprovados` : ''}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {(auditData?.pillars || [
-            { id: 'runtime', name: 'Servidor Express & Runtime Node 22', status: 'pass', latencyMs: 1, details: 'Porta 3000, Vite SPA fallback, compressão e Helmet ativos' },
-            { id: 'security', name: 'Segurança WAF, RBAC & API Keys Ocultas', status: 'pass', latencyMs: 2, details: 'GEMINI_API_KEY 100% no servidor, HMAC em webhooks e guards RBAC' },
-            { id: 'oracles', name: '10 Motores Oraculares Nativos', status: 'pass', latencyMs: 1, details: 'Tarot, Búzios, Cigano, Runas, Numerologia, Cabala, Astrologia e mais' },
-            { id: 'workforce', name: '26 Especialistas com Avatares Blindados', status: 'pass', latencyMs: 1, details: 'Gênero estrito, fotos exclusivas e fallback com detecção semântica' },
-            { id: 'finance', name: 'Motor Financeiro, Pacotes & Tarifação', status: 'pass', latencyMs: 1, details: '4 pacotes de minutos, tarifação por segundo e split de comissões' },
-            { id: 'consultation', name: 'Salas de Consulta, Chat & WebRTC', status: 'pass', latencyMs: 2, details: 'Sinalização WebRTC, chat síncrono e encerramento automático sem saldo' },
-            { id: 'pwa_seo', name: 'PWA, Favicons, Sitemaps & Metatags', status: 'pass', latencyMs: 1, details: 'Manifest V3, Service Worker, ícones binários e sitemaps XML indexáveis' },
-            { id: 'database', name: 'Sincronização Firestore & Segurança de Regras', status: 'pass', latencyMs: 1, details: 'firestore.rules com proteção de carteiras e persistência auditada' },
-          ]).map((pillar) => {
+          {!auditData && <p className="text-sm text-gray-400">{loading ? 'Conferindo...' : 'Não foi possível conferir agora. Tente de novo.'}</p>}
+          {(auditData?.pillars || []).map((pillar) => {
             const checks = staticPillarChecks[pillar.id] || [];
             return (
               <div
@@ -453,7 +446,7 @@ Oraculos.ts © 2026 - Todos os Direitos Reservados
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold">
-                    {pillar.latencyMs}ms
+                    {pillar.status === 'pass' ? 'OK' : 'ATENÇÃO'}
                   </span>
                 </div>
 

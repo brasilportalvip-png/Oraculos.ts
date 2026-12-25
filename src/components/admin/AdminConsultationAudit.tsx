@@ -160,8 +160,8 @@ export const AdminConsultationAudit: React.FC = () => {
       </div>
       {nextCursor && <button type="button" disabled={loading} onClick={() => void load(true)} className="w-full rounded-xl border border-purple-700 bg-purple-500/10 p-3 font-bold text-purple-100 disabled:opacity-50">Carregar atendimentos anteriores</button>}
       {selected && (
-        <div className="fixed inset-0 z-50 bg-black/85 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="audit-dialog-title">
-          <div className="max-w-3xl w-full max-h-[92vh] overflow-y-auto bg-[#100b1b] border border-amber-400/40 rounded-2xl p-5 space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/85 p-4 flex overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="audit-dialog-title">
+          <div className="max-w-3xl w-full max-h-[92vh] overflow-y-auto bg-[#100b1b] border border-amber-400/40 rounded-2xl p-5 space-y-4 m-auto">
             <div className="flex justify-between">
               <div>
                 <h3 id="audit-dialog-title" className="font-black text-amber-200">

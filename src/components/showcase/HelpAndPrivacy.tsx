@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
-import { HelpCircle, MessageSquare, Shield, Lock, FileText, CheckCircle, Send, Sparkles, AlertCircle, Download, Trash2 } from 'lucide-react';
+import { HelpCircle, MessageSquare, Shield, CheckCircle, Sparkles, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useConsultation } from '../../context/ConsultationContext';
+import { ExcluirConta } from '../ExcluirConta';
 
-export const HelpAndPrivacy: React.FC = () => {
+/** Links do tipo /ajuda-e-privacidade?assunto=livro já abrem o formulário certo. */
+const ASSUNTOS: Record<string, { categoria: string; assunto: string }> = {
+  livro: { categoria: 'book', assunto: 'Paguei o livro Zé Pelintra Carioca' },
+  denuncia: { categoria: 'report', assunto: 'Denúncia de uma resposta' },
+};
+
+export const HelpAndPrivacy: React.FC<{ secundaria?: boolean }> = ({ secundaria = false }) => {
+  const Titulo = secundaria ? 'h2' : 'h1';
+  const [ASSUNTO] = useState(() => ASSUNTOS[new URLSearchParams(window.location.search).get('assunto') || '']);
   const { user } = useAuth();
-  const { transactions } = useConsultation();
-  const [activeTab, setActiveTab] = useState<'faq' | 'support' | 'lgpd'>('faq');
+  const [activeTab, setActiveTab] = useState<'faq' | 'support' | 'lgpd'>(ASSUNTO ? 'support' : 'faq');
 
   // Support AI Assistant State
   const [userQuery, setUserQuery] = useState('');
@@ -14,22 +21,14 @@ export const HelpAndPrivacy: React.FC = () => {
   const [loadingAi, setLoadingAi] = useState(false);
 
   // Ticket Form State
-  const [ticketName, setTicketName] = useState(user?.name || '');
+  const [ticketName, setTicketName] = useState(user && user.id !== 'guest' ? user.name : '');
   const [ticketEmail, setTicketEmail] = useState(user?.email || '');
-  const [ticketSubject, setTicketSubject] = useState('');
+  const [ticketSubject, setTicketSubject] = useState(ASSUNTO?.assunto || '');
   const [ticketMessage, setTicketMessage] = useState('');
-  const [ticketCategory, setTicketCategory] = useState('general');
+  const [ticketCategory, setTicketCategory] = useState(ASSUNTO?.categoria || 'general');
   const [ticketLoading, setTicketLoading] = useState(false);
   const [ticketProtocol, setTicketProtocol] = useState<string | null>(null);
   const [ticketError, setTicketError] = useState<string | null>(null);
-
-  // LGPD Toggles
-  const [lgpdConsent, setLgpdConsent] = useState({
-    marketing: true,
-    cookies: true,
-    sessionLogs: true,
-  });
-  const [lgpdMessage, setLgpdMessage] = useState<string | null>(null);
 
   const handleAskSupportAi = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,88 +98,29 @@ export const HelpAndPrivacy: React.FC = () => {
     }
   };
 
-  const handleExportDataJson = () => {
-    const exportPayload = {
-      plataforma: 'ORACULOS.TS',
-      dataExportacao: new Date().toISOString(),
-      leiGeralProtecaoDados: 'Lei Nº 13.709/2018 (LGPD)',
-      usuario: {
-        id: user?.id || 'anonimo',
-        nome: user?.name || 'Consulente',
-        email: user?.email || 'Nao autenticado',
-        tipo: user?.role || 'visitante',
-        saldoMinutos: user?.minutesBalance || 0,
-      },
-      preferenciasLGPD: lgpdConsent,
-      historicoTransacoes: transactions.filter((t) => t.userId === user?.id),
-    };
-
-    const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `oraculos-dados-lgpd-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    setLgpdMessage('Relatório de dados pessoais exportado com sucesso no formato JSON criptograficamente seguro.');
-  };
-
-  const handleRequestAccountDeletion = async () => {
-    const confirm = window.confirm(
-      'Atenção: A exclusão da conta é definitiva e removerá todos os seus dados pessoais, históricos e acessos conforme a LGPD. Deseja continuar?'
-    );
-    if (!confirm) return;
-
-    try {
-      const res = await fetch('/api/support/ticket', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: user?.email || ticketEmail || 'anonimo@oraculos.ts',
-          name: user?.name || 'Titular LGPD',
-          subject: 'Solicitação Formal de Exclusão de Conta e Anonimização de Dados (LGPD)',
-          message: `O titular ${user?.name || 'Consulente'} (ID: ${user?.id || 'N/A'}) solicitou a exclusão e anonimização de todos os seus dados pessoais com base no Art. 18 da Lei 13.709/2018.`,
-          category: 'lgpd',
-          userId: user?.id,
-        }),
-      });
-      const data = await res.json();
-      if (data.success && data.data?.protocol) {
-        setLgpdMessage(`Solicitação de exclusão registrada sob o protocolo ${data.data.protocol}. A anonimização será processada pela equipe de DPO.`);
-      } else {
-        setLgpdMessage('Solicitação de exclusão registrada no protocolo oficial de DPO.');
-      }
-    } catch {
-      setLgpdMessage('Sua solicitação de exclusão de dados foi protocolada no sistema e será analisada pelo Encarregado de Proteção de Dados (DPO).');
-    }
-  };
-
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 gold-accent text-xs font-bold uppercase tracking-widest">
           <HelpCircle className="w-4 h-4 gold-accent" />
-          Suporte Transparente & LGPD
+          Ajuda e Privacidade
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-light text-white">Central de Ajuda & Privacidade</h1>
+        <Titulo className="font-serif text-3xl sm:text-4xl font-light text-white">Ajuda e Privacidade</Titulo>
         <p className="text-xs sm:text-sm text-gray-400 font-light">
-          Tire dúvidas frequentes, consulte nosso canal de ajuda ou gerencie suas preferências de privacidade.
+          Dúvidas, chamados para a equipe e os seus dados.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center justify-center gap-2 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-white/10 pb-3">
         <button
           onClick={() => setActiveTab('faq')}
           className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
             activeTab === 'faq' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'
           }`}
         >
-          Dúvidas Frequentes (FAQ)
+          Dúvidas
         </button>
         <button
           onClick={() => setActiveTab('support')}
@@ -188,7 +128,7 @@ export const HelpAndPrivacy: React.FC = () => {
             activeTab === 'support' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'
           }`}
         >
-          Central de Atendimento & Chamados
+          Falar com a equipe
         </button>
         <button
           onClick={() => setActiveTab('lgpd')}
@@ -196,7 +136,7 @@ export const HelpAndPrivacy: React.FC = () => {
             activeTab === 'lgpd' ? 'bg-[#d4af37] text-black shadow-md' : 'glass-card text-gray-400 hover:text-white'
           }`}
         >
-          Privacidade LGPD
+          Meus dados
         </button>
       </div>
 
@@ -204,29 +144,22 @@ export const HelpAndPrivacy: React.FC = () => {
       {activeTab === 'faq' && (
         <div className="max-w-3xl mx-auto space-y-4">
           <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-sm font-bold text-amber-300">Como funciona a tarifação das consultas?</h3>
-            <p className="text-xs text-gray-300 font-light leading-relaxed">
-              O débito ocorre minuto a minuto com base no tempo real de duração da sessão ativa. O cronômetro é visível para ambas as partes durante toda a consulta.
+            <h3 className="text-base font-bold text-amber-300">Como são cobradas as consultas?</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              Você paga só o tempo de consulta aberta. O cronômetro fica visível o tempo todo e para quando você encerra.
             </p>
           </div>
 
           <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-sm font-bold text-amber-300">Como são selecionados os nossos especialistas?</h3>
-            <p className="text-xs text-gray-300 font-light leading-relaxed">
-              Todos os nossos oraculistas passam por rigorosa avaliação de sabedoria oracular e acolhimento humano nas tradições do Tarot, Baralho Cigano, Astrologia e Búzios, garantindo uma conexão espiritual autêntica, segura e confidencial.
+            <h3 className="text-base font-bold text-amber-300">Quais as formas de pagamento disponíveis?</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
+              Pix e cartão de crédito, pelo Mercado Pago. Os minutos entram na conta assim que o pagamento é confirmado.
             </p>
           </div>
 
           <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-sm font-bold text-amber-300">Quais as formas de pagamento disponíveis?</h3>
-            <p className="text-xs text-gray-300 font-light leading-relaxed">
-              Aceitamos Pix instantâneo e cartões de crédito através do gateway seguro Mercado Pago. Os créditos de minutos são liberados imediatamente após a confirmação.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-            <h3 className="text-sm font-bold text-amber-300">Posso solicitar reembolso de minutos não utilizados?</h3>
-            <p className="text-xs text-gray-300 font-light leading-relaxed">
+            <h3 className="text-base font-bold text-amber-300">Posso solicitar reembolso de minutos não utilizados?</h3>
+            <p className="text-sm text-gray-200 leading-relaxed">
               Sim. Conforme o Código de Defesa do Consumidor (Art. 49), você tem até 7 dias para solicitar o reembolso de pacotes de minutos não consumidos através de um chamado de suporte.
             </p>
           </div>
@@ -240,10 +173,10 @@ export const HelpAndPrivacy: React.FC = () => {
           <div className="p-6 glass-card border border-white/10 rounded-2xl space-y-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 gold-accent" />
-              <h3 className="font-serif text-xl font-light text-white">Canal Rápido de Dúvidas</h3>
+              <h3 className="font-serif text-xl font-light text-white">Dúvida rápida</h3>
             </div>
-            <p className="text-xs text-gray-400 font-light">
-              Tire dúvidas instantâneas sobre recargas, minutos de consulta, salas de atendimento ou cadastro.
+            <p className="text-sm text-gray-300">
+              Resposta na hora sobre recarga, minutos, reembolso e cadastro.
             </p>
 
             <form onSubmit={handleAskSupportAi} className="space-y-3">
@@ -252,7 +185,7 @@ export const HelpAndPrivacy: React.FC = () => {
                 value={userQuery}
                 onChange={(e) => setUserQuery(e.target.value)}
                 placeholder="Ex: Como funciona a recarga de minutos via Pix?"
-                className="w-full px-4 py-2.5 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                className="w-full px-4 py-2.5 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                 required
               />
               <button
@@ -260,7 +193,7 @@ export const HelpAndPrivacy: React.FC = () => {
                 disabled={loadingAi}
                 className="w-full py-2.5 bg-[#d4af37] hover:bg-[#b8952b] text-black font-bold text-xs uppercase tracking-wider rounded-xl cursor-pointer disabled:opacity-50"
               >
-                {loadingAi ? 'Consultando Base...' : 'Perguntar ao Assistente'}
+                {loadingAi ? 'Procurando...' : 'Perguntar'}
               </button>
             </form>
 
@@ -275,23 +208,23 @@ export const HelpAndPrivacy: React.FC = () => {
           <div className="p-6 glass-card border border-white/10 rounded-2xl space-y-4">
             <div className="flex items-center gap-2">
               <MessageSquare className="w-5 h-5 gold-accent" />
-              <h3 className="font-serif text-xl font-light text-white">Abrir Chamado com a Equipe</h3>
+              <h3 className="font-serif text-xl font-light text-white">Abrir um chamado</h3>
             </div>
-            <p className="text-xs text-gray-400 font-light">
-              Precisa de suporte personalizado com nossa ouvidoria? Envie uma mensagem e receba um protocolo oficial.
+            <p className="text-sm text-gray-300">
+              Conte o que aconteceu. Você recebe um número de protocolo na hora.
             </p>
 
             {ticketProtocol ? (
               <div className="p-5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-2xl text-xs space-y-2">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-400" />
-                  <span className="font-bold text-sm">Chamado Protocolado com Sucesso!</span>
+                  <span className="font-bold text-sm">Chamado enviado</span>
                 </div>
                 <div className="p-3 bg-black/40 rounded-xl font-mono text-xs text-amber-300">
-                  Protocolo Oficial: <span className="font-bold">{ticketProtocol}</span>
+                  Protocolo: <span className="font-bold">{ticketProtocol}</span>
                 </div>
                 <p className="text-[11px] text-gray-300">
-                  Nossa equipe responderá através do e-mail informado em até 24 horas úteis.
+                  A resposta chega no e-mail informado. Guarde o número do protocolo.
                 </p>
                 <button
                   onClick={() => setTicketProtocol(null)}
@@ -317,7 +250,7 @@ export const HelpAndPrivacy: React.FC = () => {
                       value={ticketName}
                       onChange={(e) => setTicketName(e.target.value)}
                       placeholder="Nome completo"
-                      className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                       required
                     />
                   </div>
@@ -328,7 +261,7 @@ export const HelpAndPrivacy: React.FC = () => {
                       value={ticketEmail}
                       onChange={(e) => setTicketEmail(e.target.value)}
                       placeholder="seu.email@exemplo.com"
-                      className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                      className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                       required
                     />
                   </div>
@@ -339,13 +272,15 @@ export const HelpAndPrivacy: React.FC = () => {
                   <select
                     value={ticketCategory}
                     onChange={(e) => setTicketCategory(e.target.value)}
-                    className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                   >
                     <option value="general">Dúvida Geral</option>
                     <option value="billing">Pagamento & Recarga Pix</option>
-                    <option value="refund">Solicitação de Reembolso</option>
+                    <option value="refund">Reembolso</option>
                     <option value="technical">Suporte Técnico da Sala</option>
-                    <option value="lgpd">Privacidade & Dados (LGPD)</option>
+                    <option value="lgpd">Privacidade e dados</option>
+                    <option value="book">Livro digital</option>
+                    <option value="report">Denunciar uma resposta</option>
                   </select>
                 </div>
 
@@ -356,19 +291,19 @@ export const HelpAndPrivacy: React.FC = () => {
                     value={ticketSubject}
                     onChange={(e) => setTicketSubject(e.target.value)}
                     placeholder="Ex: Dúvida sobre crédito de minutos"
-                    className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    className="w-full px-3 py-2 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1 font-semibold">Descrição Detalhada</label>
+                  <label className="block text-xs text-gray-400 mb-1 font-semibold">Mensagem</label>
                   <textarea
                     rows={3}
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
-                    placeholder="Descreva detalhadamente sua solicitação..."
-                    className="w-full p-3 bg-black border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-[#d4af37]"
+                    placeholder={ASSUNTO?.categoria === 'book' ? 'Nome de quem pagou, dia e hora do pagamento e o e-mail onde quer receber o PDF.' : 'Escreva aqui.'}
+                    className="w-full p-3 bg-black border border-white/10 rounded-xl text-base text-white focus:outline-none focus:border-[#d4af37]"
                     required
                   />
                 </div>
@@ -378,7 +313,7 @@ export const HelpAndPrivacy: React.FC = () => {
                   disabled={ticketLoading}
                   className="w-full py-2.5 bg-white/10 hover:bg-[#d4af37] hover:text-black text-white font-bold text-xs uppercase tracking-wider rounded-xl cursor-pointer transition-colors disabled:opacity-50"
                 >
-                  {ticketLoading ? 'Registrando Protocolo...' : 'Enviar Chamado Oficial'}
+                  {ticketLoading ? 'Enviando...' : 'Enviar chamado'}
                 </button>
               </form>
             )}
@@ -386,69 +321,20 @@ export const HelpAndPrivacy: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: LGPD PRIVACY */}
+      {/* Privacidade: os botões que resolvem de verdade */}
       {activeTab === 'lgpd' && (
-        <div className="max-w-2xl mx-auto p-6 glass-card border border-white/10 rounded-2xl space-y-6">
-          <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-            <Shield className="w-6 h-6 gold-accent" />
+        <div className="max-w-2xl mx-auto p-5 sm:p-6 glass-card border border-white/10 rounded-2xl space-y-5">
+          <div className="flex items-start gap-3 border-b border-white/10 pb-4">
+            <Shield className="w-6 h-6 gold-accent shrink-0" />
             <div>
-              <h3 className="font-serif text-xl font-light text-white">Portal de Transparência LGPD (Lei Nº 13.709)</h3>
-              <p className="text-xs text-gray-400 font-light">
-                Controle total sobre seus dados pessoais, histórico de navegação e consentimentos.
+              <h2 className="font-serif text-xl text-white">Seus dados</h2>
+              <p className="text-sm text-gray-300">
+                Baixe uma cópia ou exclua a conta agora mesmo. O que guardamos e por quê está na{' '}
+                <a href="/privacidade" className="font-bold text-[#d4af37] underline underline-offset-4">Política de Privacidade</a>.
               </p>
             </div>
           </div>
-
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
-              <div>
-                <span className="block text-xs font-bold text-white">Comunicações e Notificações de Minutos</span>
-                <span className="text-[11px] text-gray-400">Receber avisos de recarga e confirmações de atendimento.</span>
-              </div>
-              <input
-                type="checkbox"
-                checked={lgpdConsent.marketing}
-                onChange={(e) => setLgpdConsent({ ...lgpdConsent, marketing: e.target.checked })}
-                className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-              />
-            </div>
-
-            <div className="flex items-center justify-between p-3 bg-white/5 rounded-xl">
-              <div>
-                <span className="block text-xs font-bold text-white">Logs de Auditoria Financeira</span>
-                <span className="text-[11px] text-gray-400">Armazenamento seguro de comprovantes fiscais conforme exigência legal.</span>
-              </div>
-              <input
-                type="checkbox"
-                checked={lgpdConsent.sessionLogs}
-                onChange={(e) => setLgpdConsent({ ...lgpdConsent, sessionLogs: e.target.checked })}
-                className="w-4 h-4 accent-[#d4af37] cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={handleExportDataJson}
-              className="flex-1 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl cursor-pointer inline-flex items-center justify-center gap-2"
-            >
-              <Download className="w-4 h-4 text-amber-400" />
-              Exportar Meus Dados em JSON
-            </button>
-            <button
-              onClick={handleRequestAccountDeletion}
-              className="flex-1 py-2.5 bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-bold text-xs uppercase tracking-wider rounded-xl cursor-pointer inline-flex items-center justify-center gap-2"
-            >
-              <Trash2 className="w-4 h-4 text-rose-400" />
-              Solicitar Exclusão da Conta
-            </button>
-          </div>
-
-          {lgpdMessage && (
-            <div className="p-3 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs text-center font-light">
-              ✓ {lgpdMessage}
-            </div>
-          )}
+          <ExcluirConta />
         </div>
       )}
     </div>

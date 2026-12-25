@@ -1,3 +1,4 @@
+import { jogarBuzios, semear } from '../sorteio.js';
 export interface BuziosInput {
   fullName: string;
   birthDate: string;
@@ -234,12 +235,6 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaTexto(texto: string): number {
-  return String(texto || '')
-    .split('')
-    .reduce((soma, letra) => soma + letra.charCodeAt(0), 0);
-}
-
 function detectarTema(pergunta: string): string {
   const t = normalizar(pergunta);
 
@@ -278,15 +273,10 @@ function calcularQueda(
   nome: string,
   nascimento: string,
   pergunta: string,
-  offset = 0
+  caida = 0
 ) {
-  const valor =
-    somaTexto(limparNome(nome)) +
-    somaTexto(nascimento) +
-    somaTexto(normalizar(pergunta)) +
-    offset;
-
-  return QUEDAS_BUZIOS[valor % QUEDAS_BUZIOS.length];
+  const abertos = jogarBuzios(semear(limparNome(nome), nascimento, normalizar(pergunta)), caida);
+  return QUEDAS_BUZIOS.find((q) => q.queda === abertos)!;
 }
 
 export function buildBuziosSupremo(input: BuziosInput) {
@@ -297,8 +287,8 @@ export function buildBuziosSupremo(input: BuziosInput) {
   const tema = detectarTema(pergunta);
 
   const principal = calcularQueda(nome, nascimento, pergunta, 0);
-  const complementar = calcularQueda(nome, nascimento, pergunta, 7);
-  const alerta = calcularQueda(nome, nascimento, pergunta, 13);
+  const complementar = calcularQueda(nome, nascimento, pergunta, 1);
+  const alerta = calcularQueda(nome, nascimento, pergunta, 2);
 
  
 

@@ -1,3 +1,4 @@
+import { numeroDaCasa, semear, sortearIndice } from '../sorteio.js';
 export interface RunasInput {
   fullName: string;
   birthDate: string;
@@ -1124,24 +1125,11 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaTexto(texto: string): number {
-  return Array.from(String(texto || '')).reduce(
-    (total, caractere, indice) =>
-      total + caractere.charCodeAt(0) * (indice + 1),
-    0
-  );
-}
-
 function gerarSemente(input: RunasInput): number {
-  const nome = limparNome(input.fullName);
-  const nascimento = String(input.birthDate || '').replace(/\D/g, '');
-  const pergunta = normalizar(input.question || '');
-
-  return (
-    somaTexto(nome) * 3 +
-    somaTexto(nascimento) * 5 +
-    somaTexto(pergunta) * 11 +
-    nome.length * 17
+  return semear(
+    limparNome(input.fullName),
+    String(input.birthDate || '').replace(/\D/g, ''),
+    normalizar(input.question || '')
   );
 }
 
@@ -1255,20 +1243,7 @@ function selecionarRuna(
   deslocamento: number,
   usadas: Set<number>
 ): Runa {
-  let indice =
-    Math.abs(
-      semente +
-        deslocamento * deslocamento * 7 +
-        deslocamento * 19
-    ) % RUNAS.length;
-
-  while (usadas.has(indice)) {
-    indice = (indice + 1) % RUNAS.length;
-  }
-
-  usadas.add(indice);
-
-  return RUNAS[indice];
+  return RUNAS[sortearIndice(semente, deslocamento, RUNAS.length, usadas)];
 }
 
 function calcularInvertida(
@@ -1292,7 +1267,7 @@ function calcularInvertida(
     return false;
   }
 
-  return Math.abs(semente + deslocamento * 31) % 2 === 1;
+  return numeroDaCasa(semente, deslocamento + 1000) % 2 === 1;
 }
 
 function interpretarPorTema(

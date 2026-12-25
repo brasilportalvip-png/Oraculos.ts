@@ -6,7 +6,7 @@ describe('Painel profissional responsivo', () => {
     const header = readFileSync('src/components/Header.tsx', 'utf8');
     expect(header).toContain('aria-label="Abrir painel profissional"');
     expect(header).toContain('fixed z-50 left-0 right-0');
-    expect(header).toContain('bottom-0');
+    expect(header).toContain('h-[calc(100dvh-4rem)]');
     expect(header).toContain('overflow-y-auto overscroll-contain');
   });
 

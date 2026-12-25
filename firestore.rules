@@ -320,6 +320,17 @@ service cloud.firestore {
     }
 
     // ==========================================
+    // CÉREBRO (LIVRO DA CASA): SÓ O SERVIDOR LÊ E GRAVA
+    // ==========================================
+    match /rag_books/{docId} { allow read, write: if false; }
+    match /rag_chunks/{docId} { allow read, write: if false; }
+    match /rag_packs/{docId} { allow read, write: if false; }
+    match /rag_vecs/{docId} { allow read, write: if false; }
+    match /rag_full/{docId} { allow read, write: if false; }
+    match /rag_terms/{docId} { allow read, write: if false; }
+    match /rag_meta/{docId} { allow read, write: if false; }
+
+    // ==========================================
     // DEFAULT DENY
     // ==========================================
     match /{document=**} {

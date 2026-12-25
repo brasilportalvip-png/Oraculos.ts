@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { FaixaDoLivro } from '../BookOffer';
 import {
   Search,
   Sparkles,
@@ -6,8 +7,6 @@ import {
   SlidersHorizontal,
   Heart,
   X,
-  Star,
-  Award,
   DollarSign,
   Compass,
   CheckCircle2,
@@ -22,6 +21,8 @@ import { ORACLE_CATEGORIES } from '../../data/oracleConfig';
 import { normalizarOracleProfileId } from '../../oracle-engine';
 
 interface Props {
+  /** Página /especialistas: só a lista, sem a capa. */
+  soLista?: boolean;
   selectedOracleCategory?: string | null;
   onSelectOracleCategory?: (category: string | null) => void;
   onSelectConsultant: (consultant: Consultant) => void;
@@ -30,7 +31,6 @@ interface Props {
 
 type PriceRange = 'all' | 'under_35' | '35_to_45' | 'above_45';
 type ThemeFocus = 'all' | 'amor' | 'carreira' | 'espiritualidade' | 'familia';
-type ExperienceLevel = 'all' | '5' | '10' | '15';
 
 const THEME_KEYWORDS: Record<Exclude<ThemeFocus, 'all'>, string[]> = {
   amor: ['amor', 'afetiv', 'casal', 'relacionamento', 'sinastria', 'coração', 'paixão'],
@@ -40,6 +40,7 @@ const THEME_KEYWORDS: Record<Exclude<ThemeFocus, 'all'>, string[]> = {
 };
 
 export const ConsultantShowcase: React.FC<Props> = ({
+  soLista = false,
   selectedOracleCategory,
   onSelectOracleCategory,
   onSelectConsultant,
@@ -53,13 +54,11 @@ export const ConsultantShowcase: React.FC<Props> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedOracle, setSelectedOracle] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'online' | 'favorites'>('all');
-  const [sortBy, setSortBy] = useState<'rating' | 'price_asc' | 'consultations' | 'experience'>('rating');
+  const [sortBy, setSortBy] = useState<'padrao' | 'price_asc'>('padrao');
 
   // Advanced Filters
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const [priceRange, setPriceRange] = useState<PriceRange>('all');
-  const [minRating, setMinRating] = useState<number>(0);
-  const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>('all');
   const [themeFocus, setThemeFocus] = useState<ThemeFocus>('all');
 
   useEffect(() => {
@@ -80,20 +79,16 @@ export const ConsultantShowcase: React.FC<Props> = ({
     handleOracleChange('all');
     setStatusFilter('all');
     setPriceRange('all');
-    setMinRating(0);
-    setExperienceLevel('all');
     setThemeFocus('all');
-    setSortBy('rating');
+    setSortBy('padrao');
   };
 
   const activeAdvancedCount = useMemo(() => {
     let count = 0;
     if (priceRange !== 'all') count++;
-    if (minRating > 0) count++;
-    if (experienceLevel !== 'all') count++;
     if (themeFocus !== 'all') count++;
     return count;
-  }, [priceRange, minRating, experienceLevel, themeFocus]);
+  }, [priceRange, themeFocus]);
 
   const hasAnyActiveFilter = useMemo(() => {
     return (
@@ -147,20 +142,6 @@ export const ConsultantShowcase: React.FC<Props> = ({
           matchesPrice = c.pricePerMinute > 4.50;
         }
 
-        // Minimum Rating filter
-        const matchesRating = minRating === 0 || c.rating >= minRating;
-
-        // Experience Level filter
-        let matchesExperience = true;
-        const years = c.experienceYears || 0;
-        if (experienceLevel === '5') {
-          matchesExperience = years >= 5;
-        } else if (experienceLevel === '10') {
-          matchesExperience = years >= 10;
-        } else if (experienceLevel === '15') {
-          matchesExperience = years >= 15;
-        }
-
         // Theme Focus filter
         let matchesTheme = true;
         if (themeFocus !== 'all') {
@@ -174,16 +155,11 @@ export const ConsultantShowcase: React.FC<Props> = ({
           matchesOracle &&
           matchesStatus &&
           matchesPrice &&
-          matchesRating &&
-          matchesExperience &&
           matchesTheme
         );
       })
       .sort((a, b) => {
-        if (sortBy === 'rating') return b.rating - a.rating;
         if (sortBy === 'price_asc') return a.pricePerMinute - b.pricePerMinute;
-        if (sortBy === 'consultations') return b.totalConsultations - a.totalConsultations;
-        if (sortBy === 'experience') return (b.experienceYears || 0) - (a.experienceYears || 0);
         return 0;
       });
   }, [
@@ -192,8 +168,6 @@ export const ConsultantShowcase: React.FC<Props> = ({
     selectedOracle,
     statusFilter,
     priceRange,
-    minRating,
-    experienceLevel,
     themeFocus,
     sortBy,
     favoriteIds,
@@ -201,10 +175,14 @@ export const ConsultantShowcase: React.FC<Props> = ({
 
   return (
     <div className="space-y-8 pb-12" id="consultant-showcase-section">
+      {soLista ? (
+        <h1 className="text-center font-serif text-3xl sm:text-4xl font-light text-white">Oraculistas online</h1>
+      ) : (
+      <>
       {/* Topo: somente o logo em destaque; logo abaixo vêm os oraculistas */}
       <section aria-labelledby="hero-titulo" className="flex flex-col items-center justify-center pt-2 sm:pt-4">
         <h1 id="hero-titulo" className="sr-only">
-          Consulta de Tarot Online ao Vivo com os melhores oraculistas do Brasil — ORACULOS.TS
+          Consulta de Tarot Online e Oráculos na Hora — ORACULOS.TS
         </h1>
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
@@ -226,6 +204,10 @@ export const ConsultantShowcase: React.FC<Props> = ({
           />
         </motion.div>
       </section>
+
+      <FaixaDoLivro />
+      </>
+      )}
 
       {/* Advanced Filter & Search Hub */}
       <div className="space-y-4" id="advanced-search-hub">
@@ -322,10 +304,8 @@ export const ConsultantShowcase: React.FC<Props> = ({
               onChange={(e) => setSortBy(e.target.value as any)}
               className="w-full sm:w-auto px-3.5 py-3 glass-card border border-white/10 rounded-xl text-xs text-gray-200 focus:outline-none focus:border-[#d4af37] bg-[#050508] cursor-pointer"
             >
-              <option value="rating">Maior Avaliação</option>
-              <option value="price_asc">Menor Preço/Minuto</option>
-              <option value="consultations">Mais Atendimentos</option>
-              <option value="experience">Mais Experiência</option>
+              <option value="padrao">Ordem da casa</option>
+              <option value="price_asc">Menor preço por minuto</option>
             </select>
           </div>
         </div>
@@ -379,8 +359,6 @@ export const ConsultantShowcase: React.FC<Props> = ({
                   type="button"
                   onClick={() => {
                     setPriceRange('all');
-                    setMinRating(0);
-                    setExperienceLevel('all');
                     setThemeFocus('all');
                   }}
                   className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-1 font-medium cursor-pointer"
@@ -411,50 +389,6 @@ export const ConsultantShowcase: React.FC<Props> = ({
                   <option value="under_35">Até R$ 3,50/min</option>
                   <option value="35_to_45">R$ 3,51 a R$ 4,50/min</option>
                   <option value="above_45">Acima de R$ 4,50/min</option>
-                </select>
-              </div>
-
-              {/* Filter: Avaliação Mínima */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="filter-rating-select"
-                  className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5"
-                >
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                  Avaliação Mínima
-                </label>
-                <select
-                  id="filter-rating-select"
-                  value={minRating}
-                  onChange={(e) => setMinRating(Number(e.target.value))}
-                  className="w-full px-3 py-2.5 rounded-xl glass-card border border-white/10 text-xs text-white bg-[#050508] focus:border-[#d4af37] focus:outline-none"
-                >
-                  <option value={0}>Qualquer avaliação</option>
-                  <option value={4.5}>★ 4.5 ou superior</option>
-                  <option value={4.8}>★ 4.8 ou superior</option>
-                  <option value={4.9}>★ 4.9 ou superior</option>
-                </select>
-              </div>
-
-              {/* Filter: Experiência Mínima */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="filter-experience-select"
-                  className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5"
-                >
-                  <Award className="w-3.5 h-3.5 text-blue-400" />
-                  Tempo de Prática
-                </label>
-                <select
-                  id="filter-experience-select"
-                  value={experienceLevel}
-                  onChange={(e) => setExperienceLevel(e.target.value as ExperienceLevel)}
-                  className="w-full px-3 py-2.5 rounded-xl glass-card border border-white/10 text-xs text-white bg-[#050508] focus:border-[#d4af37] focus:outline-none"
-                >
-                  <option value="all">Qualquer experiência</option>
-                  <option value="5">5+ anos de tradição</option>
-                  <option value="10">10+ anos de tradição</option>
-                  <option value="15">15+ anos de maestria</option>
                 </select>
               </div>
 
@@ -550,32 +484,6 @@ export const ConsultantShowcase: React.FC<Props> = ({
               </span>
             )}
 
-            {minRating > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
-                <span>Avaliação: ★ {minRating}+</span>
-                <button
-                  type="button"
-                  onClick={() => setMinRating(0)}
-                  className="hover:text-white cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            )}
-
-            {experienceLevel !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300">
-                <span>Experiência: {experienceLevel}+ anos</span>
-                <button
-                  type="button"
-                  onClick={() => setExperienceLevel('all')}
-                  className="hover:text-white cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            )}
-
             {themeFocus !== 'all' && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300">
                 <span>Tema: {themeFocus}</span>
@@ -605,7 +513,7 @@ export const ConsultantShowcase: React.FC<Props> = ({
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             <span>
               Mostrando <strong className="text-white">{filteredConsultants.length}</strong> de{' '}
-              <strong className="text-white">{consultants.length}</strong> oraculistas credenciados
+              <strong className="text-white">{consultants.length}</strong> oraculistas
             </span>
           </div>
 

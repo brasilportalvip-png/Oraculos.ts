@@ -1,3 +1,4 @@
+import { dec } from '../../utils/numeros';
 import React, { useEffect, useState } from 'react';
 import { Banknote, CheckCircle2, XCircle, RefreshCw, Save } from 'lucide-react';
 import type { CandidateApplication, Consultant } from '../../types';
@@ -6,20 +7,7 @@ import { handleAvatarError, getSafeConsultantAvatar, getGenderAwareAvatarFallbac
 
 export const AdminWorkforcePanel: React.FC<{ consultants: Consultant[] }> = ({ consultants }) => {
   const [applications, setApplications] = useState<CandidateApplication[]>([]);
-  const [prices, setPrices] = useState<Record<string, string>>(() => {
-    try {
-      const stored = localStorage.getItem('oraculos_consultant_prices');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        const result: Record<string, string> = {};
-        for (const [k, v] of Object.entries(parsed)) {
-          result[k] = Number(v).toFixed(2);
-        }
-        return result;
-      }
-    } catch {}
-    return {};
-  });
+  const [prices, setPrices] = useState<Record<string, string>>({});
   const [message, setMessage] = useState('');
   const [videoPrices, setVideoPrices] = useState<Record<string, string>>({});
   const [videoEnabled, setVideoEnabled] = useState<Record<string, boolean>>({});
@@ -52,15 +40,6 @@ export const AdminWorkforcePanel: React.FC<{ consultants: Consultant[] }> = ({ c
 
   const decide = async (application: CandidateApplication, status: 'approved' | 'rejected') => {
     const pricePerMinute = Number(prices[application.id] || 3.5);
-    // Persist price override
-    if (status === 'approved') {
-      try {
-        const stored = localStorage.getItem('oraculos_consultant_prices');
-        const currentOverrides = stored ? JSON.parse(stored) : {};
-        currentOverrides[application.id] = pricePerMinute;
-        localStorage.setItem('oraculos_consultant_prices', JSON.stringify(currentOverrides));
-      } catch {}
-    }
     const response = await authorizedFetch(`/api/admin/workforce-applications/${application.id}`, {
       method: 'PATCH', body: JSON.stringify({ status, pricePerMinute }),
     });
@@ -80,34 +59,19 @@ export const AdminWorkforcePanel: React.FC<{ consultants: Consultant[] }> = ({ c
       return;
     }
 
-    // 1. Immediately persist to localStorage for instant UI reactivity across the entire platform
-    try {
-      const stored = localStorage.getItem('oraculos_consultant_prices');
-      const currentOverrides = stored ? JSON.parse(stored) : {};
-      currentOverrides[consultant.id] = pricePerMinute;
-      localStorage.setItem('oraculos_consultant_prices', JSON.stringify(currentOverrides));
-    } catch {}
-
-    setPrices((prev) => ({ ...prev, [consultant.id]: pricePerMinute.toFixed(2) }));
-    setMessage(`Valor de ${consultant.name} atualizado para R$ ${pricePerMinute.toFixed(2)}.`);
-
-    // 2. Dispatch event to update ConsultationContext immediately
-    window.dispatchEvent(new Event('oraculos:consultants-updated'));
-
-    // 3. Persist to server
+    // Só diz que salvou depois que o servidor gravou: é o preço dele que vale na consulta
     try {
       const response = await authorizedFetch(`/api/admin/consultants/${consultant.id}/pricing`, {
         method: 'PATCH',
         body: JSON.stringify({ pricePerMinute, videoPricePerMinute, videoEnabled: videoEnabled[consultant.id] ?? consultant.videoEnabled ?? false, active: true }),
       });
       const body = await response.json().catch(() => ({}));
-      if (response.ok) {
-        setMessage(`Valor de ${consultant.name} salvo com sucesso: R$ ${pricePerMinute.toFixed(2)}/min`);
-      } else if (body.error?.message) {
-        console.warn('Aviso ao sincronizar valor com o servidor:', body.error.message);
-      }
+      if (!response.ok || !body.success) throw new Error(body.error?.message || 'O servidor não salvou o preço.');
+      setPrices((prev) => ({ ...prev, [consultant.id]: pricePerMinute.toFixed(2) }));
+      setMessage(`Valor de ${consultant.name} salvo: ${dec(pricePerMinute)} min do saldo por minuto.`);
+      window.dispatchEvent(new Event('oraculos:consultants-updated'));
     } catch (err) {
-      console.warn('Preço salvo com persistência local ativa:', err);
+      setMessage(`Valor de ${consultant.name} NÃO salvo. ${err instanceof Error ? err.message : 'Tente de novo.'}`);
     }
   };
 

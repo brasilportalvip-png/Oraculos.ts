@@ -5,6 +5,7 @@ export const SITE_ORIGIN = 'https://oraculos-ts.vercel.app';
 export type PublicView =
   | 'showcase'
   | 'oracles'
+  | 'specialists'
   | 'oracleDetail'
   | 'specialistDetail'
   | 'blog'
@@ -39,6 +40,7 @@ export const ORACLE_SLUG_BY_TYPE: Record<OracleType, string> = {
   iching: 'i-ching',
   cristais: 'cristais',
   mesaradionica: 'mesa-radionica',
+  saocipriano: 'sao-cipriano',
 };
 
 const ORACLE_TYPE_BY_SLUG: Record<string, OracleType> = {
@@ -55,12 +57,15 @@ const ORACLE_TYPE_BY_SLUG: Record<string, OracleType> = {
   cristais: 'cristais',
   'mesa-radionica': 'mesaradionica',
   mesaradionica: 'mesaradionica',
+  'sao-cipriano': 'saocipriano',
+  saocipriano: 'saocipriano',
+  cipriano: 'saocipriano',
 };
 
 const STATIC_NAVIGATION: Record<string, NavigationTarget> = {
   showcase: { path: '/', route: { view: 'showcase' } },
   oracles: { path: '/oraculos', route: { view: 'oracles' } },
-  especialistas: { path: '/especialistas', route: { view: 'oracles' } },
+  especialistas: { path: '/especialistas', route: { view: 'specialists' } },
   blog: { path: '/blog', route: { view: 'blog' } },
   howItWorks: { path: '/como-funciona', route: { view: 'howItWorks' } },
   helpAndPrivacy: { path: '/ajuda-e-privacidade', route: { view: 'helpAndPrivacy' } },
@@ -72,7 +77,7 @@ const STATIC_NAVIGATION: Record<string, NavigationTarget> = {
   adminDashboard: { path: '/admin', route: { view: 'adminDashboard' } },
 };
 
-const LEGAL_DOCUMENTS = new Set(['termos', 'privacidade', 'cookies', 'reembolso']);
+const LEGAL_DOCUMENTS = new Set(['termos', 'privacidade', 'cookies', 'reembolso', 'excluir-conta']);
 
 function normalizeSegment(value: string): string {
   try {
@@ -97,6 +102,8 @@ export function canonicalPathForRoute(route: ParsedRoute): string {
       return '/';
     case 'oracles':
       return '/oraculos';
+    case 'specialists':
+      return '/especialistas';
     case 'oracleDetail':
       return route.param ? `/oraculos/${route.param}` : '/oraculos';
     case 'specialistDetail':
@@ -140,7 +147,7 @@ export function parseRouteLocation(pathname: string, hash = ''): ParsedRoute {
       ? { view: 'specialistDetail', param: consultantId }
       : { view: 'notFound' };
   }
-  if (rawPath === '/especialistas') return { view: 'oracles' };
+  if (rawPath === '/especialistas') return { view: 'specialists' };
 
   if (rawPath.startsWith('/blog/') || rawPath.startsWith('/artigos/')) {
     const prefix = rawPath.startsWith('/blog/') ? '/blog/' : '/artigos/';
@@ -159,6 +166,7 @@ export function parseRouteLocation(pathname: string, hash = ''): ParsedRoute {
   if (rawPath === '/reembolso' || rawPath === '/estorno' || normalizedHash === 'reembolso' || normalizedHash === 'estorno') {
     return { view: 'legal', param: 'reembolso' };
   }
+  if (rawPath === '/excluir-conta' || rawPath === '/conta/excluir') return { view: 'legal', param: 'excluir-conta' };
 
   if (rawPath === '/como-funciona' || normalizedHash === 'como-funciona' || normalizedHash === 'howitworks') {
     return { view: 'howItWorks' };
@@ -176,7 +184,7 @@ export function parseRouteLocation(pathname: string, hash = ''): ParsedRoute {
   if (rawPath === '/trabalhe-conosco') return { view: 'workWithUs' };
   if (rawPath === '/painel' || rawPath === '/carteira' || normalizedHash === 'clientdashboard') return { view: 'clientDashboard' };
   if (rawPath === '/admin' || normalizedHash === 'admindashboard') return { view: 'adminDashboard' };
-  if (rawPath === '/' && (!normalizedHash || normalizedHash === 'showcase')) return { view: 'showcase' };
+  if (rawPath === '/' && (!normalizedHash || normalizedHash === 'showcase' || normalizedHash === 'livro')) return { view: 'showcase' };
 
   return { view: 'notFound' };
 }

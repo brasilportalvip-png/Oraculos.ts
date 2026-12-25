@@ -2,138 +2,188 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://oraculos-ts.vercel.app/blog</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://oraculos-ts.vercel.app/blog/vou-conseguir-o-emprego-tarot</loc>
-    <lastmod>2026-10-31</lastmod>
+    <loc>https://oraculos-ts.vercel.app/blog/significado-das-runas</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-arcanos.svg</image:loc>
-      <image:title>Vou Conseguir o Emprego? Consulta de Tarot para Entrevista e Vaga</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/significado-das-runas.jpg</image:loc>
+      <image:title>Pedras com runas nórdicas entalhadas sobre pano escuro</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/blog/significado-dos-odus-jogo-de-buzios</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/blog/significado-dos-odus-jogo-de-buzios.jpg</image:loc>
+      <image:title>Dezesseis búzios abertos e fechados sobre a peneira do jogo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/blog/oracao-de-sao-cipriano</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/blog/oracao-de-sao-cipriano.jpg</image:loc>
+      <image:title>Vela vermelha acesa ao lado da cruz e do livro aberto de São Cipriano</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/blog/cartas-de-sao-cipriano-significado</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/blog/cartas-de-sao-cipriano-significado.jpg</image:loc>
+      <image:title>Quatro cartas do baralho em cruz sobre a mesa de São Cipriano</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/blog/quem-foi-sao-cipriano</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/blog/quem-foi-sao-cipriano.jpg</image:loc>
+      <image:title>São Cipriano encapuzado diante da cruz, do livro e das velas vermelhas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://oraculos-ts.vercel.app/blog/vou-conseguir-o-emprego-tarot</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://oraculos-ts.vercel.app/blog/vou-conseguir-o-emprego-tarot.jpg</image:loc>
+      <image:title>Tarot para entrevista de emprego com o Três de Ouros</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/numerologia-do-nome-como-calcular</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/default-spiritual.svg</image:loc>
-      <image:title>Numerologia do Nome: Como Calcular e o Que Seu Número Revela</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/numerologia-do-nome-como-calcular.jpg</image:loc>
+      <image:title>Tabela pitagórica para calcular a numerologia do nome</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/como-descobrir-meu-orixa</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/jogo-buzios.svg</image:loc>
-      <image:title>Como Descobrir Meu Orixá: Jogo de Búzios e Sinais da Sua Cabeça</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/como-descobrir-meu-orixa.jpg</image:loc>
+      <image:title>Jogo de búzios na peneira para descobrir o Orixá de cabeça</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/ele-vai-voltar-tarot-do-amor</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-arcanos.svg</image:loc>
-      <image:title>Ele Vai Voltar? O Que o Tarot do Amor Revela Sobre a Volta</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/ele-vai-voltar-tarot-do-amor.jpg</image:loc>
+      <image:title>Cartas de tarot do amor com o Seis de Copas e o Julgamento</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/significado-das-cartas-do-baralho-cigano</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/baralho-cigano.svg</image:loc>
-      <image:title>Significado das Cartas do Baralho Cigano: As 36 Cartas Explicadas</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/significado-das-cartas-do-baralho-cigano.jpg</image:loc>
+      <image:title>As 36 cartas do baralho cigano Lenormand dispostas em mandala</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/tarot-sim-ou-nao</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-arcanos.svg</image:loc>
-      <image:title>Tarot Sim ou Não: Como Funciona e Quais Cartas Dizem Sim</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-sim-ou-nao.jpg</image:loc>
+      <image:title>Cartas de tarot sobre a mesa respondendo sim ou não</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/portal-do-tarot-2026</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-arcanos.svg</image:loc>
-      <image:title>O Portal do Tarot em 2026: Como as Cartas Revelam os Próximos Passos da Sua Vida</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/portal-do-tarot-2026.jpg</image:loc>
+      <image:title>Três arcanos do tarot abertos sobre a mesa à luz de velas</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/baralho-cigano-vs-tarot</loc>
-    <lastmod>2026-09-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/baralho-cigano.svg</image:loc>
-      <image:title>Baralho Cigano x Tarot Tradicional: Qual é o Mais Indicado Para o Seu Momento?</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/baralho-cigano-vs-tarot.jpg</image:loc>
+      <image:title>Cartas do baralho cigano ao lado de cartas de tarot</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/mesa-radionica-quantica</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/mesa-radionica.svg</image:loc>
-      <image:title>Mesa Radiônica Quântica: Como Funciona a Limpeza e Harmonização Energética</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/mesa-radionica-quantica.jpg</image:loc>
+      <image:title>Pêndulo de cristal sobre um gráfico circular de radiestesia</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/jogo-de-buzios-online-sagrado</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/jogo-buzios.svg</image:loc>
-      <image:title>Jogo de Búzios Online: A Sabedoria dos Orixás e Odus para Orientação Espiritual</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/jogo-de-buzios-online-sagrado.jpg</image:loc>
+      <image:title>Búzios caídos sobre a peneira cercada de fios de contas</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/tarot-do-amor-como-funciona</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-arcanos.svg</image:loc>
-      <image:title>Tarot do Amor: Como as Cartas Revelam Sentimentos Ocultos e Compatibilidade</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/tarot-do-amor-como-funciona.jpg</image:loc>
+      <image:title>Cartas de copas do tarot com vela e pétalas de rosa vermelha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/limpeza-espiritual-e-blindagem-aurica</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/limpeza-espiritual.svg</image:loc>
-      <image:title>Limpeza Espiritual e Blindagem Áurica: Afaste Inveja e Cargas Negativas</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/limpeza-espiritual-e-blindagem-aurica.jpg</image:loc>
+      <image:title>Ervas de arruda e alecrim com vela branca para banho de descarrego</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://oraculos-ts.vercel.app/blog/mapa-astral-e-transitos-2026</loc>
-    <lastmod>2026-08-30</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://oraculos-ts.vercel.app/blog/astrologia-mapa.svg</image:loc>
-      <image:title>Mapa Astral e Trânsitos de 2026: Entenda os Planetas que Regem o Seu Ano</image:title>
+      <image:loc>https://oraculos-ts.vercel.app/blog/mapa-astral-e-transitos-2026.jpg</image:loc>
+      <image:title>Roda do zodíaco com os doze signos em dourado sobre céu noturno</image:title>
     </image:image>
   </url>
 </urlset>

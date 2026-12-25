@@ -48,7 +48,7 @@ export const RegisterModal: React.FC<
     email: '',
     password: '',
     birthDate: '',
-    birthTime: '12:00',
+    birthTime: '',
     doesNotKnowBirthTime: false,
     termsAccepted: false,
     privacyAccepted: false,
@@ -210,8 +210,8 @@ const [resetMessage, setResetMessage] =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-purple-500/30 p-6 text-white shadow-2xl my-8">
+    <div className="fixed inset-0 z-50 flex bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
+      <div className="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-purple-500/30 p-6 text-white shadow-2xl m-auto">
         <button
           type="button"
           onClick={onClose}
@@ -548,10 +548,7 @@ const [resetMessage, setResetMessage] =
                         ...formData,
                         doesNotKnowBirthTime:
                           event.target.checked,
-                        birthTime:
-                          event.target.checked
-                            ? ''
-                            : '12:00',
+                        birthTime: '',
                       })
                     }
                   />
@@ -575,7 +572,7 @@ const [resetMessage, setResetMessage] =
                       }
                     />
 
-                    Aceito os Termos de Uso.
+                    <span>Tenho 18 anos ou mais e aceito os <a href="/termos" target="_blank" rel="noopener" className="underline text-purple-200">Termos de Uso</a>.</span>
                   </label>
 
                   <label className="flex items-start gap-2">
@@ -593,7 +590,7 @@ const [resetMessage, setResetMessage] =
                       }
                     />
 
-                    Aceito a Política de Privacidade.
+                    <span>Aceito a <a href="/privacidade" target="_blank" rel="noopener" className="underline text-purple-200">Política de Privacidade</a>.</span>
                   </label>
 
                   <label className="flex items-start gap-2 text-amber-200">

@@ -166,53 +166,6 @@ describe('TESTE AVANÇADO DE USUÁRIO: BUSCA AVANÇADA, FILTROS E ORDENAÇÃO NO
     });
   });
 
-  it('5. Usuário filtra por avaliação mínima (★ 4.8+) nos filtros avançados', () => {
-    render(
-      <ConsultantShowcase
-        onSelectConsultant={vi.fn()}
-        onStartConsultation={vi.fn()}
-      />
-    );
-
-    // Open advanced drawer
-    const toggleBtn = screen.getByRole('button', { name: /Filtros Avançados/i });
-    fireEvent.click(toggleBtn);
-
-    // Select rating >= 4.8
-    const ratingSelect = screen.getByLabelText(/Avaliação Mínima/i);
-    fireEvent.change(ratingSelect, { target: { value: '4.8' } });
-
-    const filteredCards = screen.getAllByTestId(/^consultant-card-/);
-    expect(filteredCards.length).toBeGreaterThan(0);
-    filteredCards.forEach((card) => {
-      const rating = Number(card.getAttribute('data-rating'));
-      expect(rating).toBeGreaterThanOrEqual(4.8);
-    });
-  });
-
-  it('6. Usuário filtra por experiência de prática (10+ anos)', () => {
-    render(
-      <ConsultantShowcase
-        onSelectConsultant={vi.fn()}
-        onStartConsultation={vi.fn()}
-      />
-    );
-
-    // Open advanced drawer
-    fireEvent.click(screen.getByRole('button', { name: /Filtros Avançados/i }));
-
-    // Select 10+ years
-    const expSelect = screen.getByLabelText(/Tempo de Prática/i);
-    fireEvent.change(expSelect, { target: { value: '10' } });
-
-    const filteredCards = screen.getAllByTestId(/^consultant-card-/);
-    expect(filteredCards.length).toBeGreaterThan(0);
-    filteredCards.forEach((card) => {
-      const exp = Number(card.getAttribute('data-experience'));
-      expect(exp).toBeGreaterThanOrEqual(10);
-    });
-  });
-
   it('7. Usuário filtra por tema de consulta (ex: Amor & Relacionamentos)', () => {
     render(
       <ConsultantShowcase
@@ -232,7 +185,7 @@ describe('TESTE AVANÇADO DE USUÁRIO: BUSCA AVANÇADA, FILTROS E ORDENAÇÃO NO
     expect(filteredCards.length).toBeGreaterThan(0);
   });
 
-  it('8. Usuário ordena a lista: Menor Preço e Maior Avaliação', () => {
+  it('8. Usuário ordena a lista: Menor Preço', () => {
     render(
       <ConsultantShowcase
         onSelectConsultant={vi.fn()}
@@ -248,14 +201,6 @@ describe('TESTE AVANÇADO DE USUÁRIO: BUSCA AVANÇADA, FILTROS E ORDENAÇÃO NO
     const prices = priceSortedCards.map((c) => Number(c.getAttribute('data-price')));
     for (let i = 0; i < prices.length - 1; i++) {
       expect(prices[i]).toBeLessThanOrEqual(prices[i + 1]);
-    }
-
-    // Sort by rating desc
-    fireEvent.change(sortSelect, { target: { value: 'rating' } });
-    const ratingSortedCards = screen.getAllByTestId(/^consultant-card-/);
-    const ratings = ratingSortedCards.map((c) => Number(c.getAttribute('data-rating')));
-    for (let i = 0; i < ratings.length - 1; i++) {
-      expect(ratings[i]).toBeGreaterThanOrEqual(ratings[i + 1]);
     }
   });
 

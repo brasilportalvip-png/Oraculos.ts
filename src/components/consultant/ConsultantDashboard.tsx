@@ -1,3 +1,4 @@
+import { dec } from '../../utils/numeros';
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, BellRing, Check, Clock, MessageSquare, RefreshCw, Send, Star, Volume2, Wallet, Wifi, X } from 'lucide-react';
 import { auth } from '../../firebase';
@@ -224,7 +225,7 @@ export const ConsultantDashboard: React.FC = () => {
         </div>
       </header>
       {message && <p role="status" className="p-3 bg-amber-500/10 text-amber-200 rounded-xl text-sm">{message}</p>}
-      <section className="p-4 rounded-2xl bg-[#150F26] border border-purple-900/40 flex flex-wrap items-center justify-between gap-3"><div><strong className="text-white">Atendimento por vídeo</strong><p className="text-xs text-purple-200">Valor definido pelo administrador: {Number(profile.videoPricePerMinute || profile.pricePerMinute).toFixed(2)} min/min</p></div><button onClick={() => void toggleVideoAvailability()} className={`px-4 py-2 rounded-xl font-black ${profile.videoEnabled ? 'bg-emerald-500 text-black' : 'bg-white/10 text-slate-300'}`}>{profile.videoEnabled ? 'Vídeo disponível' : 'Ativar vídeo'}</button></section>
+      <section className="p-4 rounded-2xl bg-[#150F26] border border-purple-900/40 flex flex-wrap items-center justify-between gap-3"><div><strong className="text-white">Atendimento por vídeo</strong><p className="text-xs text-purple-200">Valor definido pelo administrador: {dec(Number(profile.videoPricePerMinute || profile.pricePerMinute))} min/min</p></div><button onClick={() => void toggleVideoAvailability()} className={`px-4 py-2 rounded-xl font-black ${profile.videoEnabled ? 'bg-emerald-500 text-black' : 'bg-white/10 text-slate-300'}`}>{profile.videoEnabled ? 'Vídeo disponível' : 'Ativar vídeo'}</button></section>
       <section className={`p-4 sm:p-6 rounded-2xl border space-y-4 ${pendingSessions.length ? 'bg-amber-500/15 border-amber-300 animate-pulse' : 'bg-[#150F26] border-purple-900/40'}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-black text-amber-200 flex items-center gap-2">{pendingSessions.length ? <BellRing className="w-6 h-6" /> : <Bell className="w-5 h-5" />} Chamadas aguardando</h2>
@@ -236,7 +237,7 @@ export const ConsultantDashboard: React.FC = () => {
         </div>
         {pendingSessions.length === 0 ? <p className="text-sm text-slate-400">Nenhuma solicitação neste momento.</p> : pendingSessions.map((session) => (
           <article key={session.id} className="p-5 rounded-2xl bg-black/40 border border-amber-300/50 space-y-3">
-            <div><p className="text-xl font-black text-white">Novo atendimento por {session.mode === 'video' ? 'vídeo' : 'chat'}</p><p className="text-sm text-purple-200 capitalize">{session.oracleType || 'Consulta'} • {Number(session.pricePerMinute || 0).toFixed(2)} min/min</p></div>
+            <div><p className="text-xl font-black text-white">Novo atendimento por {session.mode === 'video' ? 'vídeo' : 'chat'}</p><p className="text-sm text-purple-200 capitalize">{session.oracleType || 'Consulta'} • {dec(Number(session.pricePerMinute || 0))} min/min</p></div>
             <p className="text-xs text-amber-200">Responda rapidamente. A solicitação expira automaticamente.</p>
             <div className="grid grid-cols-2 gap-3">
               <button onClick={() => void decideCall(session.id, 'accept')} className="py-3 rounded-xl bg-emerald-500 text-black font-black flex items-center justify-center gap-2"><Check className="w-5 h-5" /> Aceitar</button>
@@ -246,10 +247,10 @@ export const ConsultantDashboard: React.FC = () => {
         ))}
       </section>
       <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Metric icon={<Wallet />} label="Repasse acumulado" value={`${earnings?.payableMinutes.toFixed(2) || '0.00'} min`} />
+        <Metric icon={<Wallet />} label="Repasse acumulado" value={`${dec(earnings?.payableMinutes) || '0.00'} min`} />
         <Metric icon={<Clock />} label="Atendimentos" value={String(sessions.length)} />
-        <Metric icon={<Star />} label="Avaliação" value={averageRating.toFixed(1)} />
-        <Metric icon={<Wifi />} label="Valor definido pelo admin" value={`${profile.pricePerMinute.toFixed(2)} min/min`} />
+        <Metric icon={<Star />} label="Avaliação" value={dec(averageRating, 1)} />
+        <Metric icon={<Wifi />} label="Valor definido pelo admin" value={`${dec(profile.pricePerMinute)} min/min`} />
       </section>
       <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-200">Pagamento manual semanal: o administrador confere este relatório e realiza o repasse fora da plataforma. Não existe saque automático.</div>
       <section className="p-4 sm:p-6 bg-[#150F26] border border-purple-900/40 rounded-2xl sm:rounded-3xl space-y-4 min-w-0">
@@ -260,7 +261,7 @@ export const ConsultantDashboard: React.FC = () => {
             {session.mode === 'video' && <VideoMeeting sessionId={session.id} displayName={profile.name} className="w-full h-[430px]" />}
             <div className="max-h-64 overflow-y-auto space-y-2 rounded-xl bg-black/25 p-3">
               {(session.messages || []).length === 0 ? <p className="text-xs text-slate-400">Aguardando a primeira mensagem do cliente.</p> : (session.messages || []).map((item) => (
-                <div key={item.id} className="text-sm"><span className="font-bold text-purple-200">{item.senderName}:</span> <span className="text-slate-200">{item.text}</span> <span className="text-[10px] text-slate-500">{item.timestamp}</span></div>
+                <div key={item.id} className="text-sm"><span className="font-bold text-purple-200">{item.senderName}:</span> <span className="whitespace-pre-wrap text-slate-200">{item.text}</span> <span className="text-[10px] text-slate-500">{item.timestamp}</span></div>
               ))}
             </div>
             <form onSubmit={(event) => { event.preventDefault(); void sendReply(session.id); }} className="flex gap-2 min-w-0">
@@ -275,7 +276,7 @@ export const ConsultantDashboard: React.FC = () => {
         <div className="flex justify-between items-center"><h2 className="font-bold text-amber-200">Histórico real de atendimentos</h2><button onClick={() => void load()} className="p-2 text-purple-200"><RefreshCw className="w-4 h-4" /></button></div>
         {sessions.length === 0 ? <p className="text-sm text-slate-400">Nenhum atendimento concluído.</p> : sessions.map((session) => (
           <article key={session.id} className="p-4 bg-black/20 rounded-xl grid md:grid-cols-4 gap-2 text-sm">
-            <span className="text-white capitalize">{session.oracleType || 'Consulta'}</span><span className="text-slate-300">{Number(session.durationMinutes || 0)} minutos</span><span className="text-emerald-300">{Number(session.debitMinutes || 0).toFixed(2)} min consumidos</span><span className="text-slate-400">{session.endedAt ? new Date(session.endedAt).toLocaleString('pt-BR') : '-'}</span>
+            <span className="text-white capitalize">{session.oracleType || 'Consulta'}</span><span className="text-slate-300">{Number(session.durationMinutes || 0)} minutos</span><span className="text-emerald-300">{dec(Number(session.debitMinutes || 0))} min consumidos</span><span className="text-slate-400">{session.endedAt ? new Date(session.endedAt).toLocaleString('pt-BR') : '-'}</span>
             {session.reviewText && <p className="md:col-span-4 text-purple-200 italic">“{session.reviewText}” — {session.ratingGiven}/5</p>}
           </article>
         ))}

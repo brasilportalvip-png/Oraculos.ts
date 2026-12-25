@@ -1,7 +1,8 @@
 {
-  "name": "ORACULOS.TS — Tarot, Astrologia e Oráculos Online",
+  "id": "/",
+  "name": "ORACULOS.TS",
   "short_name": "ORACULOS.TS",
-  "description": "Plataforma de consultas oraculares online com especialistas qualificados e inteligência oracular canônica em Tarot, Baralho Cigano, Astrologia, Búzios, Runas e Numerologia.",
+  "description": "Tarot, Baralho Cigano, Búzios, Ifá, Runas, I Ching, Astrologia, Numerologia, Cristais e Mesa Radiônica, com consulta na hora.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,7 +10,10 @@
   "theme_color": "#050508",
   "lang": "pt-BR",
   "dir": "ltr",
-  "categories": ["lifestyle", "utilities"],
+  "categories": [
+    "lifestyle",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
@@ -46,7 +50,7 @@
     {
       "name": "Consultar Oráculos",
       "short_name": "Oráculos",
-      "description": "Acesse os 10 motores oraculares canônicos",
+      "description": "Escolha um dos 11 oráculos da casa",
       "url": "/oraculos",
       "icons": [
         {
@@ -57,9 +61,9 @@
       ]
     },
     {
-      "name": "Ver Especialistas",
-      "short_name": "Especialistas",
-      "description": "Consulte especialistas online em tempo real",
+      "name": "Oraculistas",
+      "short_name": "Oraculistas",
+      "description": "Veja quem está online agora",
       "url": "/especialistas",
       "icons": [
         {
@@ -68,6 +72,31 @@
           "type": "image/png"
         }
       ]
+    }
+  ],
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "/icons/tela-1.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Página inicial"
+    },
+    {
+      "src": "/icons/tela-2.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Oráculos da casa"
+    },
+    {
+      "src": "/icons/tela-3.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Página de um oráculo"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { semear, sortearIndice } from '../sorteio.js';
 export interface BaralhoCiganoInput {
   fullName: string;
   birthDate: string;
@@ -1327,25 +1328,11 @@ function limparNome(nome: string): string {
     .replace(/[^A-Z]/g, '');
 }
 
-function somaTexto(texto: string): number {
-  return Array.from(String(texto || '')).reduce(
-    (total, caractere, indice) =>
-      total + caractere.charCodeAt(0) * (indice + 1),
-    0
-  );
-}
-
 function gerarSemente(input: BaralhoCiganoInput): number {
-  const nome = limparNome(input.fullName);
-  const nascimento = String(input.birthDate || '').replace(/\D/g, '');
-  const pergunta = normalizar(input.question || '');
-
-  return (
-    somaTexto(nome) +
-    somaTexto(nascimento) * 3 +
-    somaTexto(pergunta) * 7 +
-    nome.length * 11 +
-    nascimento.length * 13
+  return semear(
+    limparNome(input.fullName),
+    String(input.birthDate || '').replace(/\D/g, ''),
+    normalizar(input.question || '')
   );
 }
 
@@ -1453,17 +1440,7 @@ function selecionarCarta(
   deslocamento: number,
   usadas: Set<number>
 ): CartaBaralhoCigano {
-  let indice =
-    Math.abs(semente + deslocamento * deslocamento + deslocamento * 17) %
-    CARTAS.length;
-
-  while (usadas.has(indice)) {
-    indice = (indice + 1) % CARTAS.length;
-  }
-
-  usadas.add(indice);
-
-  return CARTAS[indice];
+  return CARTAS[sortearIndice(semente, deslocamento, CARTAS.length, usadas)];
 }
 
 function interpretarPorTema(

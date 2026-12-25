@@ -12,10 +12,13 @@ Allow: /oraculos/*
 Allow: /blog
 Allow: /blog/*
 Allow: /como-funciona
-Allow: /suporte
+Allow: /ajuda-e-privacidade
+Allow: /trabalhe-conosco
 Allow: /termos
 Allow: /privacidade
 Allow: /cookies
+Allow: /reembolso
+Allow: /excluir-conta
 Allow: /brand/*
 Allow: /image/*
 
@@ -31,7 +34,6 @@ Disallow: /cadastro
 Disallow: /recuperar-senha
 Disallow: /pagamento/
 Disallow: /pagamento/*
-Disallow: /conta/excluir
 Disallow: /checkout
 Disallow: /*?*token=*
 Disallow: /*?*session=*

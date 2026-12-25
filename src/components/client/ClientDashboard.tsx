@@ -1,5 +1,8 @@
+import { dec } from '../../utils/numeros';
 import React, { useState } from 'react';
 import { Wallet, Clock, History, Star, ArrowUpRight, ArrowDownLeft, Heart, Plus, ShieldCheck, User, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ORACLE_CATEGORIES } from '../../data/oracleConfig';
+import { ExcluirConta } from '../ExcluirConta';
 import { useAuth } from '../../context/AuthContext';
 import { useConsultation } from '../../context/ConsultationContext';
 import { handleAvatarError, getSafeConsultantAvatar, getGenderAwareAvatarFallback } from '../../utils/avatarUtils';
@@ -15,7 +18,7 @@ export const ClientDashboard: React.FC = () => {
     name: user.name || '',
     birthFullName: user.birthFullName || '',
     birthDate: user.birthDate || '',
-    birthTime: user.birthTime || '12:00',
+    birthTime: user.birthTime || '',
     doesNotKnowBirthTime: user.doesNotKnowBirthTime || false,
   });
 
@@ -100,7 +103,7 @@ export const ClientDashboard: React.FC = () => {
                 <Clock className="w-5 h-5 text-amber-400" />
               </div>
               <p className="text-3xl font-black text-amber-300 font-mono">
-                {user.minuteBalance ?? 0} min
+                {dec(user.minuteBalance)} min
               </p>
               <p className="text-[11px] text-slate-400">Tempo acumulado para consultas por chat ou vídeo</p>
             </div>
@@ -122,9 +125,9 @@ export const ClientDashboard: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 text-emerald-400" />
               </div>
               <p className="text-2xl font-black text-emerald-300 uppercase font-mono">
-                {user.status || 'Ativa'}
+                {user.status === 'active' || !user.status ? 'Ativa' : user.status}
               </p>
-              <p className="text-[11px] text-slate-400">Usuário verificado com proteção LGPD</p>
+              <p className="text-[11px] text-slate-400">Dados protegidos pela LGPD</p>
             </div>
           </div>
 
@@ -150,13 +153,13 @@ export const ClientDashboard: React.FC = () => {
 </h3>
 
 <p className="text-[10px] text-purple-300">
-  {c.pricePerMinute.toFixed(2)} min do saldo/min de atendimento
+  {dec(c.pricePerMinute)} min do saldo/min de atendimento
 </p>
 
 </div>
                     </div>
                     <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                      {c.status.toUpperCase()}
+                      {c.status === 'online' ? 'Online' : c.status === 'busy' ? 'Em consulta' : 'Offline'}
                     </span>
                   </div>
                 ))}
@@ -174,16 +177,16 @@ export const ClientDashboard: React.FC = () => {
                 userTransactions.map((tx) => (
                   <div key={tx.id} className="p-3.5 bg-[#1F1638] border border-purple-900/40 rounded-2xl flex items-center justify-between text-xs">
                     <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-xl ${tx.type === 'recharge' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
-                        {tx.type === 'recharge' ? <ArrowDownLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                      <div className={`p-2 rounded-xl ${tx.entrada ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}`}>
+                        {tx.entrada ? <ArrowDownLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                       </div>
                       <div>
                         <p className="font-bold text-slate-200">{tx.description}</p>
                         <span className="text-[10px] text-slate-400">{tx.date}</span>
                       </div>
                     </div>
-                    <span className={`font-mono font-bold text-sm ${tx.type === 'recharge' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {tx.type === 'recharge' ? '+' : '-'} {tx.amount} min
+                    <span className={`font-mono font-bold text-sm ${tx.entrada ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {tx.entrada ? '+' : '-'} {dec(Math.abs(tx.amount))} min
                     </span>
                   </div>
                 ))
@@ -207,10 +210,10 @@ export const ClientDashboard: React.FC = () => {
                       <img src={session.consultantAvatar} alt={session.consultantName} className="w-8 h-8 rounded-full object-cover border border-amber-400" />
                       <div>
                         <span className="font-bold text-white block">{session.consultantName}</span>
-                        <span className="text-[10px] text-purple-300 uppercase">{session.oracleType} ({session.mode})</span>
+                        <span className="text-[10px] text-purple-300 uppercase">{ORACLE_CATEGORIES[session.oracleType]?.name || session.oracleType} por {session.mode === 'video' ? 'vídeo' : 'chat'}</span>
                       </div>
                     </div>
-                    <span className="font-mono font-bold text-amber-300">R$ {session.totalCost.toFixed(2)}</span>
+                    <span className="font-mono font-bold text-amber-300">{dec(session.totalCost)} min</span>
                   </div>
 
                   {session.ratingGiven && (
@@ -271,7 +274,7 @@ export const ClientDashboard: React.FC = () => {
                 onChange={(e) => setProfileForm({ ...profileForm, birthFullName: e.target.value })}
                 className="w-full bg-[#1F1638] border border-purple-900/60 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-amber-400"
               />
-              <span className="text-[10px] text-slate-400 mt-0.5 block">Usado para cálculo da matriz de Numerologia Cabalística nas consultas.</span>
+              <span className="text-[10px] text-slate-400 mt-0.5 block">É a base da sua numerologia nas consultas.</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -308,7 +311,7 @@ export const ClientDashboard: React.FC = () => {
                   setProfileForm({
                     ...profileForm,
                     doesNotKnowBirthTime: e.target.checked,
-                    birthTime: e.target.checked ? '' : '12:00',
+                    birthTime: '',
                   })
                 }
                 className="w-4 h-4 rounded border-purple-900 bg-[#1F1638] text-amber-500"
@@ -320,9 +323,8 @@ export const ClientDashboard: React.FC = () => {
 
             {/* Strict Immutability Notice for Protected Fields */}
             <div className="p-3.5 bg-purple-950/30 border border-purple-800/30 rounded-xl text-[11px] text-slate-400 space-y-1">
-              <div className="font-bold text-amber-300">Informações Protegidas do Sistema:</div>
+              <div className="font-bold text-amber-300">Dados da conta:</div>
               <p>• E-mail cadastrado: <strong className="text-white">{user.email}</strong></p>
-              <p>• Papel / Permissões: <strong className="text-white uppercase">{user.role}</strong></p>
               <p>
   • Saldo de Minutos:{' '}
 
@@ -330,7 +332,7 @@ export const ClientDashboard: React.FC = () => {
     {user.minuteBalance ?? 0} min
   </strong>{' '}
 
-  (Alterável apenas via compra de pacotes de minutos)
+  
 </p>
 
 
@@ -344,6 +346,11 @@ export const ClientDashboard: React.FC = () => {
               {savingProfile ? 'Salvando...' : 'Salvar Alterações de Perfil'}
             </button>
           </form>
+
+          <div className="mt-8 border-t border-purple-900/40 pt-6 space-y-4">
+            <h2 className="text-base font-bold text-white">Meus dados e exclusão da conta</h2>
+            <ExcluirConta />
+          </div>
         </div>
       )}
     </div>

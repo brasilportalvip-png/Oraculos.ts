@@ -11,11 +11,11 @@ export const HowItWorks: React.FC = () => {
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 gold-accent text-xs font-bold uppercase tracking-widest">
           <HelpCircle className="w-4 h-4 gold-accent" />
-          Transparência & Tecnologia
+          Passo a passo
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl font-light text-white">Como Funciona a ORACULOS.TS</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl font-light text-white">Como funciona a consulta</h1>
         <p className="text-xs sm:text-sm text-gray-400 font-light">
-          Sua consulta de Tarot, Búzios e Astrologia sem complicações em 3 passos simples.
+          Da escolha do oraculista à resposta, em três passos.
         </p>
       </div>
 
@@ -26,9 +26,9 @@ export const HowItWorks: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 gold-accent w-fit">
             <Users className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">1. Escolha o Consultor</h3>
+          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">Escolha o oraculista</h3>
           <p className="text-xs text-gray-400 leading-relaxed font-light">
-            Navegue pela vitrine dinâmica de oraculistas. Confira fotos, especialidades, avaliações dos clientes, valor por minuto e status online.
+            Veja quem atende o oráculo que você quer, o valor por minuto e quem está online.
           </p>
         </div>
 
@@ -37,9 +37,9 @@ export const HowItWorks: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 gold-accent w-fit">
             <Wallet className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">2. Adicione Créditos</h3>
+          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">Compre minutos</h3>
           <p className="text-xs text-gray-400 leading-relaxed font-light">
-            Adicione saldo com total segurança através do Mercado Pago via PIX instantâneo ou Cartão de Crédito. Seus créditos ficam armazenados na sua carteira digital.
+            Pague com Pix ou cartão pelo Mercado Pago. Os minutos ficam guardados na sua conta até você usar.
           </p>
         </div>
 
@@ -48,9 +48,9 @@ export const HowItWorks: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 gold-accent w-fit">
             <MessageSquare className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">3. Inicie pelo Chat Seguro</h3>
+          <h3 className="font-serif text-2xl font-light text-white group-hover:text-[#d4af37] transition-colors">Abra o jogo</h3>
           <p className="text-xs text-gray-400 leading-relaxed font-light">
-            Abra a sala de atendimento ao vivo. O cronômetro exibirá o tempo e o consumo de créditos minuto a minuto em tempo real com cobrança justa.
+            Faça a sua pergunta e receba a leitura na hora. O cronômetro fica na tela, e você encerra quando quiser.
           </p>
         </div>
       </div>
@@ -59,13 +59,13 @@ export const HowItWorks: React.FC = () => {
       <div className="p-8 sm:p-10 rounded-3xl mystical-gradient glass-card border border-white/10 text-center space-y-4">
         <h2 className="font-serif text-3xl font-light text-white">Pronto para buscar suas respostas?</h2>
         <p className="text-xs sm:text-sm text-gray-400 max-w-lg mx-auto font-light">
-          Adicione créditos agora mesmo e faça sua primeira consulta com nossos mestres oraculistas.
+          Escolha um pacote de minutos e faça a sua primeira consulta.
         </p>
         <button
           onClick={() => setIsRechargeModalOpen(true)}
           className="px-6 py-3 bg-[#d4af37] hover:bg-[#b8952b] text-black font-bold text-xs uppercase tracking-widest rounded-xl shadow-xl transition-transform hover:scale-105 cursor-pointer"
         >
-          Adicionar Créditos Mercado Pago
+          Ver pacotes de minutos
         </button>
       </div>
     </div>

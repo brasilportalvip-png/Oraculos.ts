@@ -16,6 +16,10 @@ describe('Gestão de profissionais em produção', () => {
     Object.keys(workforceApplicationsDb).forEach((key) => delete workforceApplicationsDb[key]);
     Object.keys(consultantProfilesDb).forEach((key) => delete consultantProfilesDb[key]);
     Object.keys(consultantSettingsDb).forEach((key) => delete consultantSettingsDb[key]);
+    consultantProfilesDb.human_teste = {
+      id: 'human_teste', name: 'Profissional de Teste', specialties: ['tarot'], pricePerMinute: 3.5, status: 'online', isAI: false,
+    };
+    usersDb['usr-consultant-1'].consultantId = 'human_teste';
     if (usersDb['usr-client-1']) {
       delete usersDb['usr-client-1'].activeConsultationId;
       delete usersDb['usr-client-1'].pendingConsultationId;
@@ -106,16 +110,16 @@ describe('Gestão de profissionais em produção', () => {
   it('não permite cobrança de uma videochamada sem conexão remota real', async () => {
     const response = await request(app).post('/api/finance/start-consultation')
       .set('x-user-id', 'usr-client-1')
-      .send({ consultationId: 'video-blocked', consultantId: 'c1', mode: 'video' });
+      .send({ consultationId: 'video-blocked', consultantId: 'human_teste', mode: 'video' });
     expect(response.status).toBe(409);
     expect(response.body.error.code).toBe('VIDEO_NOT_AVAILABLE');
   });
 
   it('usa o preço separado do vídeo quando o profissional habilita a modalidade', async () => {
-    consultantSettingsDb.c1 = { pricePerMinute: 3.5, videoPricePerMinute: 6.25, videoEnabled: true, active: true };
+    consultantSettingsDb.human_teste = { pricePerMinute: 3.5, videoPricePerMinute: 6.25, videoEnabled: true, active: true };
     const response = await request(app).post('/api/finance/start-consultation')
       .set('x-user-id', 'usr-client-1')
-      .send({ consultationId: 'video-price-test', consultantId: 'c1', oracleType: 'tarot', mode: 'video' });
+      .send({ consultationId: 'video-price-test', consultantId: 'human_teste', oracleType: 'tarot', mode: 'video' });
     expect(response.status).toBe(200);
     expect(response.body.data.mode).toBe('video');
     expect(response.body.data.pricePerMinute).toBe(6.25);
@@ -131,7 +135,7 @@ describe('Gestão de profissionais em produção', () => {
   it('profissional humano recebe chamada e decide aceitar antes do chat começar', async () => {
     const started = await request(app).post('/api/finance/start-consultation')
       .set('x-user-id', 'usr-client-1')
-      .send({ consultationId: 'call-acceptance-test', consultantId: 'c1', oracleType: 'tarot', mode: 'chat' });
+      .send({ consultationId: 'call-acceptance-test', consultantId: 'human_teste', oracleType: 'tarot', mode: 'chat' });
 
     expect(started.status).toBe(200);
     expect(started.body.data.status).toBe('requested');
@@ -149,7 +153,7 @@ describe('Gestão de profissionais em produção', () => {
   it('permite que o cliente cancele uma chamada ainda aguardando o profissional', async () => {
     const started = await request(app).post('/api/finance/start-consultation')
       .set('x-user-id', 'usr-client-1')
-      .send({ consultationId: 'call-cancel-test', consultantId: 'c1', oracleType: 'tarot', mode: 'chat' });
+      .send({ consultationId: 'call-cancel-test', consultantId: 'human_teste', oracleType: 'tarot', mode: 'chat' });
     expect(started.status).toBe(200);
     expect(started.body.data.status).toBe('requested');
 
@@ -165,7 +169,7 @@ describe('Gestão de profissionais em produção', () => {
 
   it('impede que outra conta cancele a solicitação do cliente', async () => {
     consultationSessionsDb['usr-client-1:call-private-cancel'] = {
-      id: 'call-private-cancel', userId: 'usr-client-1', consultantId: 'c1',
+      id: 'call-private-cancel', userId: 'usr-client-1', consultantId: 'human_teste',
       consultantName: 'Oráculo', pricePerMinute: 4, requestedAt: new Date().toISOString(), status: 'requested',
     };
     usersDb['intruder-test'] = { ...usersDb['usr-client-1'], id: 'intruder-test', email: 'intruder@example.com' };
